@@ -3316,6 +3316,30 @@
       "summary": "Creates a map/minimap blip at world coordinates.",
       "notes": "GTA VI uses RDR3/VI-style BlipAddFor* natives rather than GTA V's AddBlipFor*.",
       "example": "local blip = BlipAddForCoords(styleHash, vector3(0.0, 0.0, 20.0))"
+    },
+    "ReleasePedVisibilityTracking": {
+      "params": [{"name": "ped", "type": "entity", "desc": "Ped handle."}],
+      "returns": [],
+      "summary": "Releases a visibility tracking request previously made with RequestPedVisibilityTracking.",
+      "notes": "Always release visibility tracking when done so the engine does not keep tracking unused peds.",
+      "example": "RequestPedVisibilityTracking(npc)\n-- ... check IsPedVisibilityTracked(npc) ...\nReleasePedVisibilityTracking(npc)"
+    },
+    "ClearPedTargetActionDisableFlag": {
+      "params": [
+        {"name": "ped", "type": "entity", "desc": "Ped handle."},
+        {"name": "flag", "type": "int", "desc": "Target-action disable flag index to clear."}
+      ],
+      "returns": [],
+      "summary": "Clears a target-action disable flag previously set with SetPedTargetActionDisableFlag.",
+      "notes": "Counterpart to SetPedTargetActionDisableFlag for controlling which player target actions are allowed on an NPC.",
+      "example": "SetPedTargetActionDisableFlag(npc, 1)\n-- later re-enable:\nClearPedTargetActionDisableFlag(npc, 1)"
+    },
+    "IsPedIncapacitated": {
+      "params": [{"name": "ped", "type": "entity", "desc": "Ped handle."}],
+      "returns": [{"name": "incapacitated", "type": "bool", "desc": "True if the ped is incapacitated."}],
+      "summary": "Returns whether the ped is currently in an incapacitated (bleed-out/downed) state.",
+      "notes": "Pair with SetPedCanBeIncapacitated for downed-state, EMS, or combat scripts.",
+      "example": "if IsPedIncapacitated(npc) then\n  -- show revive / medical interaction\nend"
     }
   }
 }

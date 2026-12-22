@@ -174,6 +174,7 @@ namespace CitizenFX.Core.Native
         public static void ClearPedEnvDirt(int p0) => Run("ClearPedEnvDirt", p0);
         public static void ClearPedLastWeaponDamage(int p0) => Run("ClearPedLastWeaponDamage", p0);
         public static void ClearPedSecondaryTask(int p0) => Run("ClearPedSecondaryTask", p0);
+        public static void ClearPedTargetActionDisableFlag(int p0, int p1) => Run("ClearPedTargetActionDisableFlag", p0, p1);
         public static void ClearPedTasks(int p0, bool p1, bool p2) => Run("ClearPedTasks", p0, p1, p2);
         public static void ClearPedTasksImmediately(int p0, bool p1, bool p2) => Run("ClearPedTasksImmediately", p0, p1, p2);
         public static void ClearPedWetness(int p0) => Run("ClearPedWetness", p0);
@@ -1132,6 +1133,7 @@ namespace CitizenFX.Core.Native
         public static bool IsPedInPoint(int p0, float p1X, float p1Y, float p1Z, float p2, bool p3) => IsPedInPoint(p0, new Vector3(p1X, p1Y, p1Z), p2, p3);
         public static bool IsPedInVehicle(int p0, int p1, bool p2, bool p3, bool p4) => Get<bool>("IsPedInVehicle", p0, p1, p2, p3, p4);
         public static bool IsPedInWrithe(int p0) => Get<bool>("IsPedInWrithe", p0);
+        public static bool IsPedIncapacitated(int p0) => Get<bool>("IsPedIncapacitated", p0);
         public static bool IsPedIntimidated(int p0) => Get<bool>("IsPedIntimidated", p0);
         public static bool IsPedInvestigating(int p0) => Get<bool>("IsPedInvestigating", p0);
         public static bool IsPedJacking(int p0) => Get<bool>("IsPedJacking", p0);
@@ -1497,7 +1499,6 @@ namespace CitizenFX.Core.Native
         public static int N_0x077c944c9453210e() => Get<int>("N_0x077c944c9453210e");
         public static void N_0x077ec09603f21411(int p0, bool p1) => Run("N_0x077ec09603f21411", p0, p1);
         public static int N_0x07951f625ac95f4e(InputArgument p0, InputArgument p1) => Get<int>("N_0x07951f625ac95f4e", p0, p1);
-        public static void N_0x07956039d15a7f34(int p0) => Run("N_0x07956039d15a7f34", p0);
         public static int N_0x079672557ddcddd8(InputArgument p0) => Get<int>("N_0x079672557ddcddd8", p0);
         public static int N_0x079cc8acd422f8fd() => Get<int>("N_0x079cc8acd422f8fd");
         public static bool N_0x07a22330a969a4b0(int p0, int p1, int p2) => Get<bool>("N_0x07a22330a969a4b0", p0, p1, p2);
@@ -2224,7 +2225,6 @@ namespace CitizenFX.Core.Native
         public static void N_0x2bdc2796d016ecad(int p0, bool p1) => Run("N_0x2bdc2796d016ecad", p0, p1);
         public static void N_0x2be0c75f0255927c(int p0) => Run("N_0x2be0c75f0255927c", p0);
         public static int N_0x2bfc148bf0492f25(int p0, int p1, int p2) => Get<int>("N_0x2bfc148bf0492f25", p0, p1, p2);
-        public static bool N_0x2bfdd4d201674f42(int p0) => Get<bool>("N_0x2bfdd4d201674f42", p0);
         public static void N_0x2c0b666f97c78603(InputArgument p0) => Run("N_0x2c0b666f97c78603", p0);
         public static bool N_0x2c0da863d96cbf7c(int p0) => Get<bool>("N_0x2c0da863d96cbf7c", p0);
         public static void N_0x2c292c22b1be19ce(int p0) => Run("N_0x2c292c22b1be19ce", p0);
@@ -5892,7 +5892,6 @@ namespace CitizenFX.Core.Native
         public static void N_0xe92a63aafc1b8176(int p0, bool p1) => Run("N_0xe92a63aafc1b8176", p0, p1);
         public static bool N_0xe92bfd6718d9fdc2(int p0) => Get<bool>("N_0xe92bfd6718d9fdc2", p0);
         public static void N_0xe92daf88603c3425(int p0, bool p1) => Run("N_0xe92daf88603c3425", p0, p1);
-        public static void N_0xe938bd84e5fba373(int p0, int p1) => Run("N_0xe938bd84e5fba373", p0, p1);
         public static bool N_0xe93ad17debd1246f(int p0) => Get<bool>("N_0xe93ad17debd1246f", p0);
         public static void N_0xe949b37b74251850(int p0, int p1) => Run("N_0xe949b37b74251850", p0, p1);
         public static void N_0xe949d65fd9a8e239(int p0, int p1, int p2) => Run("N_0xe949d65fd9a8e239", p0, p1, p2);
@@ -6467,6 +6466,7 @@ namespace CitizenFX.Core.Native
         public static void RegisterTarget(int p0, int p1, bool p2) => Run("RegisterTarget", p0, p1, p2);
         public static void ReleaseAllCommerceItemImages() => Run("ReleaseAllCommerceItemImages");
         public static void ReleaseLockVolume(int p0, int p1) => Run("ReleaseLockVolume", p0, p1);
+        public static void ReleasePedVisibilityTracking(int p0) => Run("ReleasePedVisibilityTracking", p0);
         public static void ReleaseScriptAudioBank() => Run("ReleaseScriptAudioBank");
         public static void RemoveAllPedAmmo(int p0) => Run("RemoveAllPedAmmo", p0);
         public static void RemoveAllProjectilesOfType(InputArgument p0, bool p1) => Run("RemoveAllProjectilesOfType", p0, p1);

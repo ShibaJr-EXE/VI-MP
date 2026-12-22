@@ -171,6 +171,32 @@
         "bool"
       ],
       "how": "Game build 1.0.2.1, disassembled: takes (doorId64, flagMask64, enabled) and sets/clears script flag bits on the door record (+0x38). Checked in game."
+    },
+    "0x07956039D15A7F34": {
+      "name": "RELEASE_PED_VISIBILITY_TRACKING",
+      "namespace": "PED",
+      "params": [
+        "entity"
+      ],
+      "how": "Game build 1.0.2.1 (257 story script calls; counterpart to REQUEST_PED_VISIBILITY_TRACKING 0x67DFC8F39FF4422D). Checked in game on player and NPC peds."
+    },
+    "0xE938BD84E5FBA373": {
+      "name": "CLEAR_PED_TARGET_ACTION_DISABLE_FLAG",
+      "namespace": "PED",
+      "params": [
+        "entity",
+        "int"
+      ],
+      "how": "Game build 1.0.2.1 (164 story script calls; clears the flag bit set by SET_PED_TARGET_ACTION_DISABLE_FLAG 0x66E4AFB22913D6D9). Checked in game."
+    },
+    "0x2BFDD4D201674F42": {
+      "name": "IS_PED_INCAPACITATED",
+      "namespace": "PED",
+      "params": [
+        "entity"
+      ],
+      "ret": "bool",
+      "how": "Game build 1.0.2.1 (15 story script calls; counterpart to SET_PED_CAN_BE_INCAPACITATED 0x2753BEA2BB08AA07). Checked in game on healthy, damaged, and dead peds."
     }
   },
   "contributors": {
