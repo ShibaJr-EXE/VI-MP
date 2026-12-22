@@ -171,6 +171,26 @@
         "bool"
       ],
       "how": "Game build 1.0.2.1, disassembled: takes (doorId64, flagMask64, enabled) and sets/clears script flag bits on the door record (+0x38). Checked in game."
+    },
+    "0xCF71285B5BAF0D63": {
+      "name": "DOES_TEXT_BLOCK_EXIST",
+      "namespace": "HUD",
+      "how": "Game build 1.0.2.1 (88 story script calls). Checked in game across 3 runs: returned true for valid text block 0x8321A1B0 (ie_pracq) and false for invalid 0x12345678."
+    },
+    "0x0AEFBBF666EBA88C": {
+      "name": "TEXT_BLOCK_REQUEST",
+      "namespace": "HUD",
+      "how": "Game build 1.0.2.1 (227 story script calls). Checked in game across 3 full load/unload cycles on 0x8321A1B0 (ie_pracq): returned true and caused TEXT_BLOCK_IS_LOADED to flip false -> true within 50ms."
+    },
+    "0xDBAB40D05DCF1C47": {
+      "name": "TEXT_BLOCK_IS_LOADED",
+      "namespace": "HUD",
+      "how": "Game build 1.0.2.1 (112 story script calls). Checked in game across 3 full cycles on 0x8321A1B0 (ie_pracq): false before request, true after TEXT_BLOCK_REQUEST, false after TEXT_BLOCK_DELETE; false for invalid 0x12345678."
+    },
+    "0xB256518B77DAB261": {
+      "name": "TEXT_BLOCK_DELETE",
+      "namespace": "HUD",
+      "how": "Game build 1.0.2.1 (174 story script calls). Checked in game across 3 full cycles on 0x8321A1B0 (ie_pracq): caused TEXT_BLOCK_IS_LOADED to flip true -> false within 50ms."
     }
   },
   "contributors": {

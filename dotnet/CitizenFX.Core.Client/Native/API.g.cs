@@ -341,6 +341,7 @@ namespace CitizenFX.Core.Native
         public static bool DoesScriptWithNameHashExist(InputArgument p0) => Get<bool>("DoesScriptWithNameHashExist", p0);
         public static bool DoesScriptedCoverPointExistAtCoords(int p0, int p1, bool p2, bool p3) => Get<bool>("DoesScriptedCoverPointExistAtCoords", p0, p1, p2, p3);
         public static bool DoesStreamedTxdExist(InputArgument p0) => Get<bool>("DoesStreamedTxdExist", p0);
+        public static bool DoesTextBlockExist(int p0) => Get<bool>("DoesTextBlockExist", p0);
         public static bool DoesTextLabelExist(int p0) => Get<bool>("DoesTextLabelExist", p0);
         public static bool DoesThreadOwnThisEntity(int p0) => Get<bool>("DoesThreadOwnThisEntity", p0);
         public static int DoesVehicleHaveCrewEmblem(int p0, InputArgument p1) => Get<int>("DoesVehicleHaveCrewEmblem", p0, p1);
@@ -1567,7 +1568,6 @@ namespace CitizenFX.Core.Native
         public static uint N_0x0acc0aa2a49b0abf(int p0, int p1) => Get<uint>("N_0x0acc0aa2a49b0abf", p0, p1);
         public static Vector3 N_0x0ad17d3feacc4526(int p0, bool p1) => Get<Vector3>("N_0x0ad17d3feacc4526", p0, p1);
         public static void N_0x0ad4c346f4cd486b(int p0, float p1) => Run("N_0x0ad4c346f4cd486b", p0, p1);
-        public static bool N_0x0aefbbf666eba88c(int p0) => Get<bool>("N_0x0aefbbf666eba88c", p0);
         public static void N_0x0afe63cd19e102c4(int p0, bool p1) => Run("N_0x0afe63cd19e102c4", p0, p1);
         public static void N_0x0b0b2e48f90a640d(int p0, int p1) => Run("N_0x0b0b2e48f90a640d", p0, p1);
         public static bool N_0x0b4fe790a3f92ff0(int p0, InputArgument p1) => Get<bool>("N_0x0b4fe790a3f92ff0", p0, p1);
@@ -4752,7 +4752,6 @@ namespace CitizenFX.Core.Native
         public static void N_0xb233f62ad14982a9(int p0) => Run("N_0xb233f62ad14982a9", p0);
         public static bool N_0xb24186b0315e971b(int p0, int p1) => Get<bool>("N_0xb24186b0315e971b", p0, p1);
         public static bool N_0xb242861c8f623782(int p0, InputArgument p1) => Get<bool>("N_0xb242861c8f623782", p0, p1);
-        public static void N_0xb256518b77dab261(int p0) => Run("N_0xb256518b77dab261", p0);
         public static uint N_0xb25c555af7717b77(int p0) => Get<uint>("N_0xb25c555af7717b77", p0);
         public static int N_0xb26ad661dc03cfb8(int p0, bool p1) => Get<int>("N_0xb26ad661dc03cfb8", p0, p1);
         public static int N_0xb26f723ec6e0f618(int p0) => Get<int>("N_0xb26f723ec6e0f618", p0);
@@ -5375,7 +5374,6 @@ namespace CitizenFX.Core.Native
         public static bool N_0xcf5db566fa7a2231(int p0, int p1) => Get<bool>("N_0xcf5db566fa7a2231", p0, p1);
         public static void N_0xcf5f787e2abf6876(InputArgument p0) => Run("N_0xcf5f787e2abf6876", p0);
         public static void N_0xcf65b110d1b61fd3(InputArgument p0) => Run("N_0xcf65b110d1b61fd3", p0);
-        public static bool N_0xcf71285b5baf0d63(int p0) => Get<bool>("N_0xcf71285b5baf0d63", p0);
         public static bool N_0xcf75935a65004674(int p0, InputArgument p1) => Get<bool>("N_0xcf75935a65004674", p0, p1);
         public static int N_0xcf7b019ce3a92dc9(int p0, InputArgument p1) => Get<int>("N_0xcf7b019ce3a92dc9", p0, p1);
         public static void N_0xcf82a1e0e40a9013(int p0) => Run("N_0xcf82a1e0e40a9013", p0);
@@ -5635,7 +5633,6 @@ namespace CitizenFX.Core.Native
         public static void N_0xdb92bb9c153f1b6b(int p0, bool p1) => Run("N_0xdb92bb9c153f1b6b", p0, p1);
         public static uint N_0xdb9375109c264048(InputArgument p0) => Get<uint>("N_0xdb9375109c264048", p0);
         public static bool N_0xdba0c219686f9fe8(int p0) => Get<bool>("N_0xdba0c219686f9fe8", p0);
-        public static bool N_0xdbab40d05dcf1c47(int p0) => Get<bool>("N_0xdbab40d05dcf1c47", p0);
         public static void N_0xdbaeabf8d0727603(bool p0) => Run("N_0xdbaeabf8d0727603", p0);
         public static int N_0xdbbc3614d6bab0fa(InputArgument p0) => Get<int>("N_0xdbbc3614d6bab0fa", p0);
         public static float N_0xdbc5fd94e329b1b7(int p0) => Get<float>("N_0xdbc5fd94e329b1b7", p0);
@@ -7498,7 +7495,10 @@ namespace CitizenFX.Core.Native
         public static void TerminateThread(int p0) => Run("TerminateThread", p0);
         public static uint TestVerticalProbeAgainstAllWater(Vector3 p0, int p1, InputArgument p2) => Get<uint>("TestVerticalProbeAgainstAllWater", p0, p1, p2);
         public static uint TestVerticalProbeAgainstAllWater(float p0X, float p0Y, float p0Z, int p1, InputArgument p2) => TestVerticalProbeAgainstAllWater(new Vector3(p0X, p0Y, p0Z), p1, p2);
+        public static void TextBlockDelete(int p0) => Run("TextBlockDelete", p0);
+        public static bool TextBlockIsLoaded(int p0) => Get<bool>("TextBlockIsLoaded", p0);
         public static bool TextBlockIsStreamed(int p0) => Get<bool>("TextBlockIsStreamed", p0);
+        public static bool TextBlockRequest(int p0) => Get<bool>("TextBlockRequest", p0);
         public static float TimeSincePedLastShot(int p0) => Get<float>("TimeSincePedLastShot", p0);
         public static void TogglePlayerPedFlinch(int p0, Vector3 p1, float p2) => Run("TogglePlayerPedFlinch", p0, p1, p2);
         public static void TogglePlayerPedFlinch(int p0, float p1X, float p1Y, float p1Z, float p2) => TogglePlayerPedFlinch(p0, new Vector3(p1X, p1Y, p1Z), p2);

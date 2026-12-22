@@ -3316,6 +3316,34 @@
       "summary": "Creates a map/minimap blip at world coordinates.",
       "notes": "GTA VI uses RDR3/VI-style BlipAddFor* natives rather than GTA V's AddBlipFor*.",
       "example": "local blip = BlipAddForCoords(styleHash, vector3(0.0, 0.0, 20.0))"
+    },
+    "DoesTextBlockExist": {
+      "params": [{"name": "textBlockHash", "type": "int", "desc": "Text block hash (e.g. 0x8321A1B0 for 'ie_pracq')."}],
+      "returns": [{"name": "exists", "type": "bool", "desc": "True if the text block exists."}],
+      "summary": "Checks whether a localized text block hash exists in the game's text database.",
+      "notes": "Check before calling TextBlockRequest to avoid requesting nonexistent blocks.",
+      "example": "local blk = 0x8321A1B0\nif DoesTextBlockExist(blk) then\n  TextBlockRequest(blk)\nend"
+    },
+    "TextBlockRequest": {
+      "params": [{"name": "textBlockHash", "type": "int", "desc": "Text block hash."}],
+      "returns": [{"name": "requested", "type": "bool", "desc": "True if the request was accepted."}],
+      "summary": "Requests a localized text block to be streamed into memory.",
+      "notes": "Poll TextBlockIsLoaded until ready, and release with TextBlockDelete when finished.",
+      "example": "local blk = 0x8321A1B0\nTextBlockRequest(blk)\nwhile not TextBlockIsLoaded(blk) do Wait(50) end"
+    },
+    "TextBlockIsLoaded": {
+      "params": [{"name": "textBlockHash", "type": "int", "desc": "Text block hash."}],
+      "returns": [{"name": "loaded", "type": "bool", "desc": "True once the text block is loaded."}],
+      "summary": "Returns whether a requested localized text block is currently loaded.",
+      "notes": "Use in a wait loop after TextBlockRequest.",
+      "example": "if TextBlockIsLoaded(0x8321A1B0) then\n  -- safe to read labels from this block\nend"
+    },
+    "TextBlockDelete": {
+      "params": [{"name": "textBlockHash", "type": "int", "desc": "Text block hash."}],
+      "returns": [],
+      "summary": "Unloads a previously requested localized text block.",
+      "notes": "Call once your script no longer needs the text block to free memory.",
+      "example": "TextBlockDelete(0x8321A1B0)"
     }
   }
 }

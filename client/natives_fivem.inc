@@ -303,6 +303,7 @@
 {"DoesScriptWithNameHashExist", 0x609D7D7B5CB1768Bull, 'b', "h"},  // DOES_SCRIPT_WITH_NAME_HASH_EXIST
 {"DoesScriptedCoverPointExistAtCoords", 0xAAE34B2F8AF34C8Eull, 'b', "eebb"},  // DOES_SCRIPTED_COVER_POINT_EXIST_AT_COORDS
 {"DoesStreamedTxdExist", 0x883D2D2F45FE9C4Dull, 'b', "h"},  // DOES_STREAMED_TXD_EXIST
+{"DoesTextBlockExist", 0xCF71285B5BAF0D63ull, 'b', "i"},  // DOES_TEXT_BLOCK_EXIST
 {"DoesTextLabelExist", 0x8BA6C1B45C849525ull, 'b', "i"},  // DOES_TEXT_LABEL_EXIST
 {"DoesThreadOwnThisEntity", 0xF272CA4D7752933Eull, 'b', "e"},  // _DOES_THREAD_OWN_THIS_ENTITY
 {"DoesVehicleHaveCrewEmblem", 0x08659E40A09AAA6Cull, 'i', "ea"},  // DOES_VEHICLE_HAVE_CREW_EMBLEM
@@ -704,7 +705,7 @@
 {"GetScenarioPointEntity", 0x1682C3978B98E9A1ull, 'e', "e"},  // _GET_SCENARIO_POINT_ENTITY
 {"GetScenarioPointHeading", 0xB4557A3C46C158E7ull, 'f', "eb"},  // _GET_SCENARIO_POINT_HEADING
 {"GetScenarioPointPedIsUsing", 0x90ADCA6520866CCAull, 'e', "eb"},  // _GET_SCENARIO_POINT_PED_IS_USING
-{"GetScenarioPointType", 0x5197855056DBAF4Aull, 'h', "e"},  // _GET_SCENARIO_POINT_TYPE
+{"GetScenarioPointType", 0x5197855056DBAF4Aull, 'h', "ai"},  // _GET_SCENARIO_POINT_TYPE
 {"GetScenarioPointTypePedIsUsing", 0xAA78625DD2FA8E44ull, 'i', "e"},  // _GET_SCENARIO_POINT_TYPE_PED_IS_USING
 {"GetScenarioPointsInArea", 0x1421E34ACBA13C48ull, 'i', "vfa"},  // GET_SCENARIO_POINTS_IN_AREA
 {"GetScreenCoordFromWorldCoord", 0x3374F13934AF2850ull, 'b', "vaa"},  // GET_SCREEN_COORD_FROM_WORLD_COORD
@@ -1111,7 +1112,7 @@
 {"IsRecipeAvailableForVehicle", 0x2A3EF9B7C56C783Aull, 'b', "ei"},  // IS_RECIPE_AVAILABLE_FOR_VEHICLE
 {"IsScenarioBlockingAreaValid", 0x144626C96E5A0634ull, 'b', "i"},  // _IS_SCENARIO_BLOCKING_AREA_VALID
 {"IsScenarioPointActive", 0xA9FF9AF6F33C92BEull, 'b', "e"},  // _IS_SCENARIO_POINT_ACTIVE
-{"IsScenarioPointFlagSet", 0xD047F9AF7A963C72ull, 'b', "ei"},  // _IS_SCENARIO_POINT_FLAG_SET
+{"IsScenarioPointFlagSet", 0xD047F9AF7A963C72ull, 'b', "aii"},  // _IS_SCENARIO_POINT_FLAG_SET
 {"IsScreenFadedIn", 0x0430B50DC8065BD9ull, 'b', ""},  // IS_SCREEN_FADED_IN
 {"IsScreenFadedOut", 0x20D007B80AB8D37Full, 'b', ""},  // IS_SCREEN_FADED_OUT
 {"IsScreenFadingIn", 0x005D10DBF313339Cull, 'b', ""},  // IS_SCREEN_FADING_IN
@@ -1453,7 +1454,6 @@
 {"N_0x0acc0aa2a49b0abf", 0x0ACC0AA2A49B0ABFull, 'h', "ii"},  // _0x0ACC0AA2A49B0ABF
 {"N_0x0ad17d3feacc4526", 0x0AD17D3FEACC4526ull, 'v', "ib"},  // _0x0AD17D3FEACC4526
 {"N_0x0ad4c346f4cd486b", 0x0AD4C346F4CD486Bull, '-', "if"},  // _0x0AD4C346F4CD486B
-{"N_0x0aefbbf666eba88c", 0x0AEFBBF666EBA88Cull, 'b', "i"},  // _0x0AEFBBF666EBA88C
 {"N_0x0afe63cd19e102c4", 0x0AFE63CD19E102C4ull, '-', "eb"},  // _0x0AFE63CD19E102C4
 {"N_0x0b0b2e48f90a640d", 0x0B0B2E48F90A640Dull, '-', "ei"},  // _0x0B0B2E48F90A640D
 {"N_0x0b4fe790a3f92ff0", 0x0B4FE790A3F92FF0ull, 'b', "eh"},  // _0x0B4FE790A3F92FF0
@@ -4488,7 +4488,6 @@
 {"N_0xb233f62ad14982a9", 0xB233F62AD14982A9ull, '-', "i"},  // _0xB233F62AD14982A9
 {"N_0xb24186b0315e971b", 0xB24186B0315E971Bull, 'b', "ei"},  // _0xB24186B0315E971B
 {"N_0xb242861c8f623782", 0xB242861C8F623782ull, 'b', "ea"},  // _0xB242861C8F623782
-{"N_0xb256518b77dab261", 0xB256518B77DAB261ull, '-', "i"},  // _0xB256518B77DAB261
 {"N_0xb25c555af7717b77", 0xB25C555AF7717B77ull, 'h', "e"},  // _0xB25C555AF7717B77
 {"N_0xb26ad661dc03cfb8", 0xB26AD661DC03CFB8ull, 'i', "ib"},  // _0xB26AD661DC03CFB8
 {"N_0xb26f723ec6e0f618", 0xB26F723EC6E0F618ull, 'i', "i"},  // _0xB26F723EC6E0F618
@@ -5090,7 +5089,6 @@
 {"N_0xcf5db566fa7a2231", 0xCF5DB566FA7A2231ull, 'b', "ii"},  // _0xCF5DB566FA7A2231
 {"N_0xcf5f787e2abf6876", 0xCF5F787E2ABF6876ull, '-', "a"},  // _0xCF5F787E2ABF6876
 {"N_0xcf65b110d1b61fd3", 0xCF65B110D1B61FD3ull, '-', "a"},  // _0xCF65B110D1B61FD3
-{"N_0xcf71285b5baf0d63", 0xCF71285B5BAF0D63ull, 'b', "i"},  // _0xCF71285B5BAF0D63
 {"N_0xcf75935a65004674", 0xCF75935A65004674ull, 'b', "ia"},  // _0xCF75935A65004674
 {"N_0xcf7b019ce3a92dc9", 0xCF7B019CE3A92DC9ull, 'i', "ia"},  // _0xCF7B019CE3A92DC9
 {"N_0xcf82a1e0e40a9013", 0xCF82A1E0E40A9013ull, '-', "e"},  // _0xCF82A1E0E40A9013
@@ -5336,7 +5334,6 @@
 {"N_0xdb92bb9c153f1b6b", 0xDB92BB9C153F1B6Bull, '-', "eb"},  // _0xDB92BB9C153F1B6B
 {"N_0xdb9375109c264048", 0xDB9375109C264048ull, 'h', "a"},  // _0xDB9375109C264048
 {"N_0xdba0c219686f9fe8", 0xDBA0C219686F9FE8ull, 'b', "e"},  // _0xDBA0C219686F9FE8
-{"N_0xdbab40d05dcf1c47", 0xDBAB40D05DCF1C47ull, 'b', "i"},  // _0xDBAB40D05DCF1C47
 {"N_0xdbaeabf8d0727603", 0xDBAEABF8D0727603ull, '-', "b"},  // _0xDBAEABF8D0727603
 {"N_0xdbbc3614d6bab0fa", 0xDBBC3614D6BAB0FAull, 'e', "h"},  // _0xDBBC3614D6BAB0FA
 {"N_0xdbc5fd94e329b1b7", 0xDBC5FD94E329B1B7ull, 'f', "i"},  // _0xDBC5FD94E329B1B7
@@ -7055,7 +7052,10 @@
 {"TaskWarpPedIntoVehicle", 0xEE3A097B6582F6EBull, '-', "eei"},  // TASK_WARP_PED_INTO_VEHICLE
 {"TerminateThread", 0xBF15E5AD7812AD51ull, '-', "i"},  // TERMINATE_THREAD
 {"TestVerticalProbeAgainstAllWater", 0xE1CEBD1DD4CBAE05ull, 'h', "via"},  // TEST_VERTICAL_PROBE_AGAINST_ALL_WATER
+{"TextBlockDelete", 0xB256518B77DAB261ull, '-', "i"},  // TEXT_BLOCK_DELETE
+{"TextBlockIsLoaded", 0xDBAB40D05DCF1C47ull, 'b', "i"},  // TEXT_BLOCK_IS_LOADED
 {"TextBlockIsStreamed", 0x7DA0B9A687078D28ull, 'b', "i"},  // TEXT_BLOCK_IS_STREAMED
+{"TextBlockRequest", 0x0AEFBBF666EBA88Cull, 'b', "i"},  // TEXT_BLOCK_REQUEST
 {"TimeSincePedLastShot", 0x38D4FA96D7A2C93Aull, 'f', "e"},  // TIME_SINCE_PED_LAST_SHOT
 {"TogglePlayerPedFlinch", 0xD4EBCC4AF61C873Aull, '-', "evf"},  // _TOGGLE_PLAYER_PED_FLINCH
 {"TrackVehicleVisibility", 0x868063AAEC38E430ull, '-', "e"},  // TRACK_VEHICLE_VISIBILITY
@@ -7065,7 +7065,6 @@
 {"TriggerTrainWhistle", 0x9CA33D4D301EDD13ull, '-', "eibb"},  // _TRIGGER_TRAIN_WHISTLE
 {"Ui3dsceneClearPatchedData", 0x7FD1CCEAE434BF6Dull, '-', ""},  // UI3DSCENE_CLEAR_PATCHED_DATA
 {"UiPromptClearHorizontalOrientation", 0xBEBD6CD59F6ACA73ull, '-', "i"},  // _UI_PROMPT_CLEAR_HORIZONTAL_ORIENTATION
-{"UiPromptContextSetEntity", 0x998BDC41B2EF8BF9ull, '-', "ie"},  // _UI_PROMPT_CONTEXT_SET_ENTITY
 {"UiPromptContextSetPoint", 0xD3C7B04C517B3A11ull, '-', "iv"},  // _UI_PROMPT_CONTEXT_SET_POINT
 {"UiPromptContextSetRadius", 0x48835B97F38E7FFEull, '-', "if"},  // _UI_PROMPT_CONTEXT_SET_RADIUS
 {"UiPromptContextSetVolume", 0x998BDC41B2EF8BF9ull, '-', "ie"},  // _UI_PROMPT_CONTEXT_SET_VOLUME
