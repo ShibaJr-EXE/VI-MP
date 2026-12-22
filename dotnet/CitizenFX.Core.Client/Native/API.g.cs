@@ -4419,7 +4419,6 @@ namespace CitizenFX.Core.Native
         public static bool N_0x9f0e5aaac37ec2b4(int p0, bool p1, bool p2) => Get<bool>("N_0x9f0e5aaac37ec2b4", p0, p1, p2);
         public static void N_0x9f1ffe9fe0a16300(int p0, bool p1) => Run("N_0x9f1ffe9fe0a16300", p0, p1);
         public static int N_0x9f27cdc3b3f9ccbf(InputArgument p0, int p1) => Get<int>("N_0x9f27cdc3b3f9ccbf", p0, p1);
-        public static bool N_0x9f27fdeb59666a81(int p0) => Get<bool>("N_0x9f27fdeb59666a81", p0);
         public static uint N_0x9f423a432b425a7f(int p0) => Get<uint>("N_0x9f423a432b425a7f", p0);
         public static bool N_0x9f46bfabe7e1c7b9(int p0, int p1) => Get<bool>("N_0x9f46bfabe7e1c7b9", p0, p1);
         public static void N_0x9f47b86cd5a28148(InputArgument p0, int p1, float p2, float p3, float p4, float p5, float p6, int p7, int p8, int p9, int p10, float p11, float p12, float p13, float p14) => Run("N_0x9f47b86cd5a28148", p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14);
@@ -6375,6 +6374,7 @@ namespace CitizenFX.Core.Native
         public static void NetworkHandleFromString(InputArgument p0, InputArgument p1) => Run("NetworkHandleFromString", p0, p1);
         public static void NetworkHandleFromUserId(InputArgument p0, int p1) => Run("NetworkHandleFromUserId", p0, p1);
         public static bool NetworkHasAgeRestrictions() => Get<bool>("NetworkHasAgeRestrictions");
+        public static bool NetworkHasRosPrivilege(int p0) => Get<bool>("NetworkHasRosPrivilege", p0);
         public static uint NetworkHashFromGamerHandle(InputArgument p0) => Get<uint>("NetworkHashFromGamerHandle", p0);
         public static bool NetworkHaveOnlinePrivileges() => Get<bool>("NetworkHaveOnlinePrivileges");
         public static bool NetworkIsHandleValid(InputArgument p0) => Get<bool>("NetworkIsHandleValid", p0);

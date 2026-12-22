@@ -171,6 +171,11 @@
         "bool"
       ],
       "how": "Game build 1.0.2.1, disassembled: takes (doorId64, flagMask64, enabled) and sets/clears script flag bits on the door record (+0x38). Checked in game."
+    },
+    "0x9F27FDEB59666A81": {
+      "name": "NETWORK_HAS_ROS_PRIVILEGE",
+      "namespace": "NETWORK",
+      "how": "Hash rule: swapped+inverted GTA V id 0xA699957E60D80214 (NETWORK_HAS_ROS_PRIVILEGE). Verified live in game across 3 runs: returned 0=false, 1=true, 2=false, 5=true, 25=false."
     }
   },
   "contributors": {

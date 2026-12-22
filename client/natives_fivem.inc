@@ -704,7 +704,7 @@
 {"GetScenarioPointEntity", 0x1682C3978B98E9A1ull, 'e', "e"},  // _GET_SCENARIO_POINT_ENTITY
 {"GetScenarioPointHeading", 0xB4557A3C46C158E7ull, 'f', "eb"},  // _GET_SCENARIO_POINT_HEADING
 {"GetScenarioPointPedIsUsing", 0x90ADCA6520866CCAull, 'e', "eb"},  // _GET_SCENARIO_POINT_PED_IS_USING
-{"GetScenarioPointType", 0x5197855056DBAF4Aull, 'h', "e"},  // _GET_SCENARIO_POINT_TYPE
+{"GetScenarioPointType", 0x5197855056DBAF4Aull, 'h', "ai"},  // _GET_SCENARIO_POINT_TYPE
 {"GetScenarioPointTypePedIsUsing", 0xAA78625DD2FA8E44ull, 'i', "e"},  // _GET_SCENARIO_POINT_TYPE_PED_IS_USING
 {"GetScenarioPointsInArea", 0x1421E34ACBA13C48ull, 'i', "vfa"},  // GET_SCENARIO_POINTS_IN_AREA
 {"GetScreenCoordFromWorldCoord", 0x3374F13934AF2850ull, 'b', "vaa"},  // GET_SCREEN_COORD_FROM_WORLD_COORD
@@ -1111,7 +1111,7 @@
 {"IsRecipeAvailableForVehicle", 0x2A3EF9B7C56C783Aull, 'b', "ei"},  // IS_RECIPE_AVAILABLE_FOR_VEHICLE
 {"IsScenarioBlockingAreaValid", 0x144626C96E5A0634ull, 'b', "i"},  // _IS_SCENARIO_BLOCKING_AREA_VALID
 {"IsScenarioPointActive", 0xA9FF9AF6F33C92BEull, 'b', "e"},  // _IS_SCENARIO_POINT_ACTIVE
-{"IsScenarioPointFlagSet", 0xD047F9AF7A963C72ull, 'b', "ei"},  // _IS_SCENARIO_POINT_FLAG_SET
+{"IsScenarioPointFlagSet", 0xD047F9AF7A963C72ull, 'b', "aii"},  // _IS_SCENARIO_POINT_FLAG_SET
 {"IsScreenFadedIn", 0x0430B50DC8065BD9ull, 'b', ""},  // IS_SCREEN_FADED_IN
 {"IsScreenFadedOut", 0x20D007B80AB8D37Full, 'b', ""},  // IS_SCREEN_FADED_OUT
 {"IsScreenFadingIn", 0x005D10DBF313339Cull, 'b', ""},  // IS_SCREEN_FADING_IN
@@ -4168,7 +4168,6 @@
 {"N_0x9f0e5aaac37ec2b4", 0x9F0E5AAAC37EC2B4ull, 'b', "ebb"},  // _0x9F0E5AAAC37EC2B4
 {"N_0x9f1ffe9fe0a16300", 0x9F1FFE9FE0A16300ull, '-', "eb"},  // _0x9F1FFE9FE0A16300
 {"N_0x9f27cdc3b3f9ccbf", 0x9F27CDC3B3F9CCBFull, 'a', "ai"},  // _0x9F27CDC3B3F9CCBF
-{"N_0x9f27fdeb59666a81", 0x9F27FDEB59666A81ull, 'b', "i"},  // _0x9F27FDEB59666A81
 {"N_0x9f423a432b425a7f", 0x9F423A432B425A7Full, 'h', "i"},  // _0x9F423A432B425A7F
 {"N_0x9f46bfabe7e1c7b9", 0x9F46BFABE7E1C7B9ull, 'b', "ee"},  // _0x9F46BFABE7E1C7B9
 {"N_0x9f47b86cd5a28148", 0x9F47B86CD5A28148ull, '-', "aifffffiiiiffff"},  // _0x9F47B86CD5A28148
@@ -6051,6 +6050,7 @@
 {"NetworkHandleFromUserId", 0x078513A3232AE227ull, '-', "ai"},  // NETWORK_HANDLE_FROM_USER_ID
 {"NetworkHasAgeRestrictions", 0x766B9DF8ECAC0781ull, 'b', ""},  // NETWORK_HAS_AGE_RESTRICTIONS
 {"NetworkHasControlOfNetworkId", 0x1FDEAE79B2C9F8F0ull, 'i', "e"},  // NETWORK_HAS_CONTROL_OF_NETWORK_ID
+{"NetworkHasRosPrivilege", 0x9F27FDEB59666A81ull, 'b', "i"},  // NETWORK_HAS_ROS_PRIVILEGE
 {"NetworkHashFromGamerHandle", 0x30D35713A7A8A53Cull, 'h', "a"},  // NETWORK_HASH_FROM_GAMER_HANDLE
 {"NetworkHaveOnlinePrivileges", 0x1BBE0783347BF462ull, 'b', ""},  // NETWORK_HAVE_ONLINE_PRIVILEGES
 {"NetworkIsHandleValid", 0xF571BECC908646C4ull, 'b', "a"},  // NETWORK_IS_HANDLE_VALID
@@ -7065,7 +7065,6 @@
 {"TriggerTrainWhistle", 0x9CA33D4D301EDD13ull, '-', "eibb"},  // _TRIGGER_TRAIN_WHISTLE
 {"Ui3dsceneClearPatchedData", 0x7FD1CCEAE434BF6Dull, '-', ""},  // UI3DSCENE_CLEAR_PATCHED_DATA
 {"UiPromptClearHorizontalOrientation", 0xBEBD6CD59F6ACA73ull, '-', "i"},  // _UI_PROMPT_CLEAR_HORIZONTAL_ORIENTATION
-{"UiPromptContextSetEntity", 0x998BDC41B2EF8BF9ull, '-', "ie"},  // _UI_PROMPT_CONTEXT_SET_ENTITY
 {"UiPromptContextSetPoint", 0xD3C7B04C517B3A11ull, '-', "iv"},  // _UI_PROMPT_CONTEXT_SET_POINT
 {"UiPromptContextSetRadius", 0x48835B97F38E7FFEull, '-', "if"},  // _UI_PROMPT_CONTEXT_SET_RADIUS
 {"UiPromptContextSetVolume", 0x998BDC41B2EF8BF9ull, '-', "ie"},  // _UI_PROMPT_CONTEXT_SET_VOLUME

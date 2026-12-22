@@ -3316,6 +3316,13 @@
       "summary": "Creates a map/minimap blip at world coordinates.",
       "notes": "GTA VI uses RDR3/VI-style BlipAddFor* natives rather than GTA V's AddBlipFor*.",
       "example": "local blip = BlipAddForCoords(styleHash, vector3(0.0, 0.0, 20.0))"
+    },
+    "NetworkHasRosPrivilege": {
+      "params": [{"name": "privilege", "type": "int", "desc": "ROS privilege index (e.g. 0..25)."}],
+      "returns": [{"name": "hasPrivilege", "type": "bool", "desc": "True if the privilege is granted."}],
+      "summary": "Checks whether the local client has a given Rockstar Online Services (ROS) privilege bit.",
+      "notes": "Returns consistent boolean privilege flags per index.",
+      "example": "if NetworkHasRosPrivilege(1) then\n  print('Privilege 1 granted')\nend"
     }
   }
 }
