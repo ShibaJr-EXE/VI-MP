@@ -171,6 +171,119 @@
         "bool"
       ],
       "how": "Game build 1.0.2.1, disassembled: takes (doorId64, flagMask64, enabled) and sets/clears script flag bits on the door record (+0x38). Checked in game."
+    },
+    "0x91C3DD274DB23C2B": {
+      "name": "GET_IS_LEFT_VEHICLE_HEADLIGHT_DAMAGED",
+      "namespace": "VEHICLE",
+      "params": [
+        "entity"
+      ],
+      "how": "Game build 1.0.2.1 (handler 0x04A838A0): Verified live in game (2026-12-22, build 1.0.2.1 under VODKA): returns false on undamaged car, flips to true immediately after shooting bone headlight_l while 0xBC956B2BF73179A5 (right) stays false.",
+      "ret": "bool"
+    },
+    "0xBC956B2BF73179A5": {
+      "name": "GET_IS_RIGHT_VEHICLE_HEADLIGHT_DAMAGED",
+      "namespace": "VEHICLE",
+      "params": [
+        "entity"
+      ],
+      "how": "Game build 1.0.2.1 (handler 0x04A83900): Verified live in game (2026-12-22, build 1.0.2.1 under VODKA): returns false on undamaged car, flips to true immediately after shooting bone headlight_r while 0x91C3DD274DB23C2B (left) stays false.",
+      "ret": "bool"
+    },
+    "0xA44FA5AF6C1D21B8": {
+      "name": "SET_FORKLIFT_FORK_HEIGHT",
+      "namespace": "VEHICLE",
+      "params": [
+        "entity",
+        "float"
+      ],
+      "how": "Game build 1.0.2.1 (handler 0x04A8F990): Verified live in game (2026-12-22, build 1.0.2.1 under VODKA): visibly raises and lowers the forklift mast and forks between 0.0 (ground) and 1.0 (fully raised)."
+    },
+    "0x6A3A984C13B3B0E7": {
+      "name": "IS_NITROUS_ACTIVE",
+      "namespace": "VEHICLE",
+      "params": [
+        "entity"
+      ],
+      "how": "Game build 1.0.2.1 (handler 0x04A89130): Tested live in game (2026-12-22, build 1.0.2.1 under VODKA): returns false on a standard vehicle without error.",
+      "ret": "bool"
+    },
+    "0xB24186B0315E971B": {
+      "name": "IS_SEAT_WARP_ONLY",
+      "namespace": "VEHICLE",
+      "params": [
+        "entity",
+        "int"
+      ],
+      "how": "Game build 1.0.2.1 (handler 0x04A896C0): Tested live in game (2026-12-22, build 1.0.2.1 under VODKA): returns false for seats -1, 0, and 1 on a standard vehicle without error.",
+      "ret": "bool"
+    },
+    "0x79C3A6DD968D5E7B": {
+      "name": "SET_TAXI_LIGHTS",
+      "namespace": "VEHICLE",
+      "params": [
+        "entity",
+        "bool"
+      ],
+      "how": "Game build 1.0.2.1 (handler 0x04A91550): Tested live in game (2026-12-22, build 1.0.2.1 under VODKA): callable with (vehicle, bool) without error."
+    },
+    "0x4BC5A54C77EE34E7": {
+      "name": "SET_BIKE_EASY_TO_LAND",
+      "namespace": "VEHICLE",
+      "params": [
+        "entity",
+        "bool"
+      ],
+      "how": "Game build 1.0.2.1 (handler 0x04A8E500): Tested live in game (2026-12-22, build 1.0.2.1 under VODKA): callable with (vehicle, bool) without error."
+    },
+    "0xA6EC0A6FABFA920B": {
+      "name": "SET_VEHICLE_ACTIVE_FOR_PED_NAVIGATION",
+      "namespace": "VEHICLE",
+      "params": [
+        "entity",
+        "bool"
+      ],
+      "how": "Game build 1.0.2.1 (handler 0x04A91910): Tested live in game (2026-12-22, build 1.0.2.1 under VODKA): callable with (vehicle, bool) true/false without error."
+    },
+    "0xD592797508A108A0": {
+      "name": "_GET_NUM_AVAILABLE_VEHICLE_SEATS",
+      "namespace": "VEHICLE",
+      "how": "Game build 1.0.2.1 (107 story script calls): counts usable vehicle seats; when includeOccupied is true counts all usable seats, when false counts only unoccupied seats. Verified live in game across 2 cycles on a 1-seat forklift: empty(true=1,false=1) -> 1 ped seated(true=1,false=0) -> cleared(true=1,false=1)."
+    },
+    "0x065EEE33E7F82B83": {
+      "name": "_IS_VEHICLE_GOING_BACKWARDS",
+      "namespace": "VEHICLE",
+      "how": "Game build 1.0.2.1 (48 story script calls): returns true when the vehicle is moving backwards (velocity dot forward < 0 above speed threshold). Verified live in game across 3 cycles: stopped=false, forward 10m/s=false, backward -10m/s=true, stopped=false."
+    },
+    "0xA647587907CCC565": {
+      "name": "_OVERRIDE_VEHICLE_MAX_SPEED",
+      "namespace": "VEHICLE",
+      "how": "Game build 1.0.2.1 (49 story script calls): overrides land/boat vehicle max speed in m/s (clamped to -99%..+100% of base max speed). Verified live in game across 2 cycles against GetVehicleEstimatedMaxSpeed on a forklift (base=5.85 -> set 3.0=3.00 -> set 15.0=11.70 [2x clamp] -> restore 5.85=5.85)."
+    },
+    "0x3FFEBA819F9FD60A": {
+      "name": "_GET_VEHICLE_WHEEL_COUNT",
+      "namespace": "VEHICLE",
+      "how": "Game build 1.0.2.1 (6 story script calls): returns the wheel count from the vehicle wheels component (+0x94). Verified live in game: invalid(0)=0, forklift=4, sanchez=2."
+    },
+    "0xB2A7B40FB307E3DD": {
+      "name": "_GET_VEHICLE_WHEELS_CAN_BREAK",
+      "namespace": "VEHICLE",
+      "how": "Game build 1.0.2.1 (2 story script calls): getter counterpart to SET_VEHICLE_WHEELS_CAN_BREAK (0xFD8A04887C6EC83B). Verified live in game across 3 round-trip cycles: after false -> false, after true -> true."
+    },
+    "0x64F3F1110638A77E": {
+      "name": "_RESET_ALL_VEHICLE_DIRT",
+      "namespace": "VEHICLE",
+      "how": "Game build 1.0.2.1 (2 story script calls): clears all dirt layers on the vehicle dirt component. Verified live in game across 3 cycles with SetVehicleDirtLevel/GetVehicleDirtLevel: dirty=1.000 -> after reset=0.000."
+    },
+    "0x6CAB093019D8AB2F": {
+      "name": "_GET_DRIVER_SEAT_INDEX",
+      "namespace": "VEHICLE",
+      "how": "Game build 1.0.2.1 (28 story script calls): returns the vehicle's driver seat index (byte +0x40 minus 1 on seat component). Verified live in game on forklift: returned -1."
+    },
+    "0x987CB4E695EEC1BF": {
+      "name": "_GET_VEHICLE_NAME_HASH",
+      "namespace": "VEHICLE",
+      "how": "Game build 1.0.2.1 (37 story script calls): returns the vehicle's localized display-name hash (or 0 for invalid handles). Verified live in game: invalid(0)=0x0, forklift=0x58E49664."
     }
   },
   "contributors": {
@@ -4393,18 +4506,6 @@
       "via": "nothgm",
       "source_confidence": "openrage:context+layout"
     },
-    "0xC4FFB93352332618": {
-      "name": "SET_FORKLIFT_FORK_HEIGHT",
-      "namespace": "VEHICLE",
-      "by": "Schrubbdiwupp",
-      "calls": 1,
-      "from": [
-        "onlymoisties",
-        "openrage"
-      ],
-      "via": "nothgm",
-      "source_confidence": "openrage:context+layout"
-    },
     "0xC29302BCC12E9057": {
       "name": "SET_HELI_RESIST_TO_EXPLOSION",
       "namespace": "VEHICLE",
@@ -4547,6 +4648,19 @@
       ],
       "via": "nothgm",
       "source_confidence": "openrage:exe-behaviour+list-medium"
+    },
+    "0xC4FFB93352332618": {
+      "name": "SET_FORKLIFT_FORK_HEIGHT",
+      "namespace": "VEHICLE",
+      "by": "Schrubbdiwupp",
+      "calls": 1,
+      "from": [
+        "onlymoisties",
+        "openrage"
+      ],
+      "via": "nothgm",
+      "source_confidence": "openrage:context+layout",
+      "why": "0xA44FA5AF6C1D21B8 was verified live in game (2026-12-22, build 1.0.2.1) to raise and lower the forklift mast and forks between 0.0 and 1.0"
     }
   }
 }
