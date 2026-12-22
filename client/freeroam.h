@@ -46,6 +46,7 @@ struct State {
     uint64_t lastScan = 0;
     std::vector<std::pair<int, uint32_t>> threads;
     int killed = 0;
+    int encountersKilled = 0;
     int killMs = 0;                    // freeroam_kill_ms: how often the scripts to end are looked for (0: every frame)
     uint64_t lastKillPass = 0, lastKill = 0;
     uint64_t intruderSince = 0;        // a script to end is running since then (0: none)
@@ -195,6 +196,15 @@ void scanScripts(Ped me, uint64_t now) {
             // The story starts it again about once a second: log the first time, then every 100.
             if (g.killed % 100 == 0) logf("freeroam: ended script %08X (thread %d), %d times so far", h, id, g.killed + 1);
             ++g.killed;
+        } else if (!g.randomEvents && h != 0x5B5EEFFEu && h != 0x2F44071Au) {
+            // Dynamic world/random-encounter and ambient event scripts (e.g. 0xCA62933D duisobrietytestdragqueen,
+            // 0x9513BB24 emergentrobbery, 0x781A4398 nakedjohn, 0x71BD9CF7 nieauthored, compound*/bank*):
+            // terminate on the first frame without incrementing g.killed (so storyHandoff does not re-place the player).
+            // Whitelisted: 0x5B5EEFFE (VI:MP), 0x2F44071A (regions).
+            SCRIPT::TERMINATE_THREAD(id);
+            if (g.encountersKilled < 20 || g.encountersKilled % 50 == 0)
+                logf("freeroam: ended random-event script %08X (thread %d), %d so far", h, id, g.encountersKilled + 1);
+            ++g.encountersKilled;
         }
     }
     // The list without the scripts we end over and over: they would flood the log.
