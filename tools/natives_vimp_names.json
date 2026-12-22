@@ -171,6 +171,16 @@
         "bool"
       ],
       "how": "Game build 1.0.2.1, disassembled: takes (doorId64, flagMask64, enabled) and sets/clears script flag bits on the door record (+0x38). Checked in game."
+    },
+    "0xA3A3D0595FE75ED1": {
+      "name": "INTERRUPT_CONVERSATION",
+      "namespace": "AUDIO",
+      "how": "Hash rule: swapped+inverted GTA V id 0xA018A12E5C5C2FA6 (INTERRUPT_CONVERSATION). Checked in game across 3 runs without error."
+    },
+    "0x0B980F3A6C922340": {
+      "name": "SET_AUDIO_FLAG",
+      "namespace": "AUDIO",
+      "how": "Game build 1.0.2.1 (503 story script calls): takes (flagHash, toggle). Checked in game across 3 runs toggling 3 audio flags true/false without error."
     }
   },
   "contributors": {

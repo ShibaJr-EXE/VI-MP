@@ -3316,6 +3316,32 @@
       "summary": "Creates a map/minimap blip at world coordinates.",
       "notes": "GTA VI uses RDR3/VI-style BlipAddFor* natives rather than GTA V's AddBlipFor*.",
       "example": "local blip = BlipAddForCoords(styleHash, vector3(0.0, 0.0, 20.0))"
+    },
+    "InterruptConversation": {
+      "params": [
+        {"name": "conversationId", "type": "int", "desc": "Scripted conversation ID."},
+        {"name": "ped", "type": "entity", "desc": "Ped speaking the interruption."},
+        {"name": "context", "type": "int", "desc": "Speech context hash."},
+        {"name": "voice", "type": "int", "desc": "Voice hash."},
+        {"name": "flags", "type": "int", "desc": "Speech flags."},
+        {"name": "p5", "type": "bool", "desc": "Option flag."},
+        {"name": "p6", "type": "bool", "desc": "Option flag."},
+        {"name": "p7", "type": "bool", "desc": "Option flag."}
+      ],
+      "returns": [],
+      "summary": "Interrupts a scripted conversation with a ped line.",
+      "notes": "Use with scripted dialogue / mission conversations.",
+      "example": "InterruptConversation(convId, ped, contextHash, voiceHash, 0, false, false, false)"
+    },
+    "SetAudioFlag": {
+      "params": [
+        {"name": "flagHash", "type": "int", "desc": "Audio flag hash (e.g. GetHashKey('DisableFlightMusic'))."},
+        {"name": "toggle", "type": "bool", "desc": "True to enable the flag, false to disable it."}
+      ],
+      "returns": [],
+      "summary": "Enables or disables a global engine audio flag by hash.",
+      "notes": "Useful for muting ambient police scanner, flight music, or wanted music in custom modes.",
+      "example": "SetAudioFlag(GetHashKey('PoliceScannerDisabled'), true)"
     }
   }
 }
