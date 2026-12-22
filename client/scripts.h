@@ -108,6 +108,16 @@ struct Env {
         int count;
     };
     std::vector<LoadedModel> (*loadedVehicleModels)() = nullptr;
+    // World places table (shops, collectibles, races, robberies, missions; freeroam.h).
+    struct PlaceCategory {
+        uint32_t hash = 0, parent = 0;
+        int total = 0, enabled = 0;
+    };
+    std::vector<PlaceCategory> (*worldPlaceCategories)() = nullptr;
+    int (*setWorldPlaceCategoryEnabled)(uint32_t categoryHash, bool enabled) = nullptr;
+    void (*setBuiltInActionsHidden)(bool hidden, const std::vector<uint32_t>& whitelist) = nullptr;
+    int (*clearWorldPickupDrops)(float radius) = nullptr;
+    void (*setWorldPickupDropsCleared)(bool enabled) = nullptr;
     // GiveWeaponToPed: puts a weapon item with `ammo` rounds into the inventory of the player's own ped. 1 asked of
     // the game, 0 the game refused, -1 no such weapon in this game, -2 not our ped, or this build's inventory is not the dump's.
     int (*giveWeapon)(Entity ped, uint32_t item, uint32_t ammo) = nullptr;

@@ -54,6 +54,9 @@ struct State {
     bool blipFault = false;
     int missionPass = 0, missionOff = 0;
     bool missionFault = false;
+    std::set<uint32_t> disabledCategories;  // script-disabled place categories kept off on each pass
+    bool hideBuiltInActions = false;
+    std::vector<uint32_t> actionWhitelist;
     std::vector<Vector3> storyAt;      // where the story's mission blips are: a script that starts next to one is a mission's
     int missions = 0;
     // the start report (report())
@@ -312,7 +315,7 @@ int guardedMissionsOff() {
                 uintptr_t category = *reinterpret_cast<uintptr_t*>(place + kPlaceCategory);
                 for (int depth = 0; category && depth < 12; ++depth) {
                     uint32_t name = *reinterpret_cast<uint32_t*>(category);
-                    if (name == kCategoryMissions || name == kCategorySideJobs) {
+                    if (name == kCategoryMissions || name == kCategorySideJobs || g.disabledCategories.count(name)) {
                         _InterlockedAnd(flags, ~1L);
                         ++off;
                         break;
@@ -340,6 +343,90 @@ void hideMissions() {
     } else if (off) {
         g.missionOff += off;
         logf("freeroam: missions: %d of the story's and side jobs off the map and its lists (%d so far)", off, g.missionOff);
+    }
+}
+
+struct RawPlaceRow { uint32_t hash, parent; bool enabled; };
+
+int guardedCollectPlaces(RawPlaceRow* rows, int cap) {
+    int count = 0;
+    __try {
+        uintptr_t base = reinterpret_cast<uintptr_t>(getGameBase());
+        uint32_t size = *reinterpret_cast<uint32_t*>(base + kPlacesSize);
+        uintptr_t groups = *reinterpret_cast<uintptr_t*>(base + kPlacesGroups);
+        if (!size || !groups || size > 65536 || (size & (size - 1))) return -1;
+        for (uint32_t i = 0; i < size; ++i) {
+            uintptr_t group = groups + static_cast<uintptr_t>(i) * kPlaceGroupSize;
+            for (uint32_t k = 0; k < 16; ++k) {
+                if (*reinterpret_cast<uint8_t*>(group + k) & 0x80) continue;
+                uintptr_t place = group + 16 + k * kPlaceSize;
+                long flags = *reinterpret_cast<volatile long*>(place + kPlaceFlags);
+                uintptr_t cat = *reinterpret_cast<uintptr_t*>(place + kPlaceCategory);
+                if (!cat || count >= cap) continue;
+                uint32_t hash = *reinterpret_cast<uint32_t*>(cat);
+                uintptr_t parentPtr = *reinterpret_cast<uintptr_t*>(cat + kCategoryParent);
+                uint32_t parent = parentPtr ? *reinterpret_cast<uint32_t*>(parentPtr) : 0;
+                rows[count++] = {hash, parent, (flags & 1) != 0};
+            }
+        }
+        return count;
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        return -1;
+    }
+}
+
+std::vector<scripts::Env::PlaceCategory> listPlaceCategories() {
+    std::vector<scripts::Env::PlaceCategory> out;
+    if (!guardedPlacesKnown()) return out;
+    std::vector<RawPlaceRow> raw(8192);
+    int n = guardedCollectPlaces(raw.data(), static_cast<int>(raw.size()));
+    if (n <= 0) return out;
+    std::map<uint32_t, scripts::Env::PlaceCategory> byHash;
+    for (int i = 0; i < n; ++i) {
+        auto& row = byHash[raw[i].hash];
+        row.hash = raw[i].hash;
+        row.parent = raw[i].parent;
+        ++row.total;
+        if (raw[i].enabled) ++row.enabled;
+    }
+    out.reserve(byHash.size());
+    for (auto& kv : byHash) out.push_back(kv.second);
+    return out;
+}
+
+int setPlaceCategoryEnabled(uint32_t catHash, bool enabled) {
+    if (!catHash || !guardedPlacesKnown()) return -1;
+    if (!enabled) g.disabledCategories.insert(catHash);
+    else g.disabledCategories.erase(catHash);
+    int changed = 0;
+    __try {
+        uintptr_t base = reinterpret_cast<uintptr_t>(getGameBase());
+        uint32_t size = *reinterpret_cast<uint32_t*>(base + kPlacesSize);
+        uintptr_t groups = *reinterpret_cast<uintptr_t*>(base + kPlacesGroups);
+        if (!size || !groups || size > 65536 || (size & (size - 1))) return -1;
+        for (uint32_t i = 0; i < size; ++i) {
+            uintptr_t group = groups + static_cast<uintptr_t>(i) * kPlaceGroupSize;
+            for (uint32_t k = 0; k < 16; ++k) {
+                if (*reinterpret_cast<uint8_t*>(group + k) & 0x80) continue;
+                uintptr_t place = group + 16 + k * kPlaceSize;
+                volatile long* flags = reinterpret_cast<volatile long*>(place + kPlaceFlags);
+                bool isOn = (*flags & 1) != 0;
+                if (isOn == enabled) continue;
+                uintptr_t cat = *reinterpret_cast<uintptr_t*>(place + kPlaceCategory);
+                for (int depth = 0; cat && depth < 12; ++depth) {
+                    if (*reinterpret_cast<uint32_t*>(cat) == catHash) {
+                        if (enabled) _InterlockedOr(flags, 1L);
+                        else _InterlockedAnd(flags, ~1L);
+                        ++changed;
+                        break;
+                    }
+                    cat = *reinterpret_cast<uintptr_t*>(cat + kCategoryParent);
+                }
+            }
+        }
+        return changed;
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        return -1;
     }
 }
 
@@ -436,10 +523,21 @@ void report(Ped me, uint64_t now) {
          kPrologue, prologue.c_str(), spawn, at.x, at.y, at.z, g.threads.size(), g.killed);
 }
 
+void setBuiltInActionsHidden(bool hidden, const std::vector<uint32_t>& whitelist) {
+    g.hideBuiltInActions = hidden;
+    g.actionWhitelist = whitelist;
+    native_interactions::setAllBuiltInActionsHidden(
+        hidden, g.actionWhitelist.data(), static_cast<int>(g.actionWhitelist.size()));
+}
+
 // Every frame, from tick().
 void step(Ped me, uint64_t now) {
     if (!g.loaded) load();
     if (!g.on) return;
+    if (g.hideBuiltInActions) {
+        native_interactions::setAllBuiltInActionsHidden(
+            true, g.actionWhitelist.data(), static_cast<int>(g.actionWhitelist.size()));
+    }
     // Ask the server once, again every 2 s until it answers (10 times at most).
     if (!g.answered && g.asks < 10 && now - g.lastAsk >= 2000) {
         Writer w(6 /* INFO */);

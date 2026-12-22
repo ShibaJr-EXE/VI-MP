@@ -21,4 +21,16 @@ const char* setActionInput(int actionHandle, uint16_t id1, uint16_t id2);
 // Hide/unhide all built-in player actions matching `nameHash` (+0x24) via flags +0x8C (bits 5 & 28).
 // Returns the number of matching pool slots updated (or -1 on error).
 int setActionsByNameHidden(uint32_t nameHash, bool hidden);
+
+struct ActionHashRow {
+    uint32_t hash;
+    int count;
+    int hidden;
+};
+
+// Enumerate all active non-zero nameHash values currently in CPlayerAction pool.
+int listActiveActionHashes(ActionHashRow* out, int cap);
+
+// Hide/unhide ALL built-in player actions across all committed pool pages except whitelisted nameHashes.
+int setAllBuiltInActionsHidden(bool hidden, const uint32_t* whitelist, int whitelistCount);
 }  // namespace native_interactions

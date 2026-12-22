@@ -129,6 +129,10 @@ int setActionsByNameHiddenRaw(uint32_t nameHash, bool hidden) {
             uint32_t stride = *reinterpret_cast<const uint32_t*>(pool + 0x8);
             uint32_t maxN = *reinterpret_cast<const uint32_t*>(pool + 0xC);
             if (!items || stride < 0x300 || stride > 0x2000 || maxN == 0 || maxN > 32768) return 0;
+            MEMORY_BASIC_INFORMATION mem{};
+            if (!VirtualQuery(items, &mem, sizeof mem) || mem.State != MEM_COMMIT) return 0;
+            uintptr_t committed = (reinterpret_cast<uintptr_t>(mem.BaseAddress) + mem.RegionSize - reinterpret_cast<uintptr_t>(items)) / stride;
+            if (committed < maxN) maxN = static_cast<uint32_t>(committed);
             for (uint32_t i = 0; i < maxN; ++i) {
                 uint8_t* a = items + static_cast<size_t>(i) * stride;
                 if (*reinterpret_cast<const uint32_t*>(a + 0x24) == nameHash) {
@@ -137,6 +141,97 @@ int setActionsByNameHiddenRaw(uint32_t nameHash, bool hidden) {
                     else        flags &= ~kHideBits;
                     ++updated;
                 }
+            }
+        } __finally {
+            reinterpret_cast<Lock>(g_base + kUnlock)(guard);
+        }
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        return -1;
+    }
+    return updated;
+}
+
+struct RawActionSlot {
+    uint32_t hash;
+    bool hidden;
+};
+
+int collectActionSlotsRaw(RawActionSlot* out, int cap) {
+    using Lock = void (*)(void*);
+    constexpr uint32_t kHideBits = (1u << 5) | (1u << 28);
+    void* guard = reinterpret_cast<void*>(g_base + kGuard);
+    int n = 0;
+    __try {
+        reinterpret_cast<Lock>(g_base + kLock)(guard);
+        __try {
+            uint8_t* pool = *reinterpret_cast<uint8_t**>(g_base + kActionPool);
+            if (!pool) return 0;
+            uint8_t* items = *reinterpret_cast<uint8_t**>(pool + 0x0);
+            uint32_t stride = *reinterpret_cast<const uint32_t*>(pool + 0x8);
+            uint32_t maxN = *reinterpret_cast<const uint32_t*>(pool + 0xC);
+            if (!items || stride < 0x300 || stride > 0x2000 || maxN == 0 || maxN > 32768) return 0;
+            MEMORY_BASIC_INFORMATION mem{};
+            if (!VirtualQuery(items, &mem, sizeof mem) || mem.State != MEM_COMMIT) return 0;
+            uintptr_t committed = (reinterpret_cast<uintptr_t>(mem.BaseAddress) + mem.RegionSize - reinterpret_cast<uintptr_t>(items)) / stride;
+            if (committed < maxN) maxN = static_cast<uint32_t>(committed);
+            for (uint32_t i = 0; i < maxN && n < cap; ++i) {
+                uint8_t* a = items + static_cast<size_t>(i) * stride;
+                uint32_t h = *reinterpret_cast<const uint32_t*>(a + 0x24);
+                if (h == 0) continue;
+                uint32_t flags = *reinterpret_cast<const uint32_t*>(a + 0x8C);
+                out[n++] = {h, (flags & kHideBits) == kHideBits};
+            }
+        } __finally {
+            reinterpret_cast<Lock>(g_base + kUnlock)(guard);
+        }
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        return -1;
+    }
+    return n;
+}
+
+int setAllBuiltInActionsHiddenRaw(bool hidden, const uint32_t* wl, int wlCount) {
+    using Lock = void (*)(void*);
+    constexpr uint32_t kHideBits = (1u << 5) | (1u << 28);
+    void* guard = reinterpret_cast<void*>(g_base + kGuard);
+    int updated = 0;
+    __try {
+        reinterpret_cast<Lock>(g_base + kLock)(guard);
+        __try {
+            uint8_t* pool = *reinterpret_cast<uint8_t**>(g_base + kActionPool);
+            if (!pool) return 0;
+            uint8_t* items = *reinterpret_cast<uint8_t**>(pool + 0x0);
+            uint32_t stride = *reinterpret_cast<const uint32_t*>(pool + 0x8);
+            uint32_t maxN = *reinterpret_cast<const uint32_t*>(pool + 0xC);
+            if (!items || stride < 0x300 || stride > 0x2000 || maxN == 0 || maxN > 32768) return 0;
+            uintptr_t baseAddr = reinterpret_cast<uintptr_t>(items);
+            uintptr_t endAddr = baseAddr + static_cast<size_t>(maxN) * stride;
+            uintptr_t cur = baseAddr;
+            while (cur < endAddr) {
+                MEMORY_BASIC_INFORMATION mem{};
+                if (!VirtualQuery(reinterpret_cast<const void*>(cur), &mem, sizeof mem) || mem.RegionSize == 0) break;
+                uintptr_t regEnd = reinterpret_cast<uintptr_t>(mem.BaseAddress) + mem.RegionSize;
+                if (regEnd > endAddr) regEnd = endAddr;
+                if (mem.State == MEM_COMMIT && (mem.Protect & (PAGE_READWRITE | PAGE_EXECUTE_READWRITE))) {
+                    size_t i0 = (cur - baseAddr + stride - 1) / stride;
+                    size_t i1 = (regEnd - baseAddr) / stride;
+                    for (size_t i = i0; i < i1 && i < maxN; ++i) {
+                        uint8_t* a = items + i * stride;
+                        // Skip unused slots (vtable pointer at +0x00 is null)
+                        if (*reinterpret_cast<const uintptr_t*>(a) == 0) continue;
+                        uint32_t h = *reinterpret_cast<const uint32_t*>(a + 0x24);
+                        bool keep = false;
+                        for (int k = 0; k < wlCount; ++k) {
+                            if (wl[k] == h) { keep = true; break; }
+                        }
+                        if (keep) continue;
+                        uint32_t& flags = *reinterpret_cast<uint32_t*>(a + 0x8C);
+                        bool isHidden = (flags & kHideBits) == kHideBits;
+                        if (hidden && !isHidden) { flags |= kHideBits; ++updated; }
+                        else if (!hidden && isHidden) { flags &= ~kHideBits; ++updated; }
+                    }
+                }
+                cur = regEnd;
             }
         } __finally {
             reinterpret_cast<Lock>(g_base + kUnlock)(guard);
@@ -192,6 +287,32 @@ const char* setActionInput(int actionHandle, uint16_t id1, uint16_t id2) {
 int setActionsByNameHidden(uint32_t nameHash, bool hidden) {
     if (nameHash == 0 || !g_base) return -1;
     return setActionsByNameHiddenRaw(nameHash, hidden);
+}
+
+int listActiveActionHashes(ActionHashRow* out, int cap) {
+    if (!out || cap <= 0 || !g_base) return -1;
+    static RawActionSlot raw[4096];
+    int n = collectActionSlotsRaw(raw, 4096);
+    if (n <= 0) return n;
+    int unique = 0;
+    for (int i = 0; i < n; ++i) {
+        int found = -1;
+        for (int j = 0; j < unique; ++j) {
+            if (out[j].hash == raw[i].hash) { found = j; break; }
+        }
+        if (found >= 0) {
+            ++out[found].count;
+            if (raw[i].hidden) ++out[found].hidden;
+        } else if (unique < cap) {
+            out[unique++] = {raw[i].hash, 1, raw[i].hidden ? 1 : 0};
+        }
+    }
+    return unique;
+}
+
+int setAllBuiltInActionsHidden(bool hidden, const uint32_t* whitelist, int whitelistCount) {
+    if (!g_base) return -1;
+    return setAllBuiltInActionsHiddenRaw(hidden, whitelist, whitelistCount);
 }
 
 }  // namespace native_interactions

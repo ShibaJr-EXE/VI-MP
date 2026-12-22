@@ -2228,11 +2228,83 @@ int l_set_action_input(lua_State* L) {
     return blipResult(L, native_interactions::setActionInput(handle, id1, id2));
 }
 
+int l_get_world_place_categories(lua_State* L) {
+    lua_newtable(L);
+    if (!g_env.worldPlaceCategories) return 1;
+    auto cats = g_env.worldPlaceCategories();
+    for (size_t i = 0; i < cats.size(); ++i) {
+        lua_createtable(L, 0, 4);
+        lua_pushinteger(L, static_cast<lua_Integer>(cats[i].hash));   lua_setfield(L, -2, "hash");
+        lua_pushinteger(L, static_cast<lua_Integer>(cats[i].parent)); lua_setfield(L, -2, "parent");
+        lua_pushinteger(L, cats[i].total);   lua_setfield(L, -2, "total");
+        lua_pushinteger(L, cats[i].enabled); lua_setfield(L, -2, "enabled");
+        lua_rawseti(L, -2, static_cast<lua_Integer>(i + 1));
+    }
+    return 1;
+}
+
+int l_set_world_place_category_enabled(lua_State* L) {
+    if (!g_env.setWorldPlaceCategoryEnabled) {
+        lua_pushinteger(L, -1);
+        return 1;
+    }
+    uint32_t catHash = static_cast<uint32_t>(argHash(L, 1));
+    bool enabled = lua_toboolean(L, 2) != 0;
+    lua_pushinteger(L, g_env.setWorldPlaceCategoryEnabled(catHash, enabled));
+    return 1;
+}
+
 int l_set_actions_by_name_hidden(lua_State* L) {
-    uint32_t nameHash = static_cast<uint32_t>(luaL_checkinteger(L, 1));
+    uint32_t nameHash = static_cast<uint32_t>(argHash(L, 1));
     bool hidden = lua_isnone(L, 2) ? true : (lua_toboolean(L, 2) != 0);
     lua_pushinteger(L, native_interactions::setActionsByNameHidden(nameHash, hidden));
     return 1;
+}
+
+int l_get_player_action_hashes(lua_State* L) {
+    lua_newtable(L);
+    native_interactions::ActionHashRow rows[512];
+    int n = native_interactions::listActiveActionHashes(rows, 512);
+    for (int i = 0; i < n; ++i) {
+        lua_createtable(L, 0, 3);
+        lua_pushinteger(L, static_cast<lua_Integer>(rows[i].hash)); lua_setfield(L, -2, "hash");
+        lua_pushinteger(L, rows[i].count);  lua_setfield(L, -2, "count");
+        lua_pushinteger(L, rows[i].hidden); lua_setfield(L, -2, "hidden");
+        lua_rawseti(L, -2, i + 1);
+    }
+    return 1;
+}
+
+int l_set_all_builtin_actions_hidden(lua_State* L) {
+    bool hidden = lua_toboolean(L, 1) != 0;
+    std::vector<uint32_t> wl;
+    if (lua_istable(L, 2)) {
+        lua_Integer len = static_cast<lua_Integer>(lua_rawlen(L, 2));
+        for (lua_Integer i = 1; i <= len && wl.size() < 32; ++i) {
+            lua_rawgeti(L, 2, i);
+            wl.push_back(static_cast<uint32_t>(lua_tointeger(L, -1)));
+            lua_pop(L, 1);
+        }
+    }
+    if (g_env.setBuiltInActionsHidden) {
+        g_env.setBuiltInActionsHidden(hidden, wl);
+        lua_pushinteger(L, 1);
+        return 1;
+    }
+    lua_pushinteger(L, native_interactions::setAllBuiltInActionsHidden(hidden, wl.data(), static_cast<int>(wl.size())));
+    return 1;
+}
+
+int l_clear_world_pickup_drops(lua_State* L) {
+    float radius = static_cast<float>(luaL_optnumber(L, 1, 25.0));
+    lua_pushinteger(L, g_env.clearWorldPickupDrops ? g_env.clearWorldPickupDrops(radius) : -1);
+    return 1;
+}
+
+int l_set_world_pickup_drops_cleared(lua_State* L) {
+    bool enabled = lua_toboolean(L, 1) != 0;
+    if (g_env.setWorldPickupDropsCleared) g_env.setWorldPickupDropsCleared(enabled);
+    return 0;
 }
 
 // ---- the game's prompts (native_prompts.h) --------------------------------------------------------------
@@ -3522,6 +3594,18 @@ bool startResource(const std::string& name, const std::vector<std::string>& scri
     lua_pushlightuserdata(L, raw);
     lua_pushcclosure(L, l_blip_legend, 1);
     lua_setglobal(L, "SetBlipInLegend");
+    lua_pushcfunction(L, l_get_world_place_categories);
+    lua_setglobal(L, "GetWorldPlaceCategories");
+    lua_pushcfunction(L, l_set_world_place_category_enabled);
+    lua_setglobal(L, "SetWorldPlaceCategoryEnabled");
+    lua_pushcfunction(L, l_get_player_action_hashes);
+    lua_setglobal(L, "GetPlayerActionHashes");
+    lua_pushcfunction(L, l_set_all_builtin_actions_hidden);
+    lua_setglobal(L, "SetAllBuiltInActionsHidden");
+    lua_pushcfunction(L, l_clear_world_pickup_drops);
+    lua_setglobal(L, "ClearWorldPickupDrops");
+    lua_pushcfunction(L, l_set_world_pickup_drops_cleared);
+    lua_setglobal(L, "SetWorldPickupDropsCleared");
     using map_categories::Action;
     const std::pair<const char*, Action> mapActions[] = {
         {"CreateMapCategory", Action::Tab}, {"CreateMapGroup", Action::Group},

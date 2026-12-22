@@ -64,6 +64,7 @@
 #include "native_prompts.h"
 #include "native_blip_names.h"
 #include "native_interactions.h"
+#include "world_pickups.h"
 #include "blip_legend.h"
 #include "map_categories.h"
 #include "map_tooltip.h"
@@ -10116,6 +10117,93 @@ bool guardedJustPressed(Hash action, bool& out) {
         return true;
     } __except (EXCEPTION_EXECUTE_HANDLER) { return false; }
 }
+
+static bool g_clearWorldPickupDrops = true;
+static uint64_t g_lastPickupClear = 0;
+
+// Removes/hides GTA VI's built-in ambient/MLO loose pickup props (cash, drugs, pills, armour, ammo,
+// unattached world weapons, cigarettes, drinkables, collectables, cards) via fwEntityPoolTable[4] (CObject).
+// Mission entities (script-spawned CreateObject props), props attached to a ped, doors, and static furniture
+// are NEVER touched.
+static int clearWorldPickupDropsOnce(float radius = 60.0f) {
+    if (getGameVersion() != 1794606036u || clearworld::g_refBroken) return 0;
+    Ped me = PLAYER::PLAYER_PED_ID();
+    if (!me.valid()) return 0;
+    Vector3 mp = ENTITY::GET_ENTITY_COORDS(me, FALSE);
+    const float r2 = radius * radius;
+    uintptr_t base = reinterpret_cast<uintptr_t>(getGameBase());
+    uint64_t opool = 0, oentries = 0;
+    uint32_t oitem = 0, ocap = 0;
+    if (!readU64(base + 0xABBE7C0 + 8 * 4, opool) || !opool ||
+        !readU64(opool, oentries) || !oentries ||
+        !readU32(opool + 8, oitem) || oitem < 0x40 || oitem > 0x2000 ||
+        !readU32(opool + 0xC, ocap) || ocap == 0 || ocap > 65536)
+        return 0;
+
+    const auto& keys = world_pickups::modelKeys();
+    const auto& safes = world_pickups::safeModels();
+    int removed = 0;
+    uintptr_t cur = oentries, endAddr = oentries + static_cast<size_t>(ocap) * oitem;
+    while (cur < endAddr) {
+        MEMORY_BASIC_INFORMATION mem{};
+        if (!VirtualQuery(reinterpret_cast<const void*>(cur), &mem, sizeof mem) || mem.RegionSize == 0) break;
+        uintptr_t regEnd = reinterpret_cast<uintptr_t>(mem.BaseAddress) + mem.RegionSize;
+        if (regEnd > endAddr) regEnd = endAddr;
+        if (mem.State == MEM_COMMIT && (mem.Protect & (PAGE_READWRITE | PAGE_EXECUTE_READWRITE))) {
+            size_t i0 = (cur - oentries + oitem - 1) / oitem;
+            size_t i1 = (regEnd - oentries) / oitem;
+            for (size_t i = i0; i < i1 && i < ocap; ++i) {
+                uintptr_t p = oentries + i * oitem;
+                uint64_t dyn = 0, mi = 0, model = 0;
+                uint32_t idx = 0;
+                if (!readU64(p + 0x20, dyn) || !dyn || !readU32(dyn + 0x5C, idx)) continue;
+                mi = modelInfoOf(idx);
+                if (!mi || !readU64(mi + 0x60, model)) continue;
+                const bool isPickup = (keys.find(model) != keys.end());
+                const bool isSafe = (!isPickup && safes.find(model) != safes.end());
+                if (!isPickup && !isSafe) continue;
+                float ex = 0, ey = 0, ez = 0;
+                if (!population::entityPos(p, ex, ey, ez)) continue;
+                float dx = ex - mp.x, dy = ey - mp.y, dz = ez - mp.z;
+                if (dx * dx + dy * dy + dz * dz > r2) continue;
+                Entity e;
+                if (!clearworld::refOf(p, e) || !ENTITY::DOES_ENTITY_EXIST(e)) continue;
+                if (!ENTITY::IS_ENTITY_VISIBLE(e)) continue;
+                if (vh::invoke<BOOL>(0xB24B442EEC7E6F09ull, e)) continue;  // IS_ENTITY_A_MISSION_ENTITY
+                if (vh::invoke<BOOL>(0x12D3576537BEEAC2ull, e)) continue;  // IS_ENTITY_ATTACHED_TO_ANY_PED
+                if (isSafe) {
+                    Vector3 pos = ENTITY::GET_ENTITY_COORDS(e, FALSE);
+                    Vector3 rot = ENTITY::GET_ENTITY_ROTATION(e, 2);
+                    ENTITY::SET_ENTITY_VISIBLE(e, FALSE);
+                    ENTITY::SET_ENTITY_COLLISION(e, FALSE, FALSE, FALSE);
+                    ENTITY::SET_ENTITY_AS_MISSION_ENTITY(e, TRUE, TRUE);
+                    OBJECT::DELETE_OBJECT(reinterpret_cast<Any>(&e));
+                    if (ENTITY::DOES_ENTITY_EXIST(e)) ENTITY::DELETE_ENTITY(reinterpret_cast<Any>(&e));
+                    Object clone{};
+                    if (guardedSpawnObject(model, pos, &clone)) {
+                        ENTITY::SET_ENTITY_AS_MISSION_ENTITY(clone, TRUE, TRUE);
+                        ENTITY::SET_ENTITY_ROTATION(clone, rot, 2, TRUE);
+                        ENTITY::FREEZE_ENTITY_POSITION(clone, TRUE);
+                        logf("pickup-clear: replaced SP safe model=0x%016llX with clean clone at (%.2f,%.2f,%.2f)",
+                             static_cast<unsigned long long>(model), pos.x, pos.y, pos.z);
+                    }
+                } else {
+                    if (ENTITY::IS_ENTITY_ATTACHED(e)) ENTITY::DETACH_ENTITY(e, FALSE, FALSE);
+                    ENTITY::SET_ENTITY_VISIBLE(e, FALSE);
+                    ENTITY::SET_ENTITY_COLLISION(e, FALSE, FALSE, FALSE);
+                    ENTITY::SET_ENTITY_AS_MISSION_ENTITY(e, TRUE, TRUE);
+                    OBJECT::DELETE_OBJECT(reinterpret_cast<Any>(&e));
+                    if (ENTITY::DOES_ENTITY_EXIST(e)) ENTITY::DELETE_ENTITY(reinterpret_cast<Any>(&e));
+                    logf("pickup-clear: removed world pickup model=0x%016llX pos=(%.1f,%.1f,%.1f)",
+                         static_cast<unsigned long long>(model), ex, ey, ez);
+                }
+                ++removed;
+            }
+        }
+        cur = regEnd;
+    }
+    return removed;
+}
 void inputFrame(Ped me, uint64_t now) {
     static const Hash kDuck = static_cast<Hash>(joaatName("INPUT_DUCK")), kSprint = static_cast<Hash>(joaatName("INPUT_SPRINT"));
     static const Hash kCover = static_cast<Hash>(joaatName("INPUT_COVER"));
@@ -10199,6 +10287,10 @@ void tickBody() {
     console::step(now);  // and in the F8 console
     g_step = "freeroam";
     freeroam::step(me, now);
+    if (g_clearWorldPickupDrops && now - g_lastPickupClear >= 250) {
+        g_lastPickupClear = now;
+        clearWorldPickupDropsOnce(60.0f);
+    }
     gameHudStep();
     phone::step(me, now);
     g_step = "mouse";
@@ -10843,6 +10935,14 @@ void scriptMain() {
             std::vector<scripts::Env::LoadedModel> v;
             for (auto& m : poolModels(2, 8192, used, valid)) v.push_back({m.key, m.nameHash, m.count});
             return v;
+        };
+        env.worldPlaceCategories = freeroam::listPlaceCategories;
+        env.setWorldPlaceCategoryEnabled = freeroam::setPlaceCategoryEnabled;
+        env.setBuiltInActionsHidden = freeroam::setBuiltInActionsHidden;
+        env.clearWorldPickupDrops = [](float radius) -> int { return clearWorldPickupDropsOnce(radius); };
+        env.setWorldPickupDropsCleared = [](bool enabled) {
+            g_clearWorldPickupDrops = enabled;
+            if (enabled) clearWorldPickupDropsOnce(60.0f);
         };
         // GiveWeaponToPed: our own ped only, with the function that arms the copies (weaponsync.h).
         env.askPlayerModel = [](uint64_t model) { return askPlayerModel(model); };
