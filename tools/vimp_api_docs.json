@@ -3316,6 +3316,27 @@
       "summary": "Creates a map/minimap blip at world coordinates.",
       "notes": "GTA VI uses RDR3/VI-style BlipAddFor* natives rather than GTA V's AddBlipFor*.",
       "example": "local blip = BlipAddForCoords(styleHash, vector3(0.0, 0.0, 20.0))"
+    },
+    "ActivateGoalContext": {
+      "params": [{"name": "contextHash", "type": "int", "desc": "Goal context hash."}],
+      "returns": [{"name": "result", "type": "int", "desc": "Returns contextHash when newly activated, or 0 if already active."}],
+      "summary": "Adds a goal context hash to the current script thread's active set.",
+      "notes": "Pair with DeactivateGoalContext to toggle thread-scoped goal contexts.",
+      "example": "local h = GetHashKey('my_goal_ctx')\nif ActivateGoalContext(h) ~= 0 then\n  -- context newly activated\nend\nDeactivateGoalContext(h)"
+    },
+    "DeactivateGoalContext": {
+      "params": [{"name": "contextHash", "type": "int", "desc": "Goal context hash."}],
+      "returns": [],
+      "summary": "Removes a goal context hash from the current script thread's active set.",
+      "notes": "Counterpart to ActivateGoalContext.",
+      "example": "DeactivateGoalContext(GetHashKey('my_goal_ctx'))"
+    },
+    "IsStuntJumpInProgress": {
+      "params": [],
+      "returns": [{"name": "inProgress", "type": "bool", "desc": "True while a stunt jump is active."}],
+      "summary": "Returns whether the player is currently in the middle of a stunt jump.",
+      "notes": "Useful for stunt-jump tracking or preventing HUD/camera conflicts during jumps.",
+      "example": "if IsStuntJumpInProgress() then\n  -- disable conflicting HUD or camera effects\nend"
     }
   }
 }

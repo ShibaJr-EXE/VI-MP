@@ -171,6 +171,21 @@
         "bool"
       ],
       "how": "Game build 1.0.2.1, disassembled: takes (doorId64, flagMask64, enabled) and sets/clears script flag bits on the door record (+0x38). Checked in game."
+    },
+    "0xA2BD4F18E965537B": {
+      "name": "ACTIVATE_GOAL_CONTEXT",
+      "namespace": "MISC",
+      "how": "Game build 1.0.2.1 (3969 story script calls): adds a goal context hash to the current script thread's active set, returning the hash when newly inserted and 0 if already active. Verified live in game across 3 cycles on 0x6BF475D4 (1st=0x6BF475D4, 2nd=0, after DEACTIVATE_GOAL_CONTEXT=0x6BF475D4)."
+    },
+    "0xEB6E2CA502645108": {
+      "name": "DEACTIVATE_GOAL_CONTEXT",
+      "namespace": "MISC",
+      "how": "Game build 1.0.2.1 (4383 story script calls): removes a goal context hash from the current script thread's active set. Verified live in game across 3 cycles paired with ACTIVATE_GOAL_CONTEXT (re-enabling 0x6BF475D4 to return non-zero)."
+    },
+    "0xDF426314DCD4B02A": {
+      "name": "IS_STUNT_JUMP_IN_PROGRESS",
+      "namespace": "MISC",
+      "how": "Game build 1.0.2.1 (4 story script calls): returns whether a stunt jump is currently active in the stunt jump manager. Checked in game across 3 runs (returned false outside stunt jumps)."
     }
   },
   "contributors": {

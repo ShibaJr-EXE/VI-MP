@@ -4,6 +4,7 @@
 // and the names VI:MP found itself (tools/natives_vimp_names.json).
 // { FiveM name, id, result (- none, i int, h hash32, k model key64, f float, b bool, a any, e entity, v vector3), params }
 {"ActivateAudioSlowmoMode", 0x45D148872FEFFA2Dull, '-', "i"},  // ACTIVATE_AUDIO_SLOWMO_MODE
+{"ActivateGoalContext", 0xA2BD4F18E965537Bull, 'i', "i"},  // ACTIVATE_GOAL_CONTEXT
 {"ActivateInteriorEntitySet", 0xEE3128C6E8B2F554ull, '-', "iiib"},  // ACTIVATE_INTERIOR_ENTITY_SET
 {"ActivatePhysics", 0x0F1DF8CF8EFCEE52ull, '-', "e"},  // ACTIVATE_PHYSICS
 {"AddAmbientAvoidanceRestriction", 0x6B1BD1794A92BE59ull, '-', "ihihhhib"},  // _ADD_AMBIENT_AVOIDANCE_RESTRICTION
@@ -223,6 +224,7 @@
 {"DatabindingWriteDataFloat", 0x14EA256C20AFB413ull, '-', "if"},  // _DATABINDING_WRITE_DATA_FLOAT
 {"DatabindingWriteDataInt", 0xC8994726CCA3C094ull, '-', "ii"},  // _DATABINDING_WRITE_DATA_INT
 {"DeactivateAudioSlowmoMode", 0x4CD9D3A92239CA2Aull, '-', "i"},  // DEACTIVATE_AUDIO_SLOWMO_MODE
+{"DeactivateGoalContext", 0xEB6E2CA502645108ull, '-', "i"},  // DEACTIVATE_GOAL_CONTEXT
 {"DeactivateInteriorEntitySet", 0xF85AE000CC47E5D3ull, '-', "iib"},  // DEACTIVATE_INTERIOR_ENTITY_SET
 {"DecorExistOn", 0xCB9B2320262E3240ull, 'b', "ei"},  // DECOR_EXIST_ON
 {"DecorGetBool", 0x8E544E68210C0E4Full, 'b', "ei"},  // DECOR_GET_BOOL
@@ -704,7 +706,7 @@
 {"GetScenarioPointEntity", 0x1682C3978B98E9A1ull, 'e', "e"},  // _GET_SCENARIO_POINT_ENTITY
 {"GetScenarioPointHeading", 0xB4557A3C46C158E7ull, 'f', "eb"},  // _GET_SCENARIO_POINT_HEADING
 {"GetScenarioPointPedIsUsing", 0x90ADCA6520866CCAull, 'e', "eb"},  // _GET_SCENARIO_POINT_PED_IS_USING
-{"GetScenarioPointType", 0x5197855056DBAF4Aull, 'h', "e"},  // _GET_SCENARIO_POINT_TYPE
+{"GetScenarioPointType", 0x5197855056DBAF4Aull, 'h', "ai"},  // _GET_SCENARIO_POINT_TYPE
 {"GetScenarioPointTypePedIsUsing", 0xAA78625DD2FA8E44ull, 'i', "e"},  // _GET_SCENARIO_POINT_TYPE_PED_IS_USING
 {"GetScenarioPointsInArea", 0x1421E34ACBA13C48ull, 'i', "vfa"},  // GET_SCENARIO_POINTS_IN_AREA
 {"GetScreenCoordFromWorldCoord", 0x3374F13934AF2850ull, 'b', "vaa"},  // GET_SCREEN_COORD_FROM_WORLD_COORD
@@ -1111,7 +1113,7 @@
 {"IsRecipeAvailableForVehicle", 0x2A3EF9B7C56C783Aull, 'b', "ei"},  // IS_RECIPE_AVAILABLE_FOR_VEHICLE
 {"IsScenarioBlockingAreaValid", 0x144626C96E5A0634ull, 'b', "i"},  // _IS_SCENARIO_BLOCKING_AREA_VALID
 {"IsScenarioPointActive", 0xA9FF9AF6F33C92BEull, 'b', "e"},  // _IS_SCENARIO_POINT_ACTIVE
-{"IsScenarioPointFlagSet", 0xD047F9AF7A963C72ull, 'b', "ei"},  // _IS_SCENARIO_POINT_FLAG_SET
+{"IsScenarioPointFlagSet", 0xD047F9AF7A963C72ull, 'b', "aii"},  // _IS_SCENARIO_POINT_FLAG_SET
 {"IsScreenFadedIn", 0x0430B50DC8065BD9ull, 'b', ""},  // IS_SCREEN_FADED_IN
 {"IsScreenFadedOut", 0x20D007B80AB8D37Full, 'b', ""},  // IS_SCREEN_FADED_OUT
 {"IsScreenFadingIn", 0x005D10DBF313339Cull, 'b', ""},  // IS_SCREEN_FADING_IN
@@ -1126,6 +1128,7 @@
 {"IsSpecialAbilityActive", 0x82569A0F4E9DDC34ull, 'b', "ei"},  // IS_SPECIAL_ABILITY_ACTIVE
 {"IsSpecialAbilityEnabled", 0xA062B76B21937A68ull, 'b', "ei"},  // IS_SPECIAL_ABILITY_ENABLED
 {"IsSphereVisible", 0x05D67639D16BE4A0ull, 'b', "vf"},  // IS_SPHERE_VISIBLE
+{"IsStuntJumpInProgress", 0xDF426314DCD4B02Aull, 'b', ""},  // IS_STUNT_JUMP_IN_PROGRESS
 {"IsSwitchReadyForDescent", 0x7E8A1661E70C1641ull, 'b', ""},  // IS_SWITCH_READY_FOR_DESCENT
 {"IsSwitchSkippingDescent", 0xA927CEBDEDC50CFBull, 'b', ""},  // IS_SWITCH_SKIPPING_DESCENT
 {"IsSwitchToMultiFirstpartFinished", 0x2DDE16B244EC816Full, 'b', ""},  // IS_SWITCH_TO_MULTI_FIRSTPART_FINISHED
@@ -4232,7 +4235,6 @@
 {"N_0xa295a3e7493c5d63", 0xA295A3E7493C5D63ull, '-', "eefiif"},  // _0xA295A3E7493C5D63
 {"N_0xa2a64f95e82383dd", 0xA2A64F95E82383DDull, '-', "a"},  // _0xA2A64F95E82383DD
 {"N_0xa2ba141a894aaf2e", 0xA2BA141A894AAF2Eull, 'f', ""},  // _0xA2BA141A894AAF2E
-{"N_0xa2bd4f18e965537b", 0xA2BD4F18E965537Bull, 'i', "i"},  // _0xA2BD4F18E965537B
 {"N_0xa2db9d3c520e55c6", 0xA2DB9D3C520E55C6ull, 'b', "eib"},  // _0xA2DB9D3C520E55C6
 {"N_0xa2e21e7bb392a436", 0xA2E21E7BB392A436ull, 'b', "i"},  // _0xA2E21E7BB392A436
 {"N_0xa2ec0942bad52d3c", 0xA2EC0942BAD52D3Cull, '-', "eh"},  // _0xA2EC0942BAD52D3C
@@ -5407,7 +5409,6 @@
 {"N_0xdf219ce5868c4dd8", 0xDF219CE5868C4DD8ull, 'b', "ib"},  // _0xDF219CE5868C4DD8
 {"N_0xdf2317713b018019", 0xDF2317713B018019ull, 'b', "ei"},  // _0xDF2317713B018019
 {"N_0xdf23dd34c99ffef8", 0xDF23DD34C99FFEF8ull, 'h', "e"},  // _0xDF23DD34C99FFEF8
-{"N_0xdf426314dcd4b02a", 0xDF426314DCD4B02Aull, 'b', ""},  // _0xDF426314DCD4B02A
 {"N_0xdf53bc95d788c9f5", 0xDF53BC95D788C9F5ull, '-', "h"},  // _0xDF53BC95D788C9F5
 {"N_0xdf5bb823580520a2", 0xDF5BB823580520A2ull, '-', "eebii"},  // _0xDF5BB823580520A2
 {"N_0xdf64cd687f057374", 0xDF64CD687F057374ull, 'h', "a"},  // _0xDF64CD687F057374
@@ -5638,7 +5639,6 @@
 {"N_0xeb259a73699446f5", 0xEB259A73699446F5ull, '-', "iiiibbfi"},  // _0xEB259A73699446F5
 {"N_0xeb2f15f6f8c0a648", 0xEB2F15F6F8C0A648ull, 'i', "i"},  // _0xEB2F15F6F8C0A648
 {"N_0xeb4bda9d2f48b992", 0xEB4BDA9D2F48B992ull, '-', "fff"},  // _0xEB4BDA9D2F48B992
-{"N_0xeb6e2ca502645108", 0xEB6E2CA502645108ull, '-', "i"},  // _0xEB6E2CA502645108
 {"N_0xeb7b262e17c63aed", 0xEB7B262E17C63AEDull, '-', "i"},  // _0xEB7B262E17C63AED
 {"N_0xeb7f0f5f5731e5b8", 0xEB7F0F5F5731E5B8ull, '-', ""},  // _0xEB7F0F5F5731E5B8
 {"N_0xeb91589df2ad15b8", 0xEB91589DF2AD15B8ull, '-', "ei"},  // _0xEB91589DF2AD15B8
@@ -7065,7 +7065,6 @@
 {"TriggerTrainWhistle", 0x9CA33D4D301EDD13ull, '-', "eibb"},  // _TRIGGER_TRAIN_WHISTLE
 {"Ui3dsceneClearPatchedData", 0x7FD1CCEAE434BF6Dull, '-', ""},  // UI3DSCENE_CLEAR_PATCHED_DATA
 {"UiPromptClearHorizontalOrientation", 0xBEBD6CD59F6ACA73ull, '-', "i"},  // _UI_PROMPT_CLEAR_HORIZONTAL_ORIENTATION
-{"UiPromptContextSetEntity", 0x998BDC41B2EF8BF9ull, '-', "ie"},  // _UI_PROMPT_CONTEXT_SET_ENTITY
 {"UiPromptContextSetPoint", 0xD3C7B04C517B3A11ull, '-', "iv"},  // _UI_PROMPT_CONTEXT_SET_POINT
 {"UiPromptContextSetRadius", 0x48835B97F38E7FFEull, '-', "if"},  // _UI_PROMPT_CONTEXT_SET_RADIUS
 {"UiPromptContextSetVolume", 0x998BDC41B2EF8BF9ull, '-', "ie"},  // _UI_PROMPT_CONTEXT_SET_VOLUME
