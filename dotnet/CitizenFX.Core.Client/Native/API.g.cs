@@ -1776,8 +1776,6 @@ namespace CitizenFX.Core.Native
         public static void N_0x150500a642e44e63(int p0, float p1, float p2) => Run("N_0x150500a642e44e63", p0, p1, p2);
         public static void N_0x15233839fd942f2f(int p0, bool p1) => Run("N_0x15233839fd942f2f", p0, p1);
         public static int N_0x15235934f23a5f99() => Get<int>("N_0x15235934f23a5f99");
-        public static void N_0x152651b84d5e9bbb(int p0, Vector3 p1, int p2, float p3, float p4, int p5, int p6, InputArgument p7, int p8) => Run("N_0x152651b84d5e9bbb", p0, p1, p2, p3, p4, p5, p6, p7, p8);
-        public static void N_0x152651b84d5e9bbb(int p0, float p1X, float p1Y, float p1Z, int p2, float p3, float p4, int p5, int p6, InputArgument p7, int p8) => N_0x152651b84d5e9bbb(p0, new Vector3(p1X, p1Y, p1Z), p2, p3, p4, p5, p6, p7, p8);
         public static int N_0x1526d90058e77b0b(int p0, int p1) => Get<int>("N_0x1526d90058e77b0b", p0, p1);
         public static bool N_0x1595c752d7f33290(int p0) => Get<bool>("N_0x1595c752d7f33290", p0);
         public static uint N_0x15a1b2441a62c3a7(int p0) => Get<uint>("N_0x15a1b2441a62c3a7", p0);
@@ -3759,7 +3757,6 @@ namespace CitizenFX.Core.Native
         public static void N_0x7b979fb614c5499e(int p0, bool p1) => Run("N_0x7b979fb614c5499e", p0, p1);
         public static void N_0x7baa80094083d246(int p0, int p1) => Run("N_0x7baa80094083d246", p0, p1);
         public static void N_0x7bb997e1b75ed3f8(int p0, int p1) => Run("N_0x7bb997e1b75ed3f8", p0, p1);
-        public static void N_0x7bbff09d6fe42966(int p0, int p1, bool p2, int p3, float p4, float p5, float p6, float p7, int p8) => Run("N_0x7bbff09d6fe42966", p0, p1, p2, p3, p4, p5, p6, p7, p8);
         public static void N_0x7bc0be6506cae7aa(int p0, int p1) => Run("N_0x7bc0be6506cae7aa", p0, p1);
         public static bool N_0x7bc29bddf6231cc4(int p0, int p1, int p2) => Get<bool>("N_0x7bc29bddf6231cc4", p0, p1, p2);
         public static int N_0x7bd20023ef9828a2(int p0, int p1, int p2) => Get<int>("N_0x7bd20023ef9828a2", p0, p1, p2);
@@ -7370,12 +7367,15 @@ namespace CitizenFX.Core.Native
         public static void TaskGoToCoordAnyMeansExtraParamsWithCruiseSpeed(int p0, float p1X, float p1Y, float p1Z, float p2, int p3, bool p4, InputArgument p5, float p6, float p7, float p8, int p9, float p10, float p11, InputArgument p12) => TaskGoToCoordAnyMeansExtraParamsWithCruiseSpeed(p0, new Vector3(p1X, p1Y, p1Z), p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12);
         public static void TaskGoToCoordWhileAimingAtCoord(int p0, Vector3 p1, Vector3 p2, float p3, float p4, int p5, int p6, InputArgument p7, int p8) => Run("TaskGoToCoordWhileAimingAtCoord", p0, p1, p2, p3, p4, p5, p6, p7, p8);
         public static void TaskGoToCoordWhileAimingAtCoord(int p0, float p1X, float p1Y, float p1Z, float p2X, float p2Y, float p2Z, float p3, float p4, int p5, int p6, InputArgument p7, int p8) => TaskGoToCoordWhileAimingAtCoord(p0, new Vector3(p1X, p1Y, p1Z), new Vector3(p2X, p2Y, p2Z), p3, p4, p5, p6, p7, p8);
+        public static void TaskGoToCoordWhileAimingAtEntity(int p0, Vector3 p1, int p2, float p3, float p4, int p5, int p6, InputArgument p7, int p8) => Run("TaskGoToCoordWhileAimingAtEntity", p0, p1, p2, p3, p4, p5, p6, p7, p8);
+        public static void TaskGoToCoordWhileAimingAtEntity(int p0, float p1X, float p1Y, float p1Z, int p2, float p3, float p4, int p5, int p6, InputArgument p7, int p8) => TaskGoToCoordWhileAimingAtEntity(p0, new Vector3(p1X, p1Y, p1Z), p2, p3, p4, p5, p6, p7, p8);
         public static void TaskGoToEntity(int p0, int p1, int p2, float p3, float p4) => Run("TaskGoToEntity", p0, p1, p2, p3, p4);
         public static void TaskGoToEntityWhileAimingAtCoord(int p0, int p1, Vector3 p2, float p3, float p4, int p5, int p6, InputArgument p7) => Run("TaskGoToEntityWhileAimingAtCoord", p0, p1, p2, p3, p4, p5, p6, p7);
         public static void TaskGoToEntityWhileAimingAtCoord(int p0, int p1, float p2X, float p2Y, float p2Z, float p3, float p4, int p5, int p6, InputArgument p7) => TaskGoToEntityWhileAimingAtCoord(p0, p1, new Vector3(p2X, p2Y, p2Z), p3, p4, p5, p6, p7);
         public static void TaskGoToEntityWhileAimingAtEntity(int p0, int p1, int p2, float p3, float p4, int p5, int p6, InputArgument p7) => Run("TaskGoToEntityWhileAimingAtEntity", p0, p1, p2, p3, p4, p5, p6, p7);
         public static void TaskGotoEntityOffset(int p0, int p1, int p2, float p3, float p4, float p5, int p6) => Run("TaskGotoEntityOffset", p0, p1, p2, p3, p4, p5, p6);
         public static void TaskGotoEntityOffsetXy(int p0, int p1, int p2, float p3, float p4, float p5, float p6, int p7) => Run("TaskGotoEntityOffsetXy", p0, p1, p2, p3, p4, p5, p6, p7);
+        public static void TaskGotoEntityOffsetXyAiming(int p0, int p1, bool p2, int p3, float p4, float p5, float p6, float p7, int p8) => Run("TaskGotoEntityOffsetXyAiming", p0, p1, p2, p3, p4, p5, p6, p7, p8);
         public static int TaskGrapple(int p0) => Get<int>("TaskGrapple", p0);
         public static void TaskGuardAssignedDefensiveArea(int p0, Vector3 p1, float p2, float p3, int p4) => Run("TaskGuardAssignedDefensiveArea", p0, p1, p2, p3, p4);
         public static void TaskGuardAssignedDefensiveArea(int p0, float p1X, float p1Y, float p1Z, float p2, float p3, int p4) => TaskGuardAssignedDefensiveArea(p0, new Vector3(p1X, p1Y, p1Z), p2, p3, p4);

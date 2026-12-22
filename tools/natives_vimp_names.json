@@ -171,6 +171,16 @@
         "bool"
       ],
       "how": "Game build 1.0.2.1, disassembled: takes (doorId64, flagMask64, enabled) and sets/clears script flag bits on the door record (+0x38). Checked in game."
+    },
+    "0x152651B84D5E9BBB": {
+      "name": "TASK_GO_TO_COORD_WHILE_AIMING_AT_ENTITY",
+      "namespace": "TASK",
+      "how": "Hash rule: swapped+inverted GTA V id 0xB2A16444EAD9AE47 (TASK_GO_TO_COORD_WHILE_AIMING_AT_ENTITY), 485 story script calls. Verified live in game across 2 runs: spawned NPC walked directly to target coord (6.00m -> 0.92m in run 1; 6.00m -> 2.06m in run 2)."
+    },
+    "0x7BBFF09D6FE42966": {
+      "name": "TASK_GOTO_ENTITY_OFFSET_XY_AIMING",
+      "namespace": "TASK",
+      "how": "Hash rule: swapped+inverted RDR2 id 0x901BD69984400F62 (TASK_GOTO_ENTITY_OFFSET_XY_AIMING). Checked in game across 2 runs on a spawned NPC without error."
     }
   },
   "contributors": {

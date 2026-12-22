@@ -704,7 +704,7 @@
 {"GetScenarioPointEntity", 0x1682C3978B98E9A1ull, 'e', "e"},  // _GET_SCENARIO_POINT_ENTITY
 {"GetScenarioPointHeading", 0xB4557A3C46C158E7ull, 'f', "eb"},  // _GET_SCENARIO_POINT_HEADING
 {"GetScenarioPointPedIsUsing", 0x90ADCA6520866CCAull, 'e', "eb"},  // _GET_SCENARIO_POINT_PED_IS_USING
-{"GetScenarioPointType", 0x5197855056DBAF4Aull, 'h', "e"},  // _GET_SCENARIO_POINT_TYPE
+{"GetScenarioPointType", 0x5197855056DBAF4Aull, 'h', "ai"},  // _GET_SCENARIO_POINT_TYPE
 {"GetScenarioPointTypePedIsUsing", 0xAA78625DD2FA8E44ull, 'i', "e"},  // _GET_SCENARIO_POINT_TYPE_PED_IS_USING
 {"GetScenarioPointsInArea", 0x1421E34ACBA13C48ull, 'i', "vfa"},  // GET_SCENARIO_POINTS_IN_AREA
 {"GetScreenCoordFromWorldCoord", 0x3374F13934AF2850ull, 'b', "vaa"},  // GET_SCREEN_COORD_FROM_WORLD_COORD
@@ -1111,7 +1111,7 @@
 {"IsRecipeAvailableForVehicle", 0x2A3EF9B7C56C783Aull, 'b', "ei"},  // IS_RECIPE_AVAILABLE_FOR_VEHICLE
 {"IsScenarioBlockingAreaValid", 0x144626C96E5A0634ull, 'b', "i"},  // _IS_SCENARIO_BLOCKING_AREA_VALID
 {"IsScenarioPointActive", 0xA9FF9AF6F33C92BEull, 'b', "e"},  // _IS_SCENARIO_POINT_ACTIVE
-{"IsScenarioPointFlagSet", 0xD047F9AF7A963C72ull, 'b', "ei"},  // _IS_SCENARIO_POINT_FLAG_SET
+{"IsScenarioPointFlagSet", 0xD047F9AF7A963C72ull, 'b', "aii"},  // _IS_SCENARIO_POINT_FLAG_SET
 {"IsScreenFadedIn", 0x0430B50DC8065BD9ull, 'b', ""},  // IS_SCREEN_FADED_IN
 {"IsScreenFadedOut", 0x20D007B80AB8D37Full, 'b', ""},  // IS_SCREEN_FADED_OUT
 {"IsScreenFadingIn", 0x005D10DBF313339Cull, 'b', ""},  // IS_SCREEN_FADING_IN
@@ -1654,7 +1654,6 @@
 {"N_0x150500a642e44e63", 0x150500A642E44E63ull, '-', "eff"},  // _0x150500A642E44E63
 {"N_0x15233839fd942f2f", 0x15233839FD942F2Full, '-', "ib"},  // _0x15233839FD942F2F
 {"N_0x15235934f23a5f99", 0x15235934F23A5F99ull, 'a', ""},  // _0x15235934F23A5F99
-{"N_0x152651b84d5e9bbb", 0x152651B84D5E9BBBull, '-', "eveffiihe"},  // _0x152651B84D5E9BBB
 {"N_0x1526d90058e77b0b", 0x1526D90058E77B0Bull, 'e', "ei"},  // _0x1526D90058E77B0B
 {"N_0x1595c752d7f33290", 0x1595C752D7F33290ull, 'b', "e"},  // _0x1595C752D7F33290
 {"N_0x15a1b2441a62c3a7", 0x15A1B2441A62C3A7ull, 'h', "i"},  // _0x15A1B2441A62C3A7
@@ -3539,7 +3538,6 @@
 {"N_0x7b979fb614c5499e", 0x7B979FB614C5499Eull, '-', "eb"},  // _0x7B979FB614C5499E
 {"N_0x7baa80094083d246", 0x7BAA80094083D246ull, '-', "ii"},  // _0x7BAA80094083D246
 {"N_0x7bb997e1b75ed3f8", 0x7BB997E1B75ED3F8ull, '-', "ei"},  // _0x7BB997E1B75ED3F8
-{"N_0x7bbff09d6fe42966", 0x7BBFF09D6FE42966ull, '-', "eebiffffi"},  // _0x7BBFF09D6FE42966
 {"N_0x7bc0be6506cae7aa", 0x7BC0BE6506CAE7AAull, '-', "ie"},  // _0x7BC0BE6506CAE7AA
 {"N_0x7bc29bddf6231cc4", 0x7BC29BDDF6231CC4ull, 'b', "eii"},  // _0x7BC29BDDF6231CC4
 {"N_0x7bd20023ef9828a2", 0x7BD20023EF9828A2ull, 'e', "iii"},  // _0x7BD20023EF9828A2
@@ -6959,11 +6957,13 @@
 {"TaskGoToCoordAnyMeansExtraParams", 0x3024E436E22BA061ull, '-', "evfebhfffif"},  // TASK_GO_TO_COORD_ANY_MEANS_EXTRA_PARAMS
 {"TaskGoToCoordAnyMeansExtraParamsWithCruiseSpeed", 0xACE584FD471329E0ull, '-', "evfebhfffiffa"},  // TASK_GO_TO_COORD_ANY_MEANS_EXTRA_PARAMS_WITH_CRUISE_SPEED
 {"TaskGoToCoordWhileAimingAtCoord", 0xC7A4753FEECEA54Cull, '-', "evvffiihe"},  // TASK_GO_TO_COORD_WHILE_AIMING_AT_COORD
+{"TaskGoToCoordWhileAimingAtEntity", 0x152651B84D5E9BBBull, '-', "eveffiihe"},  // TASK_GO_TO_COORD_WHILE_AIMING_AT_ENTITY
 {"TaskGoToEntity", 0x14F2E77D95F8EDBAull, '-', "eeiff"},  // TASK_GO_TO_ENTITY
 {"TaskGoToEntityWhileAimingAtCoord", 0x48C6231AFB8FE7CDull, '-', "eevffiih"},  // TASK_GO_TO_ENTITY_WHILE_AIMING_AT_COORD
 {"TaskGoToEntityWhileAimingAtEntity", 0x2CADEF1668B9A779ull, '-', "eeeffiih"},  // TASK_GO_TO_ENTITY_WHILE_AIMING_AT_ENTITY
 {"TaskGotoEntityOffset", 0x021421D81C64B00Bull, '-', "eeifffi"},  // TASK_GOTO_ENTITY_OFFSET
 {"TaskGotoEntityOffsetXy", 0xD49F6A56CC71810Aull, '-', "eeiffffi"},  // TASK_GOTO_ENTITY_OFFSET_XY
+{"TaskGotoEntityOffsetXyAiming", 0x7BBFF09D6FE42966ull, '-', "eebiffffi"},  // TASK_GOTO_ENTITY_OFFSET_XY_AIMING
 {"TaskGrapple", 0x310515848865D005ull, 'i', "i"},  // TASK_GRAPPLE
 {"TaskGuardAssignedDefensiveArea", 0x420677642D5DF811ull, '-', "evffi"},  // TASK_GUARD_ASSIGNED_DEFENSIVE_AREA
 {"TaskGuardCurrentPosition", 0x8D1C034BB5A75B85ull, '-', "effb"},  // TASK_GUARD_CURRENT_POSITION
@@ -7065,7 +7065,6 @@
 {"TriggerTrainWhistle", 0x9CA33D4D301EDD13ull, '-', "eibb"},  // _TRIGGER_TRAIN_WHISTLE
 {"Ui3dsceneClearPatchedData", 0x7FD1CCEAE434BF6Dull, '-', ""},  // UI3DSCENE_CLEAR_PATCHED_DATA
 {"UiPromptClearHorizontalOrientation", 0xBEBD6CD59F6ACA73ull, '-', "i"},  // _UI_PROMPT_CLEAR_HORIZONTAL_ORIENTATION
-{"UiPromptContextSetEntity", 0x998BDC41B2EF8BF9ull, '-', "ie"},  // _UI_PROMPT_CONTEXT_SET_ENTITY
 {"UiPromptContextSetPoint", 0xD3C7B04C517B3A11ull, '-', "iv"},  // _UI_PROMPT_CONTEXT_SET_POINT
 {"UiPromptContextSetRadius", 0x48835B97F38E7FFEull, '-', "if"},  // _UI_PROMPT_CONTEXT_SET_RADIUS
 {"UiPromptContextSetVolume", 0x998BDC41B2EF8BF9ull, '-', "ie"},  // _UI_PROMPT_CONTEXT_SET_VOLUME
