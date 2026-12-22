@@ -3316,6 +3316,47 @@
       "summary": "Creates a map/minimap blip at world coordinates.",
       "notes": "GTA VI uses RDR3/VI-style BlipAddFor* natives rather than GTA V's AddBlipFor*.",
       "example": "local blip = BlipAddForCoords(styleHash, vector3(0.0, 0.0, 20.0))"
+    },
+    "PlayBinkMovie": {
+      "params": [{"name": "binkMovie", "type": "int", "desc": "Bink movie handle."}],
+      "returns": [],
+      "summary": "Starts playback of a loaded Bink movie handle.",
+      "notes": "Pair with DrawBinkMovie, SetBinkMovieVolume, StopBinkMovie, and ReleaseBinkMovie for TV/billboard/cinema screens.",
+      "example": "PlayBinkMovie(movieHandle)"
+    },
+    "SetBinkMovieVolume": {
+      "params": [
+        {"name": "binkMovie", "type": "int", "desc": "Bink movie handle."},
+        {"name": "volume", "type": "float", "desc": "Linear volume (0.0 = mute, 1.0 = full)."}
+      ],
+      "returns": [],
+      "summary": "Sets the playback volume of a Bink movie handle (linear scale converted internally to dB).",
+      "notes": "Set to 0.0 before calling StopBinkMovie to avoid audio clicks.",
+      "example": "SetBinkMovieVolume(movieHandle, 0.5)"
+    },
+    "SetBinkMovieTime": {
+      "params": [
+        {"name": "binkMovie", "type": "int", "desc": "Bink movie handle."},
+        {"name": "progress", "type": "float", "desc": "Playback position percentage (clamped 0.0..100.0)."}
+      ],
+      "returns": [],
+      "summary": "Seeks a Bink movie handle to a percentage progress between 0.0 and 100.0.",
+      "notes": "Useful for looping or synchronizing video playback across clients.",
+      "example": "SetBinkMovieTime(movieHandle, 0.0) -- rewind to start"
+    },
+    "StopBinkMovie": {
+      "params": [{"name": "binkMovie", "type": "int", "desc": "Bink movie handle."}],
+      "returns": [],
+      "summary": "Stops playback of a Bink movie handle.",
+      "notes": "Call before ReleaseBinkMovie when shutting down a screen or cinema.",
+      "example": "SetBinkMovieVolume(movieHandle, 0.0)\nStopBinkMovie(movieHandle)\nReleaseBinkMovie(movieHandle)"
+    },
+    "ReleaseBinkMovie": {
+      "params": [{"name": "binkMovie", "type": "int", "desc": "Bink movie handle."}],
+      "returns": [],
+      "summary": "Releases a Bink movie handle and frees its streaming resource.",
+      "notes": "Always release Bink movie handles when done to prevent streaming leaks.",
+      "example": "ReleaseBinkMovie(movieHandle)"
     }
   }
 }

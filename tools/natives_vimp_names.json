@@ -171,6 +171,31 @@
         "bool"
       ],
       "how": "Game build 1.0.2.1, disassembled: takes (doorId64, flagMask64, enabled) and sets/clears script flag bits on the door record (+0x38). Checked in game."
+    },
+    "0xA5016779EEC949E3": {
+      "name": "PLAY_BINK_MOVIE",
+      "namespace": "GRAPHICS",
+      "how": "Game build 1.0.2.1 (22 story script calls): resolves the Bink movie handle (shared with DRAW_BINK_MOVIE) and sets its playing state bits (+0x4f8). Checked in game across 3 runs without error."
+    },
+    "0x1EB7555E83290BD6": {
+      "name": "SET_BINK_MOVIE_VOLUME",
+      "namespace": "GRAPHICS",
+      "how": "Game build 1.0.2.1 (36 story script calls): takes (binkMovie, linearVolume), converts linear volume to dB (log2 * 6.0206), stores at +0x4f4 and pushes to the voice. Checked in game across 3 runs without error."
+    },
+    "0x68E60CFD8037E898": {
+      "name": "SET_BINK_MOVIE_TIME",
+      "namespace": "GRAPHICS",
+      "how": "Game build 1.0.2.1 (15 story script calls): takes (binkMovie, progressPercent), clamps 0..100 and writes frame index +0x1cc. Checked in game across 3 runs without error."
+    },
+    "0x2A7CF556B27DD496": {
+      "name": "STOP_BINK_MOVIE",
+      "namespace": "GRAPHICS",
+      "how": "Game build 1.0.2.1 (36 story script calls): sets stop bit 0x40 / clears playing bit 0x02 at +0x4f8 and resets playing byte +0x519. Checked in game across 3 runs without error."
+    },
+    "0x1F33DC2C833FD48B": {
+      "name": "RELEASE_BINK_MOVIE",
+      "namespace": "GRAPHICS",
+      "how": "Game build 1.0.2.1 (40 story script calls): releases Bink streaming resource (type 0x21) by handle through the streaming manager. Checked in game across 3 runs without error."
     }
   },
   "contributors": {

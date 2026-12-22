@@ -704,7 +704,7 @@
 {"GetScenarioPointEntity", 0x1682C3978B98E9A1ull, 'e', "e"},  // _GET_SCENARIO_POINT_ENTITY
 {"GetScenarioPointHeading", 0xB4557A3C46C158E7ull, 'f', "eb"},  // _GET_SCENARIO_POINT_HEADING
 {"GetScenarioPointPedIsUsing", 0x90ADCA6520866CCAull, 'e', "eb"},  // _GET_SCENARIO_POINT_PED_IS_USING
-{"GetScenarioPointType", 0x5197855056DBAF4Aull, 'h', "e"},  // _GET_SCENARIO_POINT_TYPE
+{"GetScenarioPointType", 0x5197855056DBAF4Aull, 'h', "ai"},  // _GET_SCENARIO_POINT_TYPE
 {"GetScenarioPointTypePedIsUsing", 0xAA78625DD2FA8E44ull, 'i', "e"},  // _GET_SCENARIO_POINT_TYPE_PED_IS_USING
 {"GetScenarioPointsInArea", 0x1421E34ACBA13C48ull, 'i', "vfa"},  // GET_SCENARIO_POINTS_IN_AREA
 {"GetScreenCoordFromWorldCoord", 0x3374F13934AF2850ull, 'b', "vaa"},  // GET_SCREEN_COORD_FROM_WORLD_COORD
@@ -1111,7 +1111,7 @@
 {"IsRecipeAvailableForVehicle", 0x2A3EF9B7C56C783Aull, 'b', "ei"},  // IS_RECIPE_AVAILABLE_FOR_VEHICLE
 {"IsScenarioBlockingAreaValid", 0x144626C96E5A0634ull, 'b', "i"},  // _IS_SCENARIO_BLOCKING_AREA_VALID
 {"IsScenarioPointActive", 0xA9FF9AF6F33C92BEull, 'b', "e"},  // _IS_SCENARIO_POINT_ACTIVE
-{"IsScenarioPointFlagSet", 0xD047F9AF7A963C72ull, 'b', "ei"},  // _IS_SCENARIO_POINT_FLAG_SET
+{"IsScenarioPointFlagSet", 0xD047F9AF7A963C72ull, 'b', "aii"},  // _IS_SCENARIO_POINT_FLAG_SET
 {"IsScreenFadedIn", 0x0430B50DC8065BD9ull, 'b', ""},  // IS_SCREEN_FADED_IN
 {"IsScreenFadedOut", 0x20D007B80AB8D37Full, 'b', ""},  // IS_SCREEN_FADED_OUT
 {"IsScreenFadingIn", 0x005D10DBF313339Cull, 'b', ""},  // IS_SCREEN_FADING_IN
@@ -1837,14 +1837,12 @@
 {"N_0x1e9dc3dd4af70c88", 0x1E9DC3DD4AF70C88ull, '-', "eibb"},  // _0x1E9DC3DD4AF70C88
 {"N_0x1ea21dd31bb8ea95", 0x1EA21DD31BB8EA95ull, '-', "eibb"},  // _0x1EA21DD31BB8EA95
 {"N_0x1eaca8ebbb21066a", 0x1EACA8EBBB21066Aull, 'b', "ii"},  // _0x1EACA8EBBB21066A
-{"N_0x1eb7555e83290bd6", 0x1EB7555E83290BD6ull, '-', "if"},  // _0x1EB7555E83290BD6
 {"N_0x1eba27d032078fa0", 0x1EBA27D032078FA0ull, '-', "ii"},  // _0x1EBA27D032078FA0
 {"N_0x1eee791fc7dfad5e", 0x1EEE791FC7DFAD5Eull, '-', "eeh"},  // _0x1EEE791FC7DFAD5E
 {"N_0x1ef22f2f686c14c4", 0x1EF22F2F686C14C4ull, '-', "e"},  // _0x1EF22F2F686C14C4
 {"N_0x1f0eafd4f24be2a6", 0x1F0EAFD4F24BE2A6ull, '-', "e"},  // _0x1F0EAFD4F24BE2A6
 {"N_0x1f246a04bdda99ae", 0x1F246A04BDDA99AEull, 'b', "ii"},  // _0x1F246A04BDDA99AE
 {"N_0x1f25c3e7bbdd3228", 0x1F25C3E7BBDD3228ull, '-', "ib"},  // _0x1F25C3E7BBDD3228
-{"N_0x1f33dc2c833fd48b", 0x1F33DC2C833FD48Bull, '-', "i"},  // _0x1F33DC2C833FD48B
 {"N_0x1f402cf6851761f3", 0x1F402CF6851761F3ull, '-', "ivhaaveif"},  // _0x1F402CF6851761F3
 {"N_0x1f53806e0a62c08e", 0x1F53806E0A62C08Eull, '-', "eh"},  // _0x1F53806E0A62C08E
 {"N_0x1f6b8d1cc1523151", 0x1F6B8D1CC1523151ull, 'b', ""},  // _0x1F6B8D1CC1523151
@@ -2054,7 +2052,6 @@
 {"N_0x2a61daea1893ca35", 0x2A61DAEA1893CA35ull, 'b', "iia"},  // _0x2A61DAEA1893CA35
 {"N_0x2a6cf278fd7300bd", 0x2A6CF278FD7300BDull, 'i', "aa"},  // _0x2A6CF278FD7300BD
 {"N_0x2a7a3a72438480bb", 0x2A7A3A72438480BBull, 'b', "e"},  // _0x2A7A3A72438480BB
-{"N_0x2a7cf556b27dd496", 0x2A7CF556B27DD496ull, '-', "i"},  // _0x2A7CF556B27DD496
 {"N_0x2a7dc0588ce58015", 0x2A7DC0588CE58015ull, 'b', "e"},  // _0x2A7DC0588CE58015
 {"N_0x2ad2076436266599", 0x2AD2076436266599ull, '-', "f"},  // _0x2AD2076436266599
 {"N_0x2ad891b27c2bc0f0", 0x2AD891B27C2BC0F0ull, 'b', "ei"},  // _0x2AD891B27C2BC0F0
@@ -3209,7 +3206,6 @@
 {"N_0x68ab1a770d784686", 0x68AB1A770D784686ull, '-', "if"},  // _0x68AB1A770D784686
 {"N_0x68bff247dac48441", 0x68BFF247DAC48441ull, 'b', "ie"},  // _0x68BFF247DAC48441
 {"N_0x68de53d66ec185be", 0x68DE53D66EC185BEull, '-', "ei"},  // _0x68DE53D66EC185BE
-{"N_0x68e60cfd8037e898", 0x68E60CFD8037E898ull, '-', "if"},  // _0x68E60CFD8037E898
 {"N_0x68ef9b06b8871b09", 0x68EF9B06B8871B09ull, '-', "f"},  // _0x68EF9B06B8871B09
 {"N_0x68f3a3fa45ce9514", 0x68F3A3FA45CE9514ull, 'i', ""},  // _0x68F3A3FA45CE9514
 {"N_0x68f80e1c8592cdc2", 0x68F80E1C8592CDC2ull, '-', "aaaaaaai"},  // _0x68F80E1C8592CDC2
@@ -4264,7 +4260,6 @@
 {"N_0xa490fd69bdbe9f54", 0xA490FD69BDBE9F54ull, 'b', "i"},  // _0xA490FD69BDBE9F54
 {"N_0xa4b340bdb0255de6", 0xA4B340BDB0255DE6ull, 'b', "e"},  // _0xA4B340BDB0255DE6
 {"N_0xa4c7a256fef781ed", 0xA4C7A256FEF781EDull, 'b', ""},  // _0xA4C7A256FEF781ED
-{"N_0xa5016779eec949e3", 0xA5016779EEC949E3ull, '-', "i"},  // _0xA5016779EEC949E3
 {"N_0xa515c2fd7b30a88f", 0xA515C2FD7B30A88Full, '-', "i"},  // _0xA515C2FD7B30A88F
 {"N_0xa536e843692d1abf", 0xA536E843692D1ABFull, 'i', "e"},  // _0xA536E843692D1ABF
 {"N_0xa53751f6bc7aab90", 0xA53751F6BC7AAB90ull, '-', "b"},  // _0xA53751F6BC7AAB90
@@ -6103,6 +6098,7 @@
 {"PlaceEntityOnGroundProperly", 0x6188D2D66A786EC4ull, 'b', "eb"},  // PLACE_ENTITY_ON_GROUND_PROPERLY
 {"PlaceObjectOnGroundProperly", 0x11DF055CA757AF15ull, 'b', "ebb"},  // PLACE_OBJECT_ON_GROUND_PROPERLY
 {"PlayAmbientSpeechFromPositionNative", 0x12CC81BA129BFFE8ull, 'b', "va"},  // PLAY_AMBIENT_SPEECH_FROM_POSITION_NATIVE
+{"PlayBinkMovie", 0xA5016779EEC949E3ull, '-', "i"},  // PLAY_BINK_MOVIE
 {"PlayEntityScriptedAnim", 0xB818030E885E113Aull, '-', "ea"},  // PLAY_ENTITY_SCRIPTED_ANIM
 {"PlayFacialAnim", 0x5363FF121E19A357ull, '-', "eii"},  // PLAY_FACIAL_ANIM
 {"PlayPain", 0xFC75A31343651E99ull, '-', "eifbb"},  // PLAY_PAIN
@@ -6134,6 +6130,7 @@
 {"RegisterScriptWithAudio", 0x53B5B8096C181FABull, '-', "i"},  // REGISTER_SCRIPT_WITH_AUDIO
 {"RegisterTarget", 0x05CB045DD0DA2651ull, '-', "eeb"},  // REGISTER_TARGET
 {"ReleaseAllCommerceItemImages", 0x5B9DDC114B38F026ull, '-', ""},  // RELEASE_ALL_COMMERCE_ITEM_IMAGES
+{"ReleaseBinkMovie", 0x1F33DC2C833FD48Bull, '-', "i"},  // RELEASE_BINK_MOVIE
 {"ReleaseLockVolume", 0x1BB6E1EE02013391ull, '-', "ii"},  // _RELEASE_LOCK_VOLUME
 {"ReleaseScriptAudioBank", 0x1AED1E50F066E3A8ull, '-', ""},  // RELEASE_SCRIPT_AUDIO_BANK
 {"RemoveAllPedAmmo", 0x14344DEBE47C3F21ull, '-', "e"},  // _REMOVE_ALL_PED_AMMO
@@ -6288,6 +6285,8 @@
 {"SetAttributeBaseRank", 0xA2B82B1AA25ED1FDull, '-', "eii"},  // SET_ATTRIBUTE_BASE_RANK
 {"SetBikeOnStand", 0x796B354617DD1CEBull, '-', "eff"},  // SET_BIKE_ON_STAND
 {"SetBinkMovieAudioFrontend", 0xAC491CAF5FD9421Cull, '-', "ib"},  // SET_BINK_MOVIE_AUDIO_FRONTEND
+{"SetBinkMovieTime", 0x68E60CFD8037E898ull, '-', "if"},  // SET_BINK_MOVIE_TIME
+{"SetBinkMovieVolume", 0x1EB7555E83290BD6ull, '-', "if"},  // SET_BINK_MOVIE_VOLUME
 {"SetBlipCoords", 0x1DC2B631B0098B0Aull, 'b', "iv"},  // SET_BLIP_COORDS
 {"SetBlipNameToPlayerName", 0xE43D4BA6F6C22A5Cull, '-', "ii"},  // SET_BLIP_NAME_TO_PLAYER_NAME
 {"SetBlipPriority", 0x028F05B3DB4CB0FAull, '-', "ii"},  // SET_BLIP_PRIORITY
@@ -6879,6 +6878,7 @@
 {"StopAllScriptedConversions", 0x4877AC4CC9AA6EB7ull, '-', "bbb"},  // _STOP_ALL_SCRIPTED_CONVERSIONS
 {"StopAnimPlayback", 0x2DC73A2E11F7366Dull, '-', "eib"},  // STOP_ANIM_PLAYBACK
 {"StopAnimTask", 0x2BF15FF56800C95Eull, '-', "eiif"},  // STOP_ANIM_TASK
+{"StopBinkMovie", 0x2A7CF556B27DD496ull, '-', "i"},  // STOP_BINK_MOVIE
 {"StopBringingVehicleToHalt", 0x0225E7D183F9CCF4ull, '-', "e"},  // STOP_BRINGING_VEHICLE_TO_HALT
 {"StopCamPointing", 0xCA838E0E35E4CF5Cull, '-', "i"},  // STOP_CAM_POINTING
 {"StopCamShaking", 0x8F99EB4F48733B4Bull, '-', "ib"},  // STOP_CAM_SHAKING
@@ -7065,7 +7065,6 @@
 {"TriggerTrainWhistle", 0x9CA33D4D301EDD13ull, '-', "eibb"},  // _TRIGGER_TRAIN_WHISTLE
 {"Ui3dsceneClearPatchedData", 0x7FD1CCEAE434BF6Dull, '-', ""},  // UI3DSCENE_CLEAR_PATCHED_DATA
 {"UiPromptClearHorizontalOrientation", 0xBEBD6CD59F6ACA73ull, '-', "i"},  // _UI_PROMPT_CLEAR_HORIZONTAL_ORIENTATION
-{"UiPromptContextSetEntity", 0x998BDC41B2EF8BF9ull, '-', "ie"},  // _UI_PROMPT_CONTEXT_SET_ENTITY
 {"UiPromptContextSetPoint", 0xD3C7B04C517B3A11ull, '-', "iv"},  // _UI_PROMPT_CONTEXT_SET_POINT
 {"UiPromptContextSetRadius", 0x48835B97F38E7FFEull, '-', "if"},  // _UI_PROMPT_CONTEXT_SET_RADIUS
 {"UiPromptContextSetVolume", 0x998BDC41B2EF8BF9ull, '-', "ie"},  // _UI_PROMPT_CONTEXT_SET_VOLUME

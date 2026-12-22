@@ -1975,14 +1975,12 @@ namespace CitizenFX.Core.Native
         public static void N_0x1e9dc3dd4af70c88(int p0, int p1, bool p2, bool p3) => Run("N_0x1e9dc3dd4af70c88", p0, p1, p2, p3);
         public static void N_0x1ea21dd31bb8ea95(int p0, int p1, bool p2, bool p3) => Run("N_0x1ea21dd31bb8ea95", p0, p1, p2, p3);
         public static bool N_0x1eaca8ebbb21066a(int p0, int p1) => Get<bool>("N_0x1eaca8ebbb21066a", p0, p1);
-        public static void N_0x1eb7555e83290bd6(int p0, float p1) => Run("N_0x1eb7555e83290bd6", p0, p1);
         public static void N_0x1eba27d032078fa0(int p0, int p1) => Run("N_0x1eba27d032078fa0", p0, p1);
         public static void N_0x1eee791fc7dfad5e(int p0, int p1, InputArgument p2) => Run("N_0x1eee791fc7dfad5e", p0, p1, p2);
         public static void N_0x1ef22f2f686c14c4(int p0) => Run("N_0x1ef22f2f686c14c4", p0);
         public static void N_0x1f0eafd4f24be2a6(int p0) => Run("N_0x1f0eafd4f24be2a6", p0);
         public static bool N_0x1f246a04bdda99ae(int p0, int p1) => Get<bool>("N_0x1f246a04bdda99ae", p0, p1);
         public static void N_0x1f25c3e7bbdd3228(int p0, bool p1) => Run("N_0x1f25c3e7bbdd3228", p0, p1);
-        public static void N_0x1f33dc2c833fd48b(int p0) => Run("N_0x1f33dc2c833fd48b", p0);
         public static void N_0x1f402cf6851761f3(int p0, Vector3 p1, InputArgument p2, InputArgument p3, InputArgument p4, Vector3 p5, int p6, int p7, float p8) => Run("N_0x1f402cf6851761f3", p0, p1, p2, p3, p4, p5, p6, p7, p8);
         public static void N_0x1f402cf6851761f3(int p0, float p1X, float p1Y, float p1Z, InputArgument p2, InputArgument p3, InputArgument p4, float p5X, float p5Y, float p5Z, int p6, int p7, float p8) => N_0x1f402cf6851761f3(p0, new Vector3(p1X, p1Y, p1Z), p2, p3, p4, new Vector3(p5X, p5Y, p5Z), p6, p7, p8);
         public static void N_0x1f53806e0a62c08e(int p0, InputArgument p1) => Run("N_0x1f53806e0a62c08e", p0, p1);
@@ -2201,7 +2199,6 @@ namespace CitizenFX.Core.Native
         public static bool N_0x2a61daea1893ca35(int p0, int p1, InputArgument p2) => Get<bool>("N_0x2a61daea1893ca35", p0, p1, p2);
         public static int N_0x2a6cf278fd7300bd(InputArgument p0, InputArgument p1) => Get<int>("N_0x2a6cf278fd7300bd", p0, p1);
         public static bool N_0x2a7a3a72438480bb(int p0) => Get<bool>("N_0x2a7a3a72438480bb", p0);
-        public static void N_0x2a7cf556b27dd496(int p0) => Run("N_0x2a7cf556b27dd496", p0);
         public static bool N_0x2a7dc0588ce58015(int p0) => Get<bool>("N_0x2a7dc0588ce58015", p0);
         public static void N_0x2ad2076436266599(float p0) => Run("N_0x2ad2076436266599", p0);
         public static bool N_0x2ad891b27c2bc0f0(int p0, int p1) => Get<bool>("N_0x2ad891b27c2bc0f0", p0, p1);
@@ -3411,7 +3408,6 @@ namespace CitizenFX.Core.Native
         public static void N_0x68ab1a770d784686(int p0, float p1) => Run("N_0x68ab1a770d784686", p0, p1);
         public static bool N_0x68bff247dac48441(int p0, int p1) => Get<bool>("N_0x68bff247dac48441", p0, p1);
         public static void N_0x68de53d66ec185be(int p0, int p1) => Run("N_0x68de53d66ec185be", p0, p1);
-        public static void N_0x68e60cfd8037e898(int p0, float p1) => Run("N_0x68e60cfd8037e898", p0, p1);
         public static void N_0x68ef9b06b8871b09(float p0) => Run("N_0x68ef9b06b8871b09", p0);
         public static int N_0x68f3a3fa45ce9514() => Get<int>("N_0x68f3a3fa45ce9514");
         public static void N_0x68f80e1c8592cdc2(InputArgument p0, InputArgument p1, InputArgument p2, InputArgument p3, InputArgument p4, InputArgument p5, InputArgument p6, int p7) => Run("N_0x68f80e1c8592cdc2", p0, p1, p2, p3, p4, p5, p6, p7);
@@ -4519,7 +4515,6 @@ namespace CitizenFX.Core.Native
         public static bool N_0xa490fd69bdbe9f54(int p0) => Get<bool>("N_0xa490fd69bdbe9f54", p0);
         public static bool N_0xa4b340bdb0255de6(int p0) => Get<bool>("N_0xa4b340bdb0255de6", p0);
         public static bool N_0xa4c7a256fef781ed() => Get<bool>("N_0xa4c7a256fef781ed");
-        public static void N_0xa5016779eec949e3(int p0) => Run("N_0xa5016779eec949e3", p0);
         public static void N_0xa515c2fd7b30a88f(int p0) => Run("N_0xa515c2fd7b30a88f", p0);
         public static int N_0xa536e843692d1abf(int p0) => Get<int>("N_0xa536e843692d1abf", p0);
         public static void N_0xa53751f6bc7aab90(bool p0) => Run("N_0xa53751f6bc7aab90", p0);
@@ -6430,6 +6425,7 @@ namespace CitizenFX.Core.Native
         public static bool PlaceObjectOnGroundProperly(int p0, bool p1, bool p2) => Get<bool>("PlaceObjectOnGroundProperly", p0, p1, p2);
         public static bool PlayAmbientSpeechFromPositionNative(Vector3 p0, InputArgument p1) => Get<bool>("PlayAmbientSpeechFromPositionNative", p0, p1);
         public static bool PlayAmbientSpeechFromPositionNative(float p0X, float p0Y, float p0Z, InputArgument p1) => PlayAmbientSpeechFromPositionNative(new Vector3(p0X, p0Y, p0Z), p1);
+        public static void PlayBinkMovie(int p0) => Run("PlayBinkMovie", p0);
         public static void PlayEntityScriptedAnim(int p0, InputArgument p1) => Run("PlayEntityScriptedAnim", p0, p1);
         public static void PlayFacialAnim(int p0, int p1, int p2) => Run("PlayFacialAnim", p0, p1, p2);
         public static void PlayPain(int p0, int p1, float p2, bool p3, bool p4) => Run("PlayPain", p0, p1, p2, p3, p4);
@@ -6466,6 +6462,7 @@ namespace CitizenFX.Core.Native
         public static void RegisterScriptWithAudio(int p0) => Run("RegisterScriptWithAudio", p0);
         public static void RegisterTarget(int p0, int p1, bool p2) => Run("RegisterTarget", p0, p1, p2);
         public static void ReleaseAllCommerceItemImages() => Run("ReleaseAllCommerceItemImages");
+        public static void ReleaseBinkMovie(int p0) => Run("ReleaseBinkMovie", p0);
         public static void ReleaseLockVolume(int p0, int p1) => Run("ReleaseLockVolume", p0, p1);
         public static void ReleaseScriptAudioBank() => Run("ReleaseScriptAudioBank");
         public static void RemoveAllPedAmmo(int p0) => Run("RemoveAllPedAmmo", p0);
@@ -6627,6 +6624,8 @@ namespace CitizenFX.Core.Native
         public static void SetAttributeBaseRank(int p0, int p1, int p2) => Run("SetAttributeBaseRank", p0, p1, p2);
         public static void SetBikeOnStand(int p0, float p1, float p2) => Run("SetBikeOnStand", p0, p1, p2);
         public static void SetBinkMovieAudioFrontend(int p0, bool p1) => Run("SetBinkMovieAudioFrontend", p0, p1);
+        public static void SetBinkMovieTime(int p0, float p1) => Run("SetBinkMovieTime", p0, p1);
+        public static void SetBinkMovieVolume(int p0, float p1) => Run("SetBinkMovieVolume", p0, p1);
         public static bool SetBlipCoords(int p0, Vector3 p1) => Get<bool>("SetBlipCoords", p0, p1);
         public static bool SetBlipCoords(int p0, float p1X, float p1Y, float p1Z) => SetBlipCoords(p0, new Vector3(p1X, p1Y, p1Z));
         public static void SetBlipNameToPlayerName(int p0, int p1) => Run("SetBlipNameToPlayerName", p0, p1);
@@ -7273,6 +7272,7 @@ namespace CitizenFX.Core.Native
         public static void StopAllScriptedConversions(bool p0, bool p1, bool p2) => Run("StopAllScriptedConversions", p0, p1, p2);
         public static void StopAnimPlayback(int p0, int p1, bool p2) => Run("StopAnimPlayback", p0, p1, p2);
         public static void StopAnimTask(int p0, int p1, int p2, float p3) => Run("StopAnimTask", p0, p1, p2, p3);
+        public static void StopBinkMovie(int p0) => Run("StopBinkMovie", p0);
         public static void StopBringingVehicleToHalt(int p0) => Run("StopBringingVehicleToHalt", p0);
         public static void StopCamPointing(int p0) => Run("StopCamPointing", p0);
         public static void StopCamShaking(int p0, bool p1) => Run("StopCamShaking", p0, p1);
