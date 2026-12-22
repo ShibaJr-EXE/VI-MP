@@ -3316,6 +3316,37 @@
       "summary": "Creates a map/minimap blip at world coordinates.",
       "notes": "GTA VI uses RDR3/VI-style BlipAddFor* natives rather than GTA V's AddBlipFor*.",
       "example": "local blip = BlipAddForCoords(styleHash, vector3(0.0, 0.0, 20.0))"
+    },
+    "GetPartnerPlayerCharacterHash": {
+      "params": [],
+      "returns": [{"name": "characterHash", "type": "int", "desc": "Partner character hash."}],
+      "summary": "Returns the character hash of the inactive switch partner in the player manager.",
+      "notes": "Pair with GetPlayerIdFromPlayerCharacterHash to resolve the partner's player record.",
+      "example": "local partnerHash = GetPartnerPlayerCharacterHash()\nlocal partnerId = GetPlayerIdFromPlayerCharacterHash(partnerHash)"
+    },
+    "GetPlayerIdFromPlayerCharacterHash": {
+      "params": [{"name": "characterHash", "type": "int", "desc": "Player character hash."}],
+      "returns": [{"name": "playerId", "type": "int", "desc": "Player record ID, or 0 if no matching record exists."}],
+      "summary": "Resolves a player character hash to its player manager record ID, or 0 if not found.",
+      "notes": "Useful for looking up character records by hash.",
+      "example": "local partnerId = GetPlayerIdFromPlayerCharacterHash(GetPartnerPlayerCharacterHash())"
+    },
+    "IsSwitchPartnerActive": {
+      "params": [],
+      "returns": [{"name": "active", "type": "bool", "desc": "True if a switch partner is active."}],
+      "summary": "Returns whether the character-switch partner is currently active.",
+      "notes": "Guards partner-related logic; returns false in standard freeroam.",
+      "example": "if IsSwitchPartnerActive() then\n  print('Partner is active')\nend"
+    },
+    "SetPlayerTargetabilityOfEntity": {
+      "params": [
+        {"name": "entity", "type": "entity", "desc": "Target entity handle."},
+        {"name": "mode", "type": "int", "desc": "Targetability mode (0..2; values above 2 reset to 3)."}
+      ],
+      "returns": [],
+      "summary": "Sets how the local player can target an entity (mode 0..2).",
+      "notes": "Useful for protecting friendly NPCs, shopkeepers, or mission companions from player lock-on.",
+      "example": "SetPlayerTargetabilityOfEntity(npc, 0) -- disable player targeting on friendly NPC"
     }
   }
 }

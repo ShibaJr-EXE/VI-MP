@@ -661,6 +661,7 @@ namespace CitizenFX.Core.Native
         public static uint GetOptimalCarryConfig(int p0, int p1) => Get<uint>("GetOptimalCarryConfig", p0, p1);
         public static int GetPackedStatBoolCode(int p0, int p1) => Get<int>("GetPackedStatBoolCode", p0, p1);
         public static int GetPackedStatIntCode(int p0, int p1) => Get<int>("GetPackedStatIntCode", p0, p1);
+        public static int GetPartnerPlayerCharacterHash() => Get<int>("GetPartnerPlayerCharacterHash");
         public static int GetPedAccuracy(int p0) => Get<int>("GetPedAccuracy", p0);
         public static int GetPedAmmoByType(int p0, InputArgument p1) => Get<int>("GetPedAmmoByType", p0, p1);
         public static uint GetPedAmmoTypeFromWeapon(int p0, InputArgument p1) => Get<uint>("GetPedAmmoTypeFromWeapon", p0, p1);
@@ -739,6 +740,7 @@ namespace CitizenFX.Core.Native
         public static bool GetPlayerDismountTimestamp(int p0, int p1, InputArgument p2) => Get<bool>("GetPlayerDismountTimestamp", p0, p1, p2);
         public static bool GetPlayerFreeAimClosestEntity(int p0, InputArgument p1) => Get<bool>("GetPlayerFreeAimClosestEntity", p0, p1);
         public static int GetPlayerGroup(int p0) => Get<int>("GetPlayerGroup", p0);
+        public static int GetPlayerIdFromPlayerCharacterHash(int p0) => Get<int>("GetPlayerIdFromPlayerCharacterHash", p0);
         public static int GetPlayerIndex() => Get<int>("GetPlayerIndex");
         public static bool GetPlayerInteractionTargetEntity(int p0, InputArgument p1, bool p2, bool p3) => Get<bool>("GetPlayerInteractionTargetEntity", p0, p1, p2, p3);
         public static int GetPlayerRadioStationGenre() => Get<int>("GetPlayerRadioStationGenre");
@@ -1231,6 +1233,7 @@ namespace CitizenFX.Core.Native
         public static bool IsSpecialAbilityEnabled(int p0, int p1) => Get<bool>("IsSpecialAbilityEnabled", p0, p1);
         public static bool IsSphereVisible(Vector3 p0, float p1) => Get<bool>("IsSphereVisible", p0, p1);
         public static bool IsSphereVisible(float p0X, float p0Y, float p0Z, float p1) => IsSphereVisible(new Vector3(p0X, p0Y, p0Z), p1);
+        public static bool IsSwitchPartnerActive() => Get<bool>("IsSwitchPartnerActive");
         public static bool IsSwitchReadyForDescent() => Get<bool>("IsSwitchReadyForDescent");
         public static bool IsSwitchSkippingDescent() => Get<bool>("IsSwitchSkippingDescent");
         public static bool IsSwitchToMultiFirstpartFinished() => Get<bool>("IsSwitchToMultiFirstpartFinished");
@@ -1602,7 +1605,6 @@ namespace CitizenFX.Core.Native
         public static bool N_0x0cb72c05680c2188(int p0) => Get<bool>("N_0x0cb72c05680c2188", p0);
         public static void N_0x0cc0b6f6b3f609c7(int p0, int p1) => Run("N_0x0cc0b6f6b3f609c7", p0, p1);
         public static bool N_0x0cd6a57d5c8bd79e(int p0, InputArgument p1, InputArgument p2) => Get<bool>("N_0x0cd6a57d5c8bd79e", p0, p1, p2);
-        public static int N_0x0cde8acb5d22736d(int p0) => Get<int>("N_0x0cde8acb5d22736d", p0);
         public static void N_0x0cf3c62c507e765a(bool p0, int p1) => Run("N_0x0cf3c62c507e765a", p0, p1);
         public static bool N_0x0cf51cd7fe7bfd8a(int p0, InputArgument p1) => Get<bool>("N_0x0cf51cd7fe7bfd8a", p0, p1);
         public static void N_0x0cfd5b7fa2b4c3ac(int p0, int p1) => Run("N_0x0cfd5b7fa2b4c3ac", p0, p1);
@@ -1705,7 +1707,6 @@ namespace CitizenFX.Core.Native
         public static void N_0x11529eb50f2aba3e() => Run("N_0x11529eb50f2aba3e");
         public static void N_0x11563e280405c143() => Run("N_0x11563e280405c143");
         public static bool N_0x115d54f1c14fda93(int p0) => Get<bool>("N_0x115d54f1c14fda93", p0);
-        public static bool N_0x11826210dd9800f0() => Get<bool>("N_0x11826210dd9800f0");
         public static void N_0x119635536cc86d8e(int p0, bool p1) => Run("N_0x119635536cc86d8e", p0, p1);
         public static int N_0x11b15eea1371a386(int p0) => Get<int>("N_0x11b15eea1371a386", p0);
         public static void N_0x11c13dd5c42ef056(int p0, InputArgument p1) => Run("N_0x11c13dd5c42ef056", p0, p1);
@@ -5530,7 +5531,6 @@ namespace CitizenFX.Core.Native
         public static void N_0xd5fd94bf940d8933() => Run("N_0xd5fd94bf940d8933");
         public static bool N_0xd60e129b40a3cd50(int p0, InputArgument p1, InputArgument p2) => Get<bool>("N_0xd60e129b40a3cd50", p0, p1, p2);
         public static bool N_0xd60fbefe15804600(int p0, int p1, int p2) => Get<bool>("N_0xd60fbefe15804600", p0, p1, p2);
-        public static int N_0xd619914e19aa62dd() => Get<int>("N_0xd619914e19aa62dd");
         public static void N_0xd62f05cc9ab7e9a5(int p0, float p1) => Run("N_0xd62f05cc9ab7e9a5", p0, p1);
         public static bool N_0xd6344483d0cd661b(int p0, float p1, float p2, bool p3) => Get<bool>("N_0xd6344483d0cd661b", p0, p1, p2, p3);
         public static bool N_0xd63b41849a1396d8() => Get<bool>("N_0xd63b41849a1396d8");
@@ -5829,7 +5829,6 @@ namespace CitizenFX.Core.Native
         public static void N_0xe620810a20ab3b7e(int p0) => Run("N_0xe620810a20ab3b7e", p0);
         public static void N_0xe62a9e552d9c4407(InputArgument p0) => Run("N_0xe62a9e552d9c4407", p0);
         public static void N_0xe62d59a309dd7787(InputArgument p0, int p1, bool p2, int p3, int p4) => Run("N_0xe62d59a309dd7787", p0, p1, p2, p3, p4);
-        public static void N_0xe62d59d72e80e65e(int p0, int p1) => Run("N_0xe62d59d72e80e65e", p0, p1);
         public static void N_0xe63049942b4f0b55(int p0, bool p1) => Run("N_0xe63049942b4f0b55", p0, p1);
         public static bool N_0xe635bea1f614cd7f(int p0) => Get<bool>("N_0xe635bea1f614cd7f", p0);
         public static void N_0xe6402d985973a366(int p0, bool p1) => Run("N_0xe6402d985973a366", p0, p1);
@@ -7014,6 +7013,7 @@ namespace CitizenFX.Core.Native
         public static void SetPlayerSwitchEstablishingShot(int p0) => Run("SetPlayerSwitchEstablishingShot", p0);
         public static void SetPlayerSwitchOutro(Vector3 p0, Vector3 p1, float p2, float p3, int p4) => Run("SetPlayerSwitchOutro", p0, p1, p2, p3, p4);
         public static void SetPlayerSwitchOutro(float p0X, float p0Y, float p0Z, float p1X, float p1Y, float p1Z, float p2, float p3, int p4) => SetPlayerSwitchOutro(new Vector3(p0X, p0Y, p0Z), new Vector3(p1X, p1Y, p1Z), p2, p3, p4);
+        public static void SetPlayerTargetabilityOfEntity(int p0, int p1) => Run("SetPlayerTargetabilityOfEntity", p0, p1);
         public static void SetPlayerTargetingMode(int p0, bool p1) => Run("SetPlayerTargetingMode", p0, p1);
         public static void SetPlayerVehicleDefenseModifier(int p0, float p1) => Run("SetPlayerVehicleDefenseModifier", p0, p1);
         public static void SetPoliceIgnorePlayer(int p0, bool p1) => Run("SetPoliceIgnorePlayer", p0, p1);

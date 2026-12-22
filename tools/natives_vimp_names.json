@@ -171,6 +171,26 @@
         "bool"
       ],
       "how": "Game build 1.0.2.1, disassembled: takes (doorId64, flagMask64, enabled) and sets/clears script flag bits on the door record (+0x38). Checked in game."
+    },
+    "0xD619914E19AA62DD": {
+      "name": "_GET_PARTNER_PLAYER_CHARACTER_HASH",
+      "namespace": "PLAYER",
+      "how": "Game build 1.0.2.1 (1156 story script calls): returns the partner character hash from the player manager. Checked in game across 3 runs: returned 120274932 (0x072B3FF4), which resolved to a valid player record via _GET_PLAYER_ID_FROM_PLAYER_CHARACTER_HASH."
+    },
+    "0x0CDE8ACB5D22736D": {
+      "name": "_GET_PLAYER_ID_FROM_PLAYER_CHARACTER_HASH",
+      "namespace": "PLAYER",
+      "how": "Game build 1.0.2.1 (94 story script calls): resolves a player character hash to its player record id or 0. Checked in game across 3 runs: returned 629037996 for partner hash 120274932 and 0 for invalid hash 0x12345678."
+    },
+    "0x11826210DD9800F0": {
+      "name": "_IS_SWITCH_PARTNER_ACTIVE",
+      "namespace": "PLAYER",
+      "how": "Game build 1.0.2.1 (745 story script calls): returns whether the switch partner is active in the player manager. Checked in game across 3 runs (returned false in freeroam)."
+    },
+    "0xE62D59D72E80E65E": {
+      "name": "_SET_PLAYER_TARGETABILITY_OF_ENTITY",
+      "namespace": "PLAYER",
+      "how": "Game build 1.0.2.1 (17 story script calls): sets targetability mode (0..2) on the entity's targetting component. Checked in game across 3 runs on a spawned NPC ped with modes 0, 1, and 2."
     }
   },
   "contributors": {

@@ -595,6 +595,7 @@
 {"GetOptimalCarryConfig", 0x1B73B694CB0FF758ull, 'h', "ei"},  // _GET_OPTIMAL_CARRY_CONFIG
 {"GetPackedStatBoolCode", 0x1AAAD5644BD46B02ull, 'i', "ii"},  // GET_PACKED_STAT_BOOL_CODE
 {"GetPackedStatIntCode", 0x89E617DC04FBE9CFull, 'i', "ii"},  // GET_PACKED_STAT_INT_CODE
+{"GetPartnerPlayerCharacterHash", 0xD619914E19AA62DDull, 'i', ""},  // _GET_PARTNER_PLAYER_CHARACTER_HASH
 {"GetPedAccuracy", 0x1343F329C80B52A9ull, 'i', "e"},  // GET_PED_ACCURACY
 {"GetPedAmmoByType", 0xAA86B93EC62DDFCEull, 'i', "eh"},  // GET_PED_AMMO_BY_TYPE
 {"GetPedAmmoTypeFromWeapon", 0xCD94608B80152C74ull, 'h', "eh"},  // GET_PED_AMMO_TYPE_FROM_WEAPON
@@ -672,6 +673,7 @@
 {"GetPlayerDismountTimestamp", 0x7F8ADB0301DBABC2ull, 'b', "iia"},  // GET_PLAYER_DISMOUNT_TIMESTAMP
 {"GetPlayerFreeAimClosestEntity", 0x13EB5E998516C3BAull, 'b', "ia"},  // _GET_PLAYER_FREE_AIM_CLOSEST_ENTITY
 {"GetPlayerGroup", 0xCF9B81F4F8A39054ull, 'i', "i"},  // GET_PLAYER_GROUP
+{"GetPlayerIdFromPlayerCharacterHash", 0x0CDE8ACB5D22736Dull, 'i', "i"},  // _GET_PLAYER_ID_FROM_PLAYER_CHARACTER_HASH
 {"GetPlayerIndex", 0x26A8372BB81C7A4Full, 'i', ""},  // GET_PLAYER_INDEX
 {"GetPlayerInteractionTargetEntity", 0x3CD0DB1EC11E0857ull, 'b', "iabb"},  // GET_PLAYER_INTERACTION_TARGET_ENTITY
 {"GetPlayerPed", 0x2DFE46C8D8A0DAA1ull, 'e', "i"},  // GET_PLAYER_PED
@@ -704,7 +706,7 @@
 {"GetScenarioPointEntity", 0x1682C3978B98E9A1ull, 'e', "e"},  // _GET_SCENARIO_POINT_ENTITY
 {"GetScenarioPointHeading", 0xB4557A3C46C158E7ull, 'f', "eb"},  // _GET_SCENARIO_POINT_HEADING
 {"GetScenarioPointPedIsUsing", 0x90ADCA6520866CCAull, 'e', "eb"},  // _GET_SCENARIO_POINT_PED_IS_USING
-{"GetScenarioPointType", 0x5197855056DBAF4Aull, 'h', "e"},  // _GET_SCENARIO_POINT_TYPE
+{"GetScenarioPointType", 0x5197855056DBAF4Aull, 'h', "ai"},  // _GET_SCENARIO_POINT_TYPE
 {"GetScenarioPointTypePedIsUsing", 0xAA78625DD2FA8E44ull, 'i', "e"},  // _GET_SCENARIO_POINT_TYPE_PED_IS_USING
 {"GetScenarioPointsInArea", 0x1421E34ACBA13C48ull, 'i', "vfa"},  // GET_SCENARIO_POINTS_IN_AREA
 {"GetScreenCoordFromWorldCoord", 0x3374F13934AF2850ull, 'b', "vaa"},  // GET_SCREEN_COORD_FROM_WORLD_COORD
@@ -1111,7 +1113,7 @@
 {"IsRecipeAvailableForVehicle", 0x2A3EF9B7C56C783Aull, 'b', "ei"},  // IS_RECIPE_AVAILABLE_FOR_VEHICLE
 {"IsScenarioBlockingAreaValid", 0x144626C96E5A0634ull, 'b', "i"},  // _IS_SCENARIO_BLOCKING_AREA_VALID
 {"IsScenarioPointActive", 0xA9FF9AF6F33C92BEull, 'b', "e"},  // _IS_SCENARIO_POINT_ACTIVE
-{"IsScenarioPointFlagSet", 0xD047F9AF7A963C72ull, 'b', "ei"},  // _IS_SCENARIO_POINT_FLAG_SET
+{"IsScenarioPointFlagSet", 0xD047F9AF7A963C72ull, 'b', "aii"},  // _IS_SCENARIO_POINT_FLAG_SET
 {"IsScreenFadedIn", 0x0430B50DC8065BD9ull, 'b', ""},  // IS_SCREEN_FADED_IN
 {"IsScreenFadedOut", 0x20D007B80AB8D37Full, 'b', ""},  // IS_SCREEN_FADED_OUT
 {"IsScreenFadingIn", 0x005D10DBF313339Cull, 'b', ""},  // IS_SCREEN_FADING_IN
@@ -1126,6 +1128,7 @@
 {"IsSpecialAbilityActive", 0x82569A0F4E9DDC34ull, 'b', "ei"},  // IS_SPECIAL_ABILITY_ACTIVE
 {"IsSpecialAbilityEnabled", 0xA062B76B21937A68ull, 'b', "ei"},  // IS_SPECIAL_ABILITY_ENABLED
 {"IsSphereVisible", 0x05D67639D16BE4A0ull, 'b', "vf"},  // IS_SPHERE_VISIBLE
+{"IsSwitchPartnerActive", 0x11826210DD9800F0ull, 'b', ""},  // _IS_SWITCH_PARTNER_ACTIVE
 {"IsSwitchReadyForDescent", 0x7E8A1661E70C1641ull, 'b', ""},  // IS_SWITCH_READY_FOR_DESCENT
 {"IsSwitchSkippingDescent", 0xA927CEBDEDC50CFBull, 'b', ""},  // IS_SWITCH_SKIPPING_DESCENT
 {"IsSwitchToMultiFirstpartFinished", 0x2DDE16B244EC816Full, 'b', ""},  // IS_SWITCH_TO_MULTI_FIRSTPART_FINISHED
@@ -1487,7 +1490,6 @@
 {"N_0x0cb72c05680c2188", 0x0CB72C05680C2188ull, 'b', "e"},  // _0x0CB72C05680C2188
 {"N_0x0cc0b6f6b3f609c7", 0x0CC0B6F6B3F609C7ull, '-', "ii"},  // _0x0CC0B6F6B3F609C7
 {"N_0x0cd6a57d5c8bd79e", 0x0CD6A57D5C8BD79Eull, 'b', "iaa"},  // _0x0CD6A57D5C8BD79E
-{"N_0x0cde8acb5d22736d", 0x0CDE8ACB5D22736Dull, 'i', "i"},  // _0x0CDE8ACB5D22736D
 {"N_0x0cf3c62c507e765a", 0x0CF3C62C507E765Aull, '-', "bi"},  // _0x0CF3C62C507E765A
 {"N_0x0cf51cd7fe7bfd8a", 0x0CF51CD7FE7BFD8Aull, 'b', "ia"},  // _0x0CF51CD7FE7BFD8A
 {"N_0x0cfd5b7fa2b4c3ac", 0x0CFD5B7FA2B4C3ACull, '-', "ei"},  // _0x0CFD5B7FA2B4C3AC
@@ -1586,7 +1588,6 @@
 {"N_0x11529eb50f2aba3e", 0x11529EB50F2ABA3Eull, '-', ""},  // _0x11529EB50F2ABA3E
 {"N_0x11563e280405c143", 0x11563E280405C143ull, '-', ""},  // _0x11563E280405C143
 {"N_0x115d54f1c14fda93", 0x115D54F1C14FDA93ull, 'b', "e"},  // _0x115D54F1C14FDA93
-{"N_0x11826210dd9800f0", 0x11826210DD9800F0ull, 'b', ""},  // _0x11826210DD9800F0
 {"N_0x119635536cc86d8e", 0x119635536CC86D8Eull, '-', "eb"},  // _0x119635536CC86D8E
 {"N_0x11b15eea1371a386", 0x11B15EEA1371A386ull, 'e', "i"},  // _0x11B15EEA1371A386
 {"N_0x11c13dd5c42ef056", 0x11C13DD5C42EF056ull, '-', "ia"},  // _0x11C13DD5C42EF056
@@ -5236,7 +5237,6 @@
 {"N_0xd5fd94bf940d8933", 0xD5FD94BF940D8933ull, '-', ""},  // _0xD5FD94BF940D8933
 {"N_0xd60e129b40a3cd50", 0xD60E129B40A3CD50ull, 'b', "iaa"},  // _0xD60E129B40A3CD50
 {"N_0xd60fbefe15804600", 0xD60FBEFE15804600ull, 'b', "iii"},  // _0xD60FBEFE15804600
-{"N_0xd619914e19aa62dd", 0xD619914E19AA62DDull, 'i', ""},  // _0xD619914E19AA62DD
 {"N_0xd62f05cc9ab7e9a5", 0xD62F05CC9AB7E9A5ull, '-', "ef"},  // _0xD62F05CC9AB7E9A5
 {"N_0xd6344483d0cd661b", 0xD6344483D0CD661Bull, 'b', "effb"},  // _0xD6344483D0CD661B
 {"N_0xd63b41849a1396d8", 0xD63B41849A1396D8ull, 'b', ""},  // _0xD63B41849A1396D8
@@ -5526,7 +5526,6 @@
 {"N_0xe620810a20ab3b7e", 0xE620810A20AB3B7Eull, '-', "e"},  // _0xE620810A20AB3B7E
 {"N_0xe62a9e552d9c4407", 0xE62A9E552D9C4407ull, '-', "a"},  // _0xE62A9E552D9C4407
 {"N_0xe62d59a309dd7787", 0xE62D59A309DD7787ull, '-', "hibii"},  // _0xE62D59A309DD7787
-{"N_0xe62d59d72e80e65e", 0xE62D59D72E80E65Eull, '-', "ei"},  // _0xE62D59D72E80E65E
 {"N_0xe63049942b4f0b55", 0xE63049942B4F0B55ull, '-', "ib"},  // _0xE63049942B4F0B55
 {"N_0xe635bea1f614cd7f", 0xE635BEA1F614CD7Full, 'b', "e"},  // _0xE635BEA1F614CD7F
 {"N_0xe6402d985973a366", 0xE6402D985973A366ull, '-', "ib"},  // _0xE6402D985973A366
@@ -6640,6 +6639,7 @@
 {"SetPlayerSimulateAiming", 0x7E33202D1FBB8210ull, '-', "ib"},  // SET_PLAYER_SIMULATE_AIMING
 {"SetPlayerSwitchEstablishingShot", 0x072D43FA5D8F67C2ull, '-', "i"},  // SET_PLAYER_SWITCH_ESTABLISHING_SHOT
 {"SetPlayerSwitchOutro", 0xC13AA2AD9E8B21B2ull, '-', "vvffi"},  // SET_PLAYER_SWITCH_OUTRO
+{"SetPlayerTargetabilityOfEntity", 0xE62D59D72E80E65Eull, '-', "ei"},  // _SET_PLAYER_TARGETABILITY_OF_ENTITY
 {"SetPlayerTargetingMode", 0xBFE18CFD29956BE0ull, '-', "ib"},  // SET_PLAYER_TARGETING_MODE
 {"SetPlayerVehicleDefenseModifier", 0x3D243633C505CAE3ull, '-', "if"},  // SET_PLAYER_VEHICLE_DEFENSE_MODIFIER
 {"SetPoliceIgnorePlayer", 0x3CDC5451252F7504ull, '-', "eb"},  // SET_POLICE_IGNORE_PLAYER
@@ -7065,7 +7065,6 @@
 {"TriggerTrainWhistle", 0x9CA33D4D301EDD13ull, '-', "eibb"},  // _TRIGGER_TRAIN_WHISTLE
 {"Ui3dsceneClearPatchedData", 0x7FD1CCEAE434BF6Dull, '-', ""},  // UI3DSCENE_CLEAR_PATCHED_DATA
 {"UiPromptClearHorizontalOrientation", 0xBEBD6CD59F6ACA73ull, '-', "i"},  // _UI_PROMPT_CLEAR_HORIZONTAL_ORIENTATION
-{"UiPromptContextSetEntity", 0x998BDC41B2EF8BF9ull, '-', "ie"},  // _UI_PROMPT_CONTEXT_SET_ENTITY
 {"UiPromptContextSetPoint", 0xD3C7B04C517B3A11ull, '-', "iv"},  // _UI_PROMPT_CONTEXT_SET_POINT
 {"UiPromptContextSetRadius", 0x48835B97F38E7FFEull, '-', "if"},  // _UI_PROMPT_CONTEXT_SET_RADIUS
 {"UiPromptContextSetVolume", 0x998BDC41B2EF8BF9ull, '-', "ie"},  // _UI_PROMPT_CONTEXT_SET_VOLUME
