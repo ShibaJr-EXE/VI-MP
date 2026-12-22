@@ -27,6 +27,9 @@ namespace freeroam {
 struct State {
     bool loaded = false, on = false;
     bool wanted = false;               // freeroam_wanted=1: keep the police
+    bool randomEvents = false;         // SetRandomEventsEnabled(bool): default off in freeroam
+    bool dispatchFault = false;
+    bool eventFault = false;
     float peds = -1.0f, cars = -1.0f;  // density multipliers, -1: leave the game's
     std::vector<uint32_t> kill;        // script hashes to end
     bool haveLocalSpawn = false;
@@ -283,6 +286,9 @@ constexpr uint8_t kPlacesGroupsSiteBytes[] = {0x48, 0x8B, 0x05, 0x7B, 0x00, 0xF2
 constexpr uint32_t kPlaceGroupSize = 0xD10, kPlaceSize = 0xD0, kPlaceCategory = 0x10, kPlaceFlags = 0x18;
 constexpr uint32_t kCategoryParent = 8;
 constexpr Hash kCategoryMissions = 0xBD255B9F, kCategorySideJobs = 0x86E92294;
+// Parent category of story missions, side jobs, and ambient world events/encounters (662 entries in 1.0.2.1;
+// shops 0x3BCF3E4C, ATMs 0x1C7A8485, and stunts 0x84ED18E1 are separate top-level categories).
+constexpr Hash kCategoryWorldContent = 0x90266746;
 
 int guardedPlacesKnown() {
     __try {
@@ -312,7 +318,8 @@ int guardedMissionsOff() {
                 uintptr_t category = *reinterpret_cast<uintptr_t*>(place + kPlaceCategory);
                 for (int depth = 0; category && depth < 12; ++depth) {
                     uint32_t name = *reinterpret_cast<uint32_t*>(category);
-                    if (name == kCategoryMissions || name == kCategorySideJobs) {
+                    if (name == kCategoryMissions || name == kCategorySideJobs ||
+                        (!g.randomEvents && name == kCategoryWorldContent)) {
                         _InterlockedAnd(flags, ~1L);
                         ++off;
                         break;
@@ -436,6 +443,35 @@ void report(Ped me, uint64_t now) {
          kPrologue, prologue.c_str(), spawn, at.x, at.y, at.z, g.threads.size(), g.killed);
 }
 
+bool guardedSuppressDispatch(Ped me) {
+    __try {
+        auto idx = PLAYER::GET_PLAYER_INDEX();
+        vh::invoke<void>(0xFDB2AC92EFD1974Dull, FALSE);       // PED::SET_CREATE_RANDOM_COPS
+        vh::invoke<void>(0x7042B9CCAD69C9ECull, idx, FALSE);  // PLAYER::SET_DISPATCH_COPS_FOR_PLAYER
+        vh::invoke<void>(0xC6E004E4798B2EC7ull, idx, TRUE);   // PLAYER::_SET_DISABLE_PLAYER_WANTED_LEVEL
+        vh::invoke<void>(0x3CDC5451252F7504ull, idx, TRUE);   // PLAYER::SET_POLICE_IGNORE_PLAYER
+        vh::invoke<void>(0xB59B3DEC8EFBB72Bull, me, FALSE);   // LAW::_ENABLE_DISPATCH_LAW_2
+        vh::invoke<void>(0x5228E1BFB8B1B049ull, FALSE);       // AUDIO::DISTANT_COP_CAR_SIRENS
+        return true;
+    } __except (EXCEPTION_EXECUTE_HANDLER) { return false; }
+}
+
+bool guardedSuppressRandomEventsFrame(bool clearNow) {
+    __try {
+        vh::invoke<void>(0xB1B1B1967B66B052ull);  // EVENT::SUPPRESS_SHOCKING_EVENTS_NEXT_FRAME
+        vh::invoke<void>(0xAC6DFA7D490B7DAEull);  // EVENT::SUPPRESS_AGITATION_EVENTS_NEXT_FRAME
+        if (clearNow) vh::invoke<void>(0xD546F23B2B85E973ull, FALSE);  // EVENT::REMOVE_ALL_SHOCKING_EVENTS
+        return true;
+    } __except (EXCEPTION_EXECUTE_HANDLER) { return false; }
+}
+
+void setRandomEventsEnabled(bool enabled) {
+    g.randomEvents = enabled;
+    logf("freeroam: random events %s", enabled ? "enabled" : "disabled");
+}
+
+bool isRandomEventsEnabled() { return g.randomEvents; }
+
 // Every frame, from tick().
 void step(Ped me, uint64_t now) {
     if (!g.loaded) load();
@@ -480,11 +516,24 @@ void step(Ped me, uint64_t now) {
         if (g.notUpSaid) logf("freeroam: the world is up %llu s after our ped existed", (unsigned long long)((now - g.pedSince) / 1000));
     }
     static uint64_t lastWanted = 0;
+    static uint64_t lastEventClear = 0;
     scanScripts(me, now);
     if (!g.wanted && now - lastWanted >= 1000) {
         lastWanted = now;
         PLAYER::SET_MAX_WANTED_LEVEL(0);
         PLAYER::CLEAR_PLAYER_WANTED_LEVEL(me);
+        if (!g.dispatchFault && !guardedSuppressDispatch(me)) {
+            g.dispatchFault = true;
+            logf("freeroam: dispatch/random-cop suppression faulted; left alone from now on");
+        }
+    }
+    if (!g.randomEvents && !g.eventFault) {
+        bool clearNow = now - lastEventClear >= 1000;
+        if (clearNow) lastEventClear = now;
+        if (!guardedSuppressRandomEventsFrame(clearNow)) {
+            g.eventFault = true;
+            logf("freeroam: random-event suppression faulted; left alone from now on");
+        }
     }
     // A story script we ended may leave its cameras on and the player held: drop them, then place us again.
     g.storyHandoff.afterScan(g.killed, [&] {

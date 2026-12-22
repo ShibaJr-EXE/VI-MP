@@ -10828,6 +10828,8 @@ void scriptMain() {
         env.vehicleSign = signtext::script;
         env.getDeformation = deformationgeo::capture;
         env.setDeformation = deformationsync::set;
+        env.setRandomEventsEnabled = freeroam::setRandomEventsEnabled;
+        env.isRandomEventsEnabled = freeroam::isRandomEventsEnabled;
         env.askObject = askScriptProp;
         env.objectResult = scriptPropResult;
         env.attached = propsync::attached;

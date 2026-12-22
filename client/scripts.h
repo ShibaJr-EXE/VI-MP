@@ -64,6 +64,9 @@ struct Env {
     int (*vehicleResult)(const std::string& resource, int ticket, Entity* out, bool consume) = nullptr;
     const char* (*getDeformation)(Entity vehicle, std::string& out) = nullptr;
     const char* (*setDeformation)(Entity vehicle, const char* data, size_t size) = nullptr;
+    // SetRandomEventsEnabled / IsRandomEventsEnabled: toggles ambient/world random events in freeroam.h (default false).
+    void (*setRandomEventsEnabled)(bool enabled) = nullptr;
+    bool (*isRandomEventsEnabled)() = nullptr;
     void (*vehicleJobsResourceStopped)(const std::string& resource) = nullptr;
     // Empty text reads. A write succeeds only after reading the change back from the game.
     bool (*vehiclePlate)(Entity vehicle, const std::string& text, std::string& actual, bool& pending) = nullptr;

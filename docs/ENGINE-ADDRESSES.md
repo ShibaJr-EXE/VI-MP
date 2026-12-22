@@ -274,7 +274,9 @@ the Story list left with "Explora Leónida" only, 12 blips hidden).
 | places lookup | `0x02F04FE0` | Finds an entry by its name's hash. Its reads of the two globals are checked, `0x02F04FE9` `8B 15 81 00 F2 06` and `0x02F04FF6` `48 8B 05 7B 00 F2 06`; never called. |
 
 **Entry:** `+0` name hash, `+0x10` category, `+0x18` flags; bit 0 is on. **Category:** `+0` name hash, `+8` parent.
-`BD255B9F` holds the story's missions, `86E92294` the side characters' jobs. A blip's `+200` is its entry's hash.
+`BD255B9F` holds the story's missions, `86E92294` the side characters' jobs, and `90266746` is their parent category
+covering ambient world events/encounters as well (suppressed when `SetRandomEventsEnabled` is `false`, the default in
+freeroam). A blip's `+200` is its entry's hash.
 
 **Check:** the signatures above; a sane size and capacity; reads under `__try`, and the blip storage only as far as
 it is committed. A failed check leaves the missions (or the icons) where they are, with one line in `vimp.log`.

@@ -2518,6 +2518,17 @@ int l_set_vehicle_deformation(lua_State* L) {
     return 1;
 }
 
+int l_set_random_events_enabled(lua_State* L) {
+    const bool enabled = lua_toboolean(L, 1) != 0;
+    if (g_env.setRandomEventsEnabled) g_env.setRandomEventsEnabled(enabled);
+    return 0;
+}
+
+int l_is_random_events_enabled(lua_State* L) {
+    lua_pushboolean(L, (g_env.isRandomEventsEnabled && g_env.isRandomEventsEnabled()) ? 1 : 0);
+    return 1;
+}
+
 // ---- entities the game makes over a few frames (CreateVehicle), and what takes pointers ---------------
 bool plateText(lua_State* L, int index, std::string& text) {
     if (lua_type(L, index) != LUA_TSTRING) return false;
@@ -3488,6 +3499,8 @@ bool startResource(const std::string& name, const std::vector<std::string>& scri
         {"VimpBuildingDoor", l_building_door},
         {"GetVehicleDeformationData", l_get_vehicle_deformation},
         {"SetVehicleDeformationData", l_set_vehicle_deformation},
+        {"SetRandomEventsEnabled", l_set_random_events_enabled},
+        {"IsRandomEventsEnabled", l_is_random_events_enabled},
     };
     for (const auto& f : clientFns) {
         lua_pushlightuserdata(L, raw);
