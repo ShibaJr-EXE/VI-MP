@@ -3316,6 +3316,61 @@
       "summary": "Creates a map/minimap blip at world coordinates.",
       "notes": "GTA VI uses RDR3/VI-style BlipAddFor* natives rather than GTA V's AddBlipFor*.",
       "example": "local blip = BlipAddForCoords(styleHash, vector3(0.0, 0.0, 20.0))"
+    },
+    "BgDoesLaunchParamExist": {
+      "params": [
+        {"name": "scriptIndex", "type": "int", "desc": "Background script index."},
+        {"name": "paramHash", "type": "int", "desc": "Launch parameter hash."}
+      ],
+      "returns": [{"name": "exists", "type": "bool", "desc": "True if the parameter exists."}],
+      "summary": "Checks whether a background script has a given launch parameter hash.",
+      "notes": "Background-script utility matching GTA V / RDR2.",
+      "example": "if BgDoesLaunchParamExist(scriptId, GetHashKey('mode')) then\n  local val = BgGetLaunchParamValue(scriptId, GetHashKey('mode'))\nend"
+    },
+    "BgEndContextHash": {
+      "params": [{"name": "contextHash", "type": "int", "desc": "Context hash."}],
+      "returns": [],
+      "summary": "Ends a background script context previously started with BgStartContextHash.",
+      "notes": "Pair with BgStartContextHash to scope background script contexts.",
+      "example": "BgEndContextHash(GetHashKey('my_context'))"
+    },
+    "BgGetLaunchParamValue": {
+      "params": [
+        {"name": "scriptIndex", "type": "int", "desc": "Background script index."},
+        {"name": "paramHash", "type": "int", "desc": "Launch parameter hash."}
+      ],
+      "returns": [{"name": "value", "type": "int", "desc": "Parameter value (0 if absent)."}],
+      "summary": "Returns the integer value of a background script launch parameter.",
+      "notes": "Pair with BgDoesLaunchParamExist.",
+      "example": "local val = BgGetLaunchParamValue(scriptId, GetHashKey('mode'))"
+    },
+    "BgGetScriptIdFromNameHash": {
+      "params": [{"name": "nameHash", "type": "int", "desc": "Script name hash."}],
+      "returns": [{"name": "scriptId", "type": "int", "desc": "Script index, or -1 if not running."}],
+      "summary": "Returns the background script index for a script name hash, or -1 if not found.",
+      "notes": "Useful for inspecting whether a background script is active.",
+      "example": "local id = BgGetScriptIdFromNameHash(GetHashKey('bg_script'))"
+    },
+    "BgIsExitflagSet": {
+      "params": [],
+      "returns": [{"name": "exitFlag", "type": "bool", "desc": "True if exit was requested."}],
+      "summary": "Returns whether the current background script has been signaled to exit.",
+      "notes": "Pair with BgSetExitflagResponse for clean background script shutdown.",
+      "example": "if BgIsExitflagSet() then\n  BgSetExitflagResponse()\nend"
+    },
+    "BgSetExitflagResponse": {
+      "params": [],
+      "returns": [],
+      "summary": "Acknowledges a background script exit flag.",
+      "notes": "Call after detecting BgIsExitflagSet() == true.",
+      "example": "BgSetExitflagResponse()"
+    },
+    "BgStartContextHash": {
+      "params": [{"name": "contextHash", "type": "int", "desc": "Context hash."}],
+      "returns": [],
+      "summary": "Starts a background script context by hash.",
+      "notes": "Pair with BgEndContextHash.",
+      "example": "BgStartContextHash(GetHashKey('my_context'))"
     }
   }
 }

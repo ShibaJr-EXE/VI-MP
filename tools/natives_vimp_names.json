@@ -171,6 +171,41 @@
         "bool"
       ],
       "how": "Game build 1.0.2.1, disassembled: takes (doorId64, flagMask64, enabled) and sets/clears script flag bits on the door record (+0x38). Checked in game."
+    },
+    "0xC8579021B51E200C": {
+      "name": "BG_DOES_LAUNCH_PARAM_EXIST",
+      "namespace": "SCRIPT",
+      "how": "Hash rule: swapped+inverted RDR2 id 0x4AE1DFF337A86FDE (BG_DOES_LAUNCH_PARAM_EXIST). Checked in game (returned false for (0, 0))."
+    },
+    "0xBE7D321792EBCE8B": {
+      "name": "BG_END_CONTEXT_HASH",
+      "namespace": "SCRIPT",
+      "how": "Hash rule: swapped+inverted RDR2 id 0x6D1431744182CDE8 (BG_END_CONTEXT_HASH). Checked in game paired with BG_START_CONTEXT_HASH."
+    },
+    "0x6D452DECAA3BF48A": {
+      "name": "BG_GET_LAUNCH_PARAM_VALUE",
+      "namespace": "SCRIPT",
+      "how": "Hash rule: swapped+inverted RDR2 id 0x55C40B7592BAD213 (BG_GET_LAUNCH_PARAM_VALUE). Checked in game (returned 0 for (0, 0))."
+    },
+    "0xFBC5DA887D632DD1": {
+      "name": "BG_GET_SCRIPT_ID_FROM_NAME_HASH",
+      "namespace": "SCRIPT",
+      "how": "Hash rule: swapped+inverted GTA V id 0x829CD22E043A2577 (BG_GET_SCRIPT_ID_FROM_NAME_HASH). Checked in game (returned -1 for 0)."
+    },
+    "0x39CE54E0DDC713C1": {
+      "name": "BG_IS_EXITFLAG_SET",
+      "namespace": "SCRIPT",
+      "how": "Hash rule: swapped+inverted RDR2 id 0x2238EC3EC631AB1F (BG_IS_EXITFLAG_SET). Checked in game (returned false)."
+    },
+    "0xC4758A2FB7A7EB71": {
+      "name": "BG_SET_EXITFLAG_RESPONSE",
+      "namespace": "SCRIPT",
+      "how": "Hash rule: swapped+inverted RDR2 id 0x4858148E3B8A75D0 (BG_SET_EXITFLAG_RESPONSE). Checked in game."
+    },
+    "0xB233F62AD14982A9": {
+      "name": "BG_START_CONTEXT_HASH",
+      "namespace": "SCRIPT",
+      "how": "Hash rule: swapped+inverted RDR2 id 0x2EB67D564DCC09D5 (BG_START_CONTEXT_HASH). Checked in game paired with BG_END_CONTEXT_HASH."
     }
   },
   "contributors": {
