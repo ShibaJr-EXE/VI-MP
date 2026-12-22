@@ -936,6 +936,7 @@ namespace CitizenFX.Core.Native
         public static int InventoryGetFullInventoryItemData(int p0, int p1) => Get<int>("InventoryGetFullInventoryItemData", p0, p1);
         public static bool InventoryGetGuidFromItemid(int p0, InputArgument p1, InputArgument p2, InputArgument p3, InputArgument p4) => Get<bool>("InventoryGetGuidFromItemid", p0, p1, p2, p3, p4);
         public static int InventoryGetInventoryIdFromPed(int p0) => Get<int>("InventoryGetInventoryIdFromPed", p0);
+        public static int InventoryGetInventoryIdFromVehicle(int p0) => Get<int>("InventoryGetInventoryIdFromVehicle", p0);
         public static bool InventoryGetInventoryItem(int p0, InputArgument p1, InputArgument p2, bool p3) => Get<bool>("InventoryGetInventoryItem", p0, p1, p2, p3);
         public static bool InventoryGetInventoryItemChild(int p0, InputArgument p1, int p2, InputArgument p3) => Get<bool>("InventoryGetInventoryItemChild", p0, p1, p2, p3);
         public static bool InventoryGetInventoryItemCompatibleSlots(InputArgument p0, InputArgument p1, int p2) => Get<bool>("InventoryGetInventoryItemCompatibleSlots", p0, p1, p2);
@@ -945,6 +946,7 @@ namespace CitizenFX.Core.Native
         public static bool InventoryGetInventoryItemFitSlot(InputArgument p0, InputArgument p1, int p2) => Get<bool>("InventoryGetInventoryItemFitSlot", p0, p1, p2);
         public static bool InventoryGetItemFromCollectionIndex(int p0, int p1, InputArgument p2) => Get<bool>("InventoryGetItemFromCollectionIndex", p0, p1, p2);
         public static int InventoryIsInventoryItemEquipped(int p0, InputArgument p1, bool p2) => Get<int>("InventoryIsInventoryItemEquipped", p0, p1, p2);
+        public static bool InventoryIsPlayerInventoryMirroringTransactions() => Get<bool>("InventoryIsPlayerInventoryMirroringTransactions");
         public static bool InventoryReleaseItemCollection(int p0) => Get<bool>("InventoryReleaseItemCollection", p0);
         public static bool InventoryRemoveInventoryItemWithItemid(int p0, int p1, int p2, InputArgument p3) => Get<bool>("InventoryRemoveInventoryItemWithItemid", p0, p1, p2, p3);
         public static int InventorySwapInventoryItem(int p0, InputArgument p1) => Get<int>("InventorySwapInventoryItem", p0, p1);
@@ -3210,7 +3212,6 @@ namespace CitizenFX.Core.Native
         public static void N_0x5d4685e6c5efee4f() => Run("N_0x5d4685e6c5efee4f");
         public static bool N_0x5d51ad41bd033ba8(int p0) => Get<bool>("N_0x5d51ad41bd033ba8", p0);
         public static int N_0x5d521227fb0fd2b6(int p0, int p1, int p2, int p3) => Get<int>("N_0x5d521227fb0fd2b6", p0, p1, p2, p3);
-        public static bool N_0x5d62b2105f6b4819() => Get<bool>("N_0x5d62b2105f6b4819");
         public static void N_0x5d6b73fd4a1ffe7f(int p0) => Run("N_0x5d6b73fd4a1ffe7f", p0);
         public static void N_0x5d7c108bc74f3df9(int p0) => Run("N_0x5d7c108bc74f3df9", p0);
         public static void N_0x5d7f2c20f8505c79(InputArgument p0) => Run("N_0x5d7f2c20f8505c79", p0);
@@ -5795,7 +5796,6 @@ namespace CitizenFX.Core.Native
         public static int N_0xe3edb5ddbde4cb12(int p0, int p1, bool p2, int p3) => Get<int>("N_0xe3edb5ddbde4cb12", p0, p1, p2, p3);
         public static int N_0xe3ff9b99dc3c21a1(int p0) => Get<int>("N_0xe3ff9b99dc3c21a1", p0);
         public static void N_0xe41abc868c0eea17(InputArgument p0) => Run("N_0xe41abc868c0eea17", p0);
-        public static int N_0xe4281958371dfeec(int p0) => Get<int>("N_0xe4281958371dfeec", p0);
         public static void N_0xe42a08fe3a4c3e6a(InputArgument p0) => Run("N_0xe42a08fe3a4c3e6a", p0);
         public static void N_0xe43a0fafd2a6321a(float p0) => Run("N_0xe43a0fafd2a6321a", p0);
         public static void N_0xe45695fb6e92ccda(InputArgument p0) => Run("N_0xe45695fb6e92ccda", p0);

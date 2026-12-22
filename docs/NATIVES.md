@@ -7,16 +7,16 @@ For server-side and client-side APIs, events, commands, and configuration, see [
 
 ## Overview
 
-VI:MP exposes **6,829** GTA VI game natives (build `1.0.2.1`) to client Lua scripts, plus **190** FiveM-compatible & VI:MP scripting API functions and **20** built-in events:
+VI:MP exposes **6,829** GTA VI game natives (build `1.0.2.1`) to client Lua scripts, plus **191** FiveM-compatible & VI:MP scripting API functions and **23** built-in events:
 
 | Category | Count | Notes |
 |---|---:|---|
-| CFX / VI:MP scripting API | 190 | Server, client, and shared framework functions (`prelude.lua` / `prelude_compat.lua`) |
-| Built-in events | 20 | Server & client lifecycle, player, combat, entity, and NUI events |
-| Confirmed GTA VI natives | 1,514 | Reviewed names exposed in FiveM PascalCase (`GET_ENTITY_COORDS` -> `GetEntityCoords`), including 19 named by VI:MP |
+| CFX / VI:MP scripting API | 191 | Server, client, and shared framework functions (`prelude.lua` / `prelude_compat.lua`) |
+| Built-in events | 23 | Server & client lifecycle, player, combat, entity, and NUI events |
+| Confirmed GTA VI natives | 1,516 | Reviewed names exposed in FiveM PascalCase (`GET_ENTITY_COORDS` -> `GetEntityCoords`), including 21 named by VI:MP |
 | Community-named GTA VI natives | 361 | Names from community databases, brought by contributors (both credited below); not tested in game. Also callable as `N_0x<hash>` |
 | Guide-named GTA VI natives | 551 | Unreviewed community guide names (`_...` in NativeDB), also callable in PascalCase |
-| Unnamed GTA VI natives | 4,403 | Callable as `N_0x<16-hex-id>(...)` or via `Citizen.InvokeNative(0x..., ...)` |
+| Unnamed GTA VI natives | 4,401 | Callable as `N_0x<16-hex-id>(...)` or via `Citizen.InvokeNative(0x..., ...)` |
 
 ## How GTA VI natives work in VI:MP
 
@@ -102,9 +102,9 @@ Where GTA VI differs from GTA V (async spawning, 64-bit model keys, inventory we
 | `PATHFIND` | 43 | 28 | 15 | 23 | 66 |
 | `ITEMDATABASE` | 41 | 4 | 36 | 17 | 58 |
 | `SCRIPT` | 32 | 26 | 2 | 11 | 43 |
+| `INVENTORY` | 25 | 5 | 18 | 4 | 29 |
 | `INTERIOR` | 24 | 20 | 1 | 4 | 28 |
 | `MAP` | 24 | 6 | 14 | 6 | 30 |
-| `INVENTORY` | 23 | 3 | 18 | 5 | 28 |
 | `VOLUME` | 20 | 11 | 8 | 5 | 25 |
 | `STATS` | 19 | 11 | 2 | 2 | 21 |
 | `PAD` | 17 | 16 | 0 | 0 | 17 |
@@ -138,7 +138,7 @@ Where GTA VI differs from GTA V (async spawning, 64-bit model keys, inventory we
 | `AICOVERPOINT` | 1 | 1 | 0 | 0 | 1 |
 | `LOCALIZATION` | 1 | 1 | 0 | 0 | 1 |
 | `UIAPPS` | 1 | 0 | 1 | 0 | 1 |
-| `_UNNAMED` | 0 | 0 | 0 | 2639 | 2639 |
+| `_UNNAMED` | 0 | 0 | 0 | 2638 | 2638 |
 
 ## Confidence levels
 

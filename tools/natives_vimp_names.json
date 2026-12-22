@@ -171,6 +171,16 @@
         "bool"
       ],
       "how": "Game build 1.0.2.1, disassembled: takes (doorId64, flagMask64, enabled) and sets/clears script flag bits on the door record (+0x38). Checked in game."
+    },
+    "0x5D62B2105F6B4819": {
+      "name": "INVENTORY_IS_PLAYER_INVENTORY_MIRRORING_TRANSACTIONS",
+      "namespace": "INVENTORY",
+      "how": "Game build 1.0.2.1 (30 story script calls): reads mirroring flag byte +0x10 on the linked player inventory. Checked in game across 3 runs (returned false)."
+    },
+    "0xE4281958371DFEEC": {
+      "name": "_INVENTORY_GET_INVENTORY_ID_FROM_VEHICLE",
+      "namespace": "INVENTORY",
+      "how": "Game build 1.0.2.1 (11 story script calls): vehicle counterpart to _INVENTORY_GET_INVENTORY_ID_FROM_PED, returning the vehicle's inventory id or -1. Checked in game on invalid handle, player ped, 5 pooled vehicles, and a spawned vehicle (all returned -1 without inventory attached)."
     }
   },
   "contributors": {

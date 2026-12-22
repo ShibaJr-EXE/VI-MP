@@ -3316,6 +3316,20 @@
       "summary": "Creates a map/minimap blip at world coordinates.",
       "notes": "GTA VI uses RDR3/VI-style BlipAddFor* natives rather than GTA V's AddBlipFor*.",
       "example": "local blip = BlipAddForCoords(styleHash, vector3(0.0, 0.0, 20.0))"
+    },
+    "InventoryIsPlayerInventoryMirroringTransactions": {
+      "params": [],
+      "returns": [{"name": "mirroring", "type": "bool", "desc": "True if inventory transaction mirroring is active."}],
+      "summary": "Returns whether the local player's inventory is currently mirroring transactions to a linked inventory.",
+      "notes": "Useful when inspecting native GTA VI inventory sync/mirroring state.",
+      "example": "if InventoryIsPlayerInventoryMirroringTransactions() then\n  print('Inventory mirroring active')\nend"
+    },
+    "InventoryGetInventoryIdFromVehicle": {
+      "params": [{"name": "vehicle", "type": "entity", "desc": "Vehicle handle."}],
+      "returns": [{"name": "inventoryId", "type": "int", "desc": "Vehicle inventory ID, or -1 if none."}],
+      "summary": "Returns the native inventory ID attached to a vehicle, or -1 if the vehicle has none.",
+      "notes": "Vehicle counterpart to InventoryGetInventoryIdFromPed; useful for trunk/glovebox inventory inspection.",
+      "example": "local invId = InventoryGetInventoryIdFromVehicle(veh)\nif invId ~= -1 then\n  print('Vehicle inventory:', invId)\nend"
     }
   }
 }
