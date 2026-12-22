@@ -3316,6 +3316,47 @@
       "summary": "Creates a map/minimap blip at world coordinates.",
       "notes": "GTA VI uses RDR3/VI-style BlipAddFor* natives rather than GTA V's AddBlipFor*.",
       "example": "local blip = BlipAddForCoords(styleHash, vector3(0.0, 0.0, 20.0))"
+    },
+    "GetPropWorldPosition": {
+      "params": [
+        {"name": "object", "type": "entity", "desc": "Object/prop handle."},
+        {"name": "outPosition", "type": "any", "desc": "Output vector pointer (use Citizen.PointerValueVector() if calling via InvokeNative)."}
+      ],
+      "returns": [{"name": "ok", "type": "bool", "desc": "True if the object resolved and outPosition was written."}],
+      "summary": "Writes an object's archetype-transformed world position into outPosition.",
+      "notes": "Useful for computing exact interaction anchor points on world props.",
+      "example": "local ok, pos = GetPropWorldPosition(obj)\nif ok then print(pos) end"
+    },
+    "GetDoorFromHash": {
+      "params": [{"name": "doorHash", "type": "int", "desc": "Door hash identifier."}],
+      "returns": [{"name": "doorHandle", "type": "any", "desc": "Door handle (0 if not found)."}],
+      "summary": "Resolves a runtime door handle from a door hash.",
+      "notes": "Feeds door-state natives such as IsDoorClosed and SetDoorFlagEnabled.",
+      "example": "local door = GetDoorFromHash(doorHash)\nif door ~= 0 and IsDoorClosed(door) then\n  print('Door is closed')\nend"
+    },
+    "ResetDoorEntityFlag": {
+      "params": [{"name": "door", "type": "any", "desc": "Door handle."}],
+      "returns": [],
+      "summary": "Clears the entity door component flag (+0x90) for a door handle.",
+      "notes": "Used when resetting door flags after custom lock/unlock operations.",
+      "example": "ResetDoorEntityFlag(doorHandle)"
+    },
+    "SetItemColourTint": {
+      "params": [
+        {"name": "object", "type": "entity", "desc": "Object handle."},
+        {"name": "tintHash", "type": "uint", "desc": "Item colour tint hash."}
+      ],
+      "returns": [],
+      "summary": "Applies an item-table colour tint hash to an object.",
+      "notes": "Applies colour tint from the game's item table to props or world items.",
+      "example": "SetItemColourTint(propObj, tintHash)"
+    },
+    "DeactivateObjectBuoyancy": {
+      "params": [{"name": "object", "type": "entity", "desc": "Object handle."}],
+      "returns": [],
+      "summary": "Disables water buoyancy on an object (inverse of ActivateObjectBuoyancy).",
+      "notes": "Useful before teleporting water props or forcing submerged objects to stay underwater.",
+      "example": "DeactivateObjectBuoyancy(propObj)"
     }
   }
 }

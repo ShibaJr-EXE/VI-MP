@@ -171,6 +171,31 @@
         "bool"
       ],
       "how": "Game build 1.0.2.1, disassembled: takes (doorId64, flagMask64, enabled) and sets/clears script flag bits on the door record (+0x38). Checked in game."
+    },
+    "0x1D4245553D40C914": {
+      "name": "_GET_PROP_WORLD_POSITION",
+      "namespace": "OBJECT",
+      "how": "Game build 1.0.2.1 (5 story script calls): takes (object, outPositionPtr) and writes the object's transformed world position. Checked in game: returned true and vec3 matching GetEntityCoords on a nearby CObject."
+    },
+    "0x95D7E0D259589299": {
+      "name": "_SET_ITEM_COLOUR_TINT",
+      "namespace": "OBJECT",
+      "how": "Game build 1.0.2.1 (79 story script calls): sets item colour tint hash on object component 0x22. Checked in game on a nearby CObject."
+    },
+    "0xB8F41C8FCC445A9F": {
+      "name": "_GET_DOOR_FROM_HASH",
+      "namespace": "OBJECT",
+      "how": "Game build 1.0.2.1 (9823 story script calls): resolves a door handle from a door hash, feeding IS_DOOR_CLOSED and SET_DOOR_FLAG_ENABLED. Checked in game."
+    },
+    "0xCC07BD2C9EB2F4BA": {
+      "name": "_RESET_DOOR_ENTITY_FLAG",
+      "namespace": "OBJECT",
+      "how": "Game build 1.0.2.1 (98 story script calls): clears byte +0x90 on the door entity component for a door handle. Checked in game."
+    },
+    "0xD648B8B1C7FFB862": {
+      "name": "_DEACTIVATE_OBJECT_BUOYANCY",
+      "namespace": "OBJECT",
+      "how": "Game build 1.0.2.1 (4 story script calls): inverse of _ACTIVATE_OBJECT_BUOYANCY, clearing object buoyancy flag bit 0x10. Checked in game on a nearby CObject."
     }
   },
   "contributors": {
