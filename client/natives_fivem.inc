@@ -575,6 +575,7 @@
 {"GetNextWeatherTypeHashName", 0x09D5557CAEFDE2C9ull, 'h', ""},  // GET_NEXT_WEATHER_TYPE_HASH_NAME
 {"GetNthClosestVehicleNodeFavourDirection", 0x9F9D0EB5D053DCA5ull, 'b', "vviiei"},  // GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION
 {"GetNthClosestVehicleNodeIdWithHeading", 0x58088992BEEB1557ull, 'i', "viaaifb"},  // GET_NTH_CLOSEST_VEHICLE_NODE_ID_WITH_HEADING
+{"GetNumAvailableVehicleSeats", 0xD592797508A108A0ull, 'i', "eb"},  // _GET_NUM_AVAILABLE_VEHICLE_SEATS
 {"GetNumCarsFromTrainConfig", 0xA357B0379CABDC2Aull, 'h', "h"},  // _GET_NUM_CARS_FROM_TRAIN_CONFIG
 {"GetNumFreeSlotsInPedPool", 0x356EA71DCEC88712ull, 'h', ""},  // _GET_NUM_FREE_SLOTS_IN_PED_POOL
 {"GetNumModelsInPopulationSet", 0x2F1B8A9B5E1CE8E1ull, 'h', "h"},  // GET_NUM_MODELS_IN_POPULATION_SET
@@ -704,7 +705,7 @@
 {"GetScenarioPointEntity", 0x1682C3978B98E9A1ull, 'e', "e"},  // _GET_SCENARIO_POINT_ENTITY
 {"GetScenarioPointHeading", 0xB4557A3C46C158E7ull, 'f', "eb"},  // _GET_SCENARIO_POINT_HEADING
 {"GetScenarioPointPedIsUsing", 0x90ADCA6520866CCAull, 'e', "eb"},  // _GET_SCENARIO_POINT_PED_IS_USING
-{"GetScenarioPointType", 0x5197855056DBAF4Aull, 'h', "e"},  // _GET_SCENARIO_POINT_TYPE
+{"GetScenarioPointType", 0x5197855056DBAF4Aull, 'h', "ai"},  // _GET_SCENARIO_POINT_TYPE
 {"GetScenarioPointTypePedIsUsing", 0xAA78625DD2FA8E44ull, 'i', "e"},  // _GET_SCENARIO_POINT_TYPE_PED_IS_USING
 {"GetScenarioPointsInArea", 0x1421E34ACBA13C48ull, 'i', "vfa"},  // GET_SCENARIO_POINTS_IN_AREA
 {"GetScreenCoordFromWorldCoord", 0x3374F13934AF2850ull, 'b', "vaa"},  // GET_SCREEN_COORD_FROM_WORLD_COORD
@@ -1111,7 +1112,7 @@
 {"IsRecipeAvailableForVehicle", 0x2A3EF9B7C56C783Aull, 'b', "ei"},  // IS_RECIPE_AVAILABLE_FOR_VEHICLE
 {"IsScenarioBlockingAreaValid", 0x144626C96E5A0634ull, 'b', "i"},  // _IS_SCENARIO_BLOCKING_AREA_VALID
 {"IsScenarioPointActive", 0xA9FF9AF6F33C92BEull, 'b', "e"},  // _IS_SCENARIO_POINT_ACTIVE
-{"IsScenarioPointFlagSet", 0xD047F9AF7A963C72ull, 'b', "ei"},  // _IS_SCENARIO_POINT_FLAG_SET
+{"IsScenarioPointFlagSet", 0xD047F9AF7A963C72ull, 'b', "aii"},  // _IS_SCENARIO_POINT_FLAG_SET
 {"IsScreenFadedIn", 0x0430B50DC8065BD9ull, 'b', ""},  // IS_SCREEN_FADED_IN
 {"IsScreenFadedOut", 0x20D007B80AB8D37Full, 'b', ""},  // IS_SCREEN_FADED_OUT
 {"IsScreenFadingIn", 0x005D10DBF313339Cull, 'b', ""},  // IS_SCREEN_FADING_IN
@@ -1160,6 +1161,7 @@
 {"IsVehicleDoorFullyOpen", 0xC3856EF8851E6EEBull, 'b', "ei"},  // IS_VEHICLE_DOOR_FULLY_OPEN
 {"IsVehicleDriveable", 0xF09D8C864792D64Eull, 'b', "ebb"},  // IS_VEHICLE_DRIVEABLE
 {"IsVehicleExtraTurnedOn", 0xDAE82BAE3137EEBDull, 'b', "ei"},  // IS_VEHICLE_EXTRA_TURNED_ON
+{"IsVehicleGoingBackwards", 0x065EEE33E7F82B83ull, 'b', "e"},  // _IS_VEHICLE_GOING_BACKWARDS
 {"IsVehicleHighDetail", 0x219079AB3CB207ECull, 'b', "e"},  // IS_VEHICLE_HIGH_DETAIL
 {"IsVehicleInBurnout", 0x03F9F3B7C0AFD657ull, 'b', "e"},  // IS_VEHICLE_IN_BURNOUT
 {"IsVehicleModel", 0x385DDBAAFFBA5AB1ull, 'b', "eh"},  // IS_VEHICLE_MODEL
@@ -1360,7 +1362,6 @@
 {"N_0x06453b8ae7ae3e39", 0x06453B8AE7AE3E39ull, 'i', "iia"},  // _0x06453B8AE7AE3E39
 {"N_0x06553fff8ea70f66", 0x06553FFF8EA70F66ull, '-', "ai"},  // _0x06553FFF8EA70F66
 {"N_0x0655b748bda840cc", 0x0655B748BDA840CCull, 'e', "ffffa"},  // _0x0655B748BDA840CC
-{"N_0x065eee33e7f82b83", 0x065EEE33E7F82B83ull, 'b', "e"},  // _0x065EEE33E7F82B83
 {"N_0x066bb7701a1f08a3", 0x066BB7701A1F08A3ull, '-', "eib"},  // _0x066BB7701A1F08A3
 {"N_0x067936c0c47a72c9", 0x067936C0C47A72C9ull, 'e', "vfaie"},  // _0x067936C0C47A72C9
 {"N_0x0679b1b4c9972bae", 0x0679B1B4C9972BAEull, 'i', "ii"},  // _0x0679B1B4C9972BAE
@@ -4287,7 +4288,6 @@
 {"N_0xa639be0baf3cddb1", 0xA639BE0BAF3CDDB1ull, '-', "a"},  // _0xA639BE0BAF3CDDB1
 {"N_0xa63af79c781bb541", 0xA63AF79C781BB541ull, 'b', "ii"},  // _0xA63AF79C781BB541
 {"N_0xa63e7e095d355162", 0xA63E7E095D355162ull, '-', "aib"},  // _0xA63E7E095D355162
-{"N_0xa647587907ccc565", 0xA647587907CCC565ull, '-', "ef"},  // _0xA647587907CCC565
 {"N_0xa64eb6ae4c2c9799", 0xA64EB6AE4C2C9799ull, 'a', "aa"},  // _0xA64EB6AE4C2C9799
 {"N_0xa6519dd076800888", 0xA6519DD076800888ull, 'e', ""},  // _0xA6519DD076800888
 {"N_0xa65a49df750b91ae", 0xA65A49DF750B91AEull, '-', "ei"},  // _0xA65A49DF750B91AE
@@ -5224,7 +5224,6 @@
 {"N_0xd5763288b2950da6", 0xD5763288B2950DA6ull, '-', "i"},  // _0xD5763288B2950DA6
 {"N_0xd580563ea0d2737b", 0xD580563EA0D2737Bull, '-', "eeei"},  // _0xD580563EA0D2737B
 {"N_0xd582b233a47dc5d1", 0xD582B233A47DC5D1ull, '-', "eiiiee"},  // _0xD582B233A47DC5D1
-{"N_0xd592797508a108a0", 0xD592797508A108A0ull, 'i', "eb"},  // _0xD592797508A108A0
 {"N_0xd5be0fa996e3e704", 0xD5BE0FA996E3E704ull, '-', "iiffif"},  // _0xD5BE0FA996E3E704
 {"N_0xd5cd19991353be92", 0xD5CD19991353BE92ull, '-', "i"},  // _0xD5CD19991353BE92
 {"N_0xd5d7b19505934e00", 0xD5D7B19505934E00ull, '-', ""},  // _0xD5D7B19505934E00
@@ -6083,6 +6082,7 @@
 {"OpenReportugcMenu", 0x450048896ACC781Dull, '-', ""},  // OPEN_REPORTUGC_MENU
 {"OpenSequenceTask", 0xD9461ED4177AB5BCull, '-', "a"},  // OPEN_SEQUENCE_TASK
 {"OverrideLodscaleThisFrame", 0x903D65451CCA559Aull, '-', "f"},  // OVERRIDE_LODSCALE_THIS_FRAME
+{"OverrideVehicleMaxSpeed", 0xA647587907CCC565ull, '-', "ef"},  // _OVERRIDE_VEHICLE_MAX_SPEED
 {"ParseddataGetNumChildren", 0xAE6A18549414E972ull, 'i', "ii"},  // _PARSEDDATA_GET_NUM_CHILDREN
 {"ParseddataIsFileLoaded", 0x2B9FD3899FC53CA0ull, 'b', "i"},  // PARSEDDATA_IS_FILE_LOADED
 {"ParseddataLoadFileHash", 0xA0EA9D0D2682726Full, 'i', "h"},  // _PARSEDDATA_LOAD_FILE_HASH
@@ -7065,7 +7065,6 @@
 {"TriggerTrainWhistle", 0x9CA33D4D301EDD13ull, '-', "eibb"},  // _TRIGGER_TRAIN_WHISTLE
 {"Ui3dsceneClearPatchedData", 0x7FD1CCEAE434BF6Dull, '-', ""},  // UI3DSCENE_CLEAR_PATCHED_DATA
 {"UiPromptClearHorizontalOrientation", 0xBEBD6CD59F6ACA73ull, '-', "i"},  // _UI_PROMPT_CLEAR_HORIZONTAL_ORIENTATION
-{"UiPromptContextSetEntity", 0x998BDC41B2EF8BF9ull, '-', "ie"},  // _UI_PROMPT_CONTEXT_SET_ENTITY
 {"UiPromptContextSetPoint", 0xD3C7B04C517B3A11ull, '-', "iv"},  // _UI_PROMPT_CONTEXT_SET_POINT
 {"UiPromptContextSetRadius", 0x48835B97F38E7FFEull, '-', "if"},  // _UI_PROMPT_CONTEXT_SET_RADIUS
 {"UiPromptContextSetVolume", 0x998BDC41B2EF8BF9ull, '-', "ie"},  // _UI_PROMPT_CONTEXT_SET_VOLUME

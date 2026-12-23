@@ -171,6 +171,21 @@
         "bool"
       ],
       "how": "Game build 1.0.2.1, disassembled: takes (doorId64, flagMask64, enabled) and sets/clears script flag bits on the door record (+0x38). Checked in game."
+    },
+    "0xD592797508A108A0": {
+      "name": "_GET_NUM_AVAILABLE_VEHICLE_SEATS",
+      "namespace": "VEHICLE",
+      "how": "Game build 1.0.2.1 (107 story script calls): counts usable vehicle seats; when includeOccupied is true counts all usable seats, when false counts only unoccupied seats. Verified live in game across 2 cycles on a 1-seat forklift: empty(true=1,false=1) -> 1 ped seated(true=1,false=0) -> cleared(true=1,false=1)."
+    },
+    "0x065EEE33E7F82B83": {
+      "name": "_IS_VEHICLE_GOING_BACKWARDS",
+      "namespace": "VEHICLE",
+      "how": "Game build 1.0.2.1 (48 story script calls): returns true when the vehicle is moving backwards (velocity dot forward < 0 above speed threshold). Verified live in game across 3 cycles: stopped=false, forward 10m/s=false, backward -10m/s=true, stopped=false."
+    },
+    "0xA647587907CCC565": {
+      "name": "_OVERRIDE_VEHICLE_MAX_SPEED",
+      "namespace": "VEHICLE",
+      "how": "Game build 1.0.2.1 (49 story script calls): overrides land/boat vehicle max speed in m/s (clamped to -99%..+100% of base max speed). Verified live in game across 2 cycles against GetVehicleEstimatedMaxSpeed on a forklift (base=5.85 -> set 3.0=3.00 -> set 15.0=11.70 [2x clamp] -> restore 5.85=5.85)."
     }
   },
   "contributors": {

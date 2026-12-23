@@ -3316,6 +3316,33 @@
       "summary": "Creates a map/minimap blip at world coordinates.",
       "notes": "GTA VI uses RDR3/VI-style BlipAddFor* natives rather than GTA V's AddBlipFor*.",
       "example": "local blip = BlipAddForCoords(styleHash, vector3(0.0, 0.0, 20.0))"
+    },
+    "GetNumAvailableVehicleSeats": {
+      "params": [
+        {"name": "vehicle", "type": "entity", "desc": "Vehicle handle."},
+        {"name": "includeOccupied", "type": "bool", "desc": "True to count all usable seats, false to count only unoccupied seats."}
+      ],
+      "returns": [{"name": "seatCount", "type": "int", "desc": "Number of matching seats."}],
+      "summary": "Returns the number of usable (or currently unoccupied) seats in a vehicle.",
+      "notes": "Skips seats marked unusable. Ideal for checking if a vehicle has free space before warping passengers or spawning AI.",
+      "example": "local freeSeats = GetNumAvailableVehicleSeats(veh, false)\nlocal totalSeats = GetNumAvailableVehicleSeats(veh, true)"
+    },
+    "IsVehicleGoingBackwards": {
+      "params": [{"name": "vehicle", "type": "entity", "desc": "Vehicle handle."}],
+      "returns": [{"name": "reversing", "type": "bool", "desc": "True if the vehicle is moving backwards."}],
+      "summary": "Returns whether a vehicle is currently moving in reverse.",
+      "notes": "Checks whether the vehicle's velocity opposes its forward vector above a speed threshold. Useful for custom speedometers, reverse cameras, or backup-beeper scripts.",
+      "example": "if IsVehicleGoingBackwards(veh) then\n  -- show reverse gear 'R' on HUD\nend"
+    },
+    "OverrideVehicleMaxSpeed": {
+      "params": [
+        {"name": "vehicle", "type": "entity", "desc": "Land or boat vehicle handle."},
+        {"name": "maxSpeed", "type": "float", "units": "m/s", "desc": "Target maximum speed in meters per second (clamped to -99%..+100% of base max speed)."}
+      ],
+      "returns": [],
+      "summary": "Overrides a vehicle's maximum top speed in m/s (reflected immediately by GetVehicleEstimatedMaxSpeed).",
+      "notes": "The engine clamps the multiplier between -99% and +100% (up to 2x the vehicle's base max speed). Useful for speed limiters, cruise control, tuning/performance upgrades, or job vehicles.",
+      "example": "OverrideVehicleMaxSpeed(veh, 15.0) -- cap vehicle top speed to 15 m/s (~54 km/h)"
     }
   }
 }
