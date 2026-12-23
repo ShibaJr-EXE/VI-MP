@@ -3316,6 +3316,41 @@
       "summary": "Creates a map/minimap blip at world coordinates.",
       "notes": "GTA VI uses RDR3/VI-style BlipAddFor* natives rather than GTA V's AddBlipFor*.",
       "example": "local blip = BlipAddForCoords(styleHash, vector3(0.0, 0.0, 20.0))"
+    },
+    "GetVehicleWheelCount": {
+      "params": [{"name": "vehicle", "type": "entity", "desc": "Vehicle handle."}],
+      "returns": [{"name": "wheelCount", "type": "int", "desc": "Number of wheels (e.g. 2 for bikes, 4 for cars, 0 for invalid handles)."}],
+      "summary": "Returns the number of wheels on a vehicle.",
+      "notes": "Useful for iterating per-wheel damage/tyre natives or distinguishing bikes from cars/trucks.",
+      "example": "local wheels = GetVehicleWheelCount(veh)\nprint('Wheel count:', wheels)"
+    },
+    "GetVehicleWheelsCanBreak": {
+      "params": [{"name": "vehicle", "type": "entity", "desc": "Vehicle handle."}],
+      "returns": [{"name": "canBreak", "type": "bool", "desc": "True if the vehicle's wheels are allowed to break off."}],
+      "summary": "Returns whether a vehicle's wheels can currently break off.",
+      "notes": "Getter counterpart to SetVehicleWheelsCanBreak.",
+      "example": "if GetVehicleWheelsCanBreak(veh) then\n  SetVehicleWheelsCanBreak(veh, false)\nend"
+    },
+    "ResetAllVehicleDirt": {
+      "params": [{"name": "vehicle", "type": "entity", "desc": "Vehicle handle."}],
+      "returns": [],
+      "summary": "Resets all dirt layers on a vehicle back to 0.0.",
+      "notes": "Clears exterior and secondary dirt layers in a single call. Ideal for car-wash or mechanic repair scripts.",
+      "example": "ResetAllVehicleDirt(veh)"
+    },
+    "GetDriverSeatIndex": {
+      "params": [{"name": "vehicle", "type": "entity", "desc": "Vehicle handle."}],
+      "returns": [{"name": "seatIndex", "type": "int", "desc": "Driver seat index (typically -1)."}],
+      "summary": "Returns the driver seat index of a vehicle.",
+      "notes": "Pass directly to GetPedInVehicleSeat(veh, GetDriverSeatIndex(veh)) to query the driver.",
+      "example": "local driver = GetPedInVehicleSeat(veh, GetDriverSeatIndex(veh))"
+    },
+    "GetVehicleNameHash": {
+      "params": [{"name": "vehicle", "type": "entity", "desc": "Vehicle handle."}],
+      "returns": [{"name": "nameHash", "type": "int", "desc": "Display-name hash for the vehicle, or 0 for invalid handles."}],
+      "summary": "Returns the display-name hash of a vehicle.",
+      "notes": "Useful for vehicle HUD overlays, garage UIs, or looking up localized vehicle names.",
+      "example": "local hash = GetVehicleNameHash(veh)\nprint(string.format('0x%X', hash & 0xFFFFFFFF))"
     }
   }
 }

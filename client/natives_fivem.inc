@@ -443,6 +443,7 @@
 {"GetDoorFromEntity", 0x00D31BCE46639701ull, 'a', "e"},  // GET_DOOR_FROM_ENTITY
 {"GetDoorOpenRatio", 0x568293CB26F4DBBCull, 'f', "h"},  // GET_DOOR_OPEN_RATIO
 {"GetDriverOfVehicle", 0x9C8175D8D69C4A3Eull, 'e', "e"},  // GET_DRIVER_OF_VEHICLE
+{"GetDriverSeatIndex", 0x6CAB093019D8AB2Full, 'i', "e"},  // _GET_DRIVER_SEAT_INDEX
 {"GetEntitiesFromPropSet", 0x9F01F96A8C7D8E49ull, 'i', "eihbb"},  // _GET_ENTITIES_FROM_PROP_SET
 {"GetEntitiesInVolume", 0xD0BFF476779E8E5Eull, 'i', "iii"},  // _GET_ENTITIES_IN_VOLUME
 {"GetEntitiesNearPoint", 0xF9ACE1E1A64A83B4ull, 'i', "vfii"},  // _GET_ENTITIES_NEAR_POINT
@@ -704,7 +705,7 @@
 {"GetScenarioPointEntity", 0x1682C3978B98E9A1ull, 'e', "e"},  // _GET_SCENARIO_POINT_ENTITY
 {"GetScenarioPointHeading", 0xB4557A3C46C158E7ull, 'f', "eb"},  // _GET_SCENARIO_POINT_HEADING
 {"GetScenarioPointPedIsUsing", 0x90ADCA6520866CCAull, 'e', "eb"},  // _GET_SCENARIO_POINT_PED_IS_USING
-{"GetScenarioPointType", 0x5197855056DBAF4Aull, 'h', "e"},  // _GET_SCENARIO_POINT_TYPE
+{"GetScenarioPointType", 0x5197855056DBAF4Aull, 'h', "ai"},  // _GET_SCENARIO_POINT_TYPE
 {"GetScenarioPointTypePedIsUsing", 0xAA78625DD2FA8E44ull, 'i', "e"},  // _GET_SCENARIO_POINT_TYPE_PED_IS_USING
 {"GetScenarioPointsInArea", 0x1421E34ACBA13C48ull, 'i', "vfa"},  // GET_SCENARIO_POINTS_IN_AREA
 {"GetScreenCoordFromWorldCoord", 0x3374F13934AF2850ull, 'b', "vaa"},  // GET_SCREEN_COORD_FROM_WORLD_COORD
@@ -768,6 +769,7 @@
 {"GetVehicleMaxNumberOfPassengers", 0xEA19D1F9563AA0E3ull, 'i', "e"},  // GET_VEHICLE_MAX_NUMBER_OF_PASSENGERS
 {"GetVehicleModelNumberOfSeats", 0x00C5E83C65A878C9ull, 'i', "h"},  // GET_VEHICLE_MODEL_NUMBER_OF_SEATS
 {"GetVehicleModelValue", 0xA81D93C14400F82Aull, 'h', "i"},  // GET_VEHICLE_MODEL_VALUE
+{"GetVehicleNameHash", 0x987CB4E695EEC1BFull, 'h', "e"},  // _GET_VEHICLE_NAME_HASH
 {"GetVehicleNodeIsGpsAllowed", 0xB3A68B1C60FDF6F6ull, 'b', "i"},  // GET_VEHICLE_NODE_IS_GPS_ALLOWED
 {"GetVehicleNodeIsSwitchedOff", 0x2083D368D7ACC242ull, 'i', "i"},  // GET_VEHICLE_NODE_IS_SWITCHED_OFF
 {"GetVehicleNodePosition", 0xDB211E0471728D00ull, '-', "ia"},  // GET_VEHICLE_NODE_POSITION
@@ -785,6 +787,8 @@
 {"GetVehicleTyresCanBurst", 0x04A118052839F2CCull, 'b', "e"},  // GET_VEHICLE_TYRES_CAN_BURST
 {"GetVehicleWaypointProgress", 0x03991EA667DB3007ull, 'i', "e"},  // GET_VEHICLE_WAYPOINT_PROGRESS
 {"GetVehicleWaypointTargetPoint", 0x7461A442BE949D53ull, 'i', "e"},  // GET_VEHICLE_WAYPOINT_TARGET_POINT
+{"GetVehicleWheelCount", 0x3FFEBA819F9FD60Aull, 'i', "e"},  // _GET_VEHICLE_WHEEL_COUNT
+{"GetVehicleWheelsCanBreak", 0xB2A7B40FB307E3DDull, 'b', "e"},  // _GET_VEHICLE_WHEELS_CAN_BREAK
 {"GetVolumeBounds", 0x0D239F60A8C8E665ull, '-', "iaa"},  // _GET_VOLUME_BOUNDS
 {"GetVolumeCoords", 0xC59D079908F0FFFEull, 'v', "i"},  // GET_VOLUME_COORDS
 {"GetVolumeLockRequestStatus", 0xBA0A7DFD4CC59FBCull, 'i', "i"},  // GET_VOLUME_LOCK_REQUEST_STATUS
@@ -1111,7 +1115,7 @@
 {"IsRecipeAvailableForVehicle", 0x2A3EF9B7C56C783Aull, 'b', "ei"},  // IS_RECIPE_AVAILABLE_FOR_VEHICLE
 {"IsScenarioBlockingAreaValid", 0x144626C96E5A0634ull, 'b', "i"},  // _IS_SCENARIO_BLOCKING_AREA_VALID
 {"IsScenarioPointActive", 0xA9FF9AF6F33C92BEull, 'b', "e"},  // _IS_SCENARIO_POINT_ACTIVE
-{"IsScenarioPointFlagSet", 0xD047F9AF7A963C72ull, 'b', "ei"},  // _IS_SCENARIO_POINT_FLAG_SET
+{"IsScenarioPointFlagSet", 0xD047F9AF7A963C72ull, 'b', "aii"},  // _IS_SCENARIO_POINT_FLAG_SET
 {"IsScreenFadedIn", 0x0430B50DC8065BD9ull, 'b', ""},  // IS_SCREEN_FADED_IN
 {"IsScreenFadedOut", 0x20D007B80AB8D37Full, 'b', ""},  // IS_SCREEN_FADED_OUT
 {"IsScreenFadingIn", 0x005D10DBF313339Cull, 'b', ""},  // IS_SCREEN_FADING_IN
@@ -2445,7 +2449,6 @@
 {"N_0x3fba615fa8bdd24a", 0x3FBA615FA8BDD24Aull, 'b', "iai"},  // _0x3FBA615FA8BDD24A
 {"N_0x3fc6097e26843d85", 0x3FC6097E26843D85ull, 'b', "eebb"},  // _0x3FC6097E26843D85
 {"N_0x3fcaeff921dfb6a6", 0x3FCAEFF921DFB6A6ull, 'f', "e"},  // _0x3FCAEFF921DFB6A6
-{"N_0x3ffeba819f9fd60a", 0x3FFEBA819F9FD60Aull, 'i', "e"},  // _0x3FFEBA819F9FD60A
 {"N_0x40077d8a2516d4dc", 0x40077D8A2516D4DCull, 'b', ""},  // _0x40077D8A2516D4DC
 {"N_0x40221393c9671267", 0x40221393C9671267ull, 'b', ""},  // _0x40221393C9671267
 {"N_0x4049f64bd9922282", 0x4049F64BD9922282ull, '-', "iif"},  // _0x4049F64BD9922282
@@ -3139,7 +3142,6 @@
 {"N_0x6476c36ef626339c", 0x6476C36EF626339Cull, '-', "eibi"},  // _0x6476C36EF626339C
 {"N_0x648ee3cb2a7716db", 0x648EE3CB2A7716DBull, 'b', "ea"},  // _0x648EE3CB2A7716DB
 {"N_0x6491aa8bd4a69db8", 0x6491AA8BD4A69DB8ull, '-', "effbi"},  // _0x6491AA8BD4A69DB8
-{"N_0x64f3f1110638a77e", 0x64F3F1110638A77Eull, '-', "e"},  // _0x64F3F1110638A77E
 {"N_0x6508903fcb3fee66", 0x6508903FCB3FEE66ull, '-', "ei"},  // _0x6508903FCB3FEE66
 {"N_0x65093f2d88251388", 0x65093F2D88251388ull, 'b', "i"},  // _0x65093F2D88251388
 {"N_0x652bc3636b839f7a", 0x652BC3636B839F7Aull, '-', "bii"},  // _0x652BC3636B839F7A
@@ -3280,7 +3282,6 @@
 {"N_0x6c86541175c8a400", 0x6C86541175C8A400ull, 'b', "iia"},  // _0x6C86541175C8A400
 {"N_0x6c87037d8038a882", 0x6C87037D8038A882ull, 'b', "ei"},  // _0x6C87037D8038A882
 {"N_0x6c9d7ed984c00d2e", 0x6C9D7ED984C00D2Eull, '-', "i"},  // _0x6C9D7ED984C00D2E
-{"N_0x6cab093019d8ab2f", 0x6CAB093019D8AB2Full, 'i', "e"},  // _0x6CAB093019D8AB2F
 {"N_0x6caf7c79b4758f44", 0x6CAF7C79B4758F44ull, '-', "eb"},  // _0x6CAF7C79B4758F44
 {"N_0x6cca5195c8f61fa8", 0x6CCA5195C8F61FA8ull, 'b', "h"},  // _0x6CCA5195C8F61FA8
 {"N_0x6cd3654a4ea32d06", 0x6CD3654A4EA32D06ull, 'h', "e"},  // _0x6CD3654A4EA32D06
@@ -4055,7 +4056,6 @@
 {"N_0x985f76baead4b959", 0x985F76BAEAD4B959ull, 'b', "i"},  // _0x985F76BAEAD4B959
 {"N_0x98681d8aad9781c2", 0x98681D8AAD9781C2ull, '-', "ii"},  // _0x98681D8AAD9781C2
 {"N_0x9873bfaf9451f639", 0x9873BFAF9451F639ull, '-', "iii"},  // _0x9873BFAF9451F639
-{"N_0x987cb4e695eec1bf", 0x987CB4E695EEC1BFull, 'h', "e"},  // _0x987CB4E695EEC1BF
 {"N_0x9887abbbba8f8913", 0x9887ABBBBA8F8913ull, 'b', "ia"},  // _0x9887ABBBBA8F8913
 {"N_0x989c88f1b5dbe932", 0x989C88F1B5DBE932ull, 'b', "iiai"},  // _0x989C88F1B5DBE932
 {"N_0x98bd55fc51470162", 0x98BD55FC51470162ull, '-', "eh"},  // _0x98BD55FC51470162
@@ -4496,7 +4496,6 @@
 {"N_0xb2880cf59a968b44", 0xB2880CF59A968B44ull, '-', "a"},  // _0xB2880CF59A968B44
 {"N_0xb296653cee857ce8", 0xB296653CEE857CE8ull, '-', "eb"},  // _0xB296653CEE857CE8
 {"N_0xb29adb63b686df13", 0xB29ADB63B686DF13ull, '-', "iif"},  // _0xB29ADB63B686DF13
-{"N_0xb2a7b40fb307e3dd", 0xB2A7B40FB307E3DDull, 'b', "e"},  // _0xB2A7B40FB307E3DD
 {"N_0xb2be85d00eceeab4", 0xB2BE85D00ECEEAB4ull, '-', "ii"},  // _0xB2BE85D00ECEEAB4
 {"N_0xb2cae6886ea68034", 0xB2CAE6886EA68034ull, 'f', "i"},  // _0xB2CAE6886EA68034
 {"N_0xb2d3d1f420edae03", 0xB2D3D1F420EDAE03ull, 'a', "i"},  // _0xB2D3D1F420EDAE03
@@ -6231,6 +6230,7 @@
 {"ReserveAmbientPedsTotal", 0xE01E29BB0FF71F45ull, '-', "i"},  // _RESERVE_AMBIENT_PEDS_TOTAL
 {"ResetAiMeleeWeaponDamageModifier", 0x2E29C3C0B91A9583ull, '-', ""},  // RESET_AI_MELEE_WEAPON_DAMAGE_MODIFIER
 {"ResetAiWeaponDamageModifier", 0xE6FAEF125DAE0161ull, '-', "e"},  // RESET_AI_WEAPON_DAMAGE_MODIFIER
+{"ResetAllVehicleDirt", 0x64F3F1110638A77Eull, '-', "e"},  // _RESET_ALL_VEHICLE_DIRT
 {"ResetEntityAlpha", 0xB88626548BB4610Bull, '-', "e"},  // RESET_ENTITY_ALPHA
 {"ResetMinimapFow", 0x9388A28D14C34CC7ull, '-', "h"},  // RESET_MINIMAP_FOW
 {"ResetParticleFxOverride", 0x0818D210D8B4C254ull, '-', "i"},  // RESET_PARTICLE_FX_OVERRIDE
@@ -7065,7 +7065,6 @@
 {"TriggerTrainWhistle", 0x9CA33D4D301EDD13ull, '-', "eibb"},  // _TRIGGER_TRAIN_WHISTLE
 {"Ui3dsceneClearPatchedData", 0x7FD1CCEAE434BF6Dull, '-', ""},  // UI3DSCENE_CLEAR_PATCHED_DATA
 {"UiPromptClearHorizontalOrientation", 0xBEBD6CD59F6ACA73ull, '-', "i"},  // _UI_PROMPT_CLEAR_HORIZONTAL_ORIENTATION
-{"UiPromptContextSetEntity", 0x998BDC41B2EF8BF9ull, '-', "ie"},  // _UI_PROMPT_CONTEXT_SET_ENTITY
 {"UiPromptContextSetPoint", 0xD3C7B04C517B3A11ull, '-', "iv"},  // _UI_PROMPT_CONTEXT_SET_POINT
 {"UiPromptContextSetRadius", 0x48835B97F38E7FFEull, '-', "if"},  // _UI_PROMPT_CONTEXT_SET_RADIUS
 {"UiPromptContextSetVolume", 0x998BDC41B2EF8BF9ull, '-', "ie"},  // _UI_PROMPT_CONTEXT_SET_VOLUME

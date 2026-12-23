@@ -171,6 +171,31 @@
         "bool"
       ],
       "how": "Game build 1.0.2.1, disassembled: takes (doorId64, flagMask64, enabled) and sets/clears script flag bits on the door record (+0x38). Checked in game."
+    },
+    "0x3FFEBA819F9FD60A": {
+      "name": "_GET_VEHICLE_WHEEL_COUNT",
+      "namespace": "VEHICLE",
+      "how": "Game build 1.0.2.1 (6 story script calls): returns the wheel count from the vehicle wheels component (+0x94). Verified live in game: invalid(0)=0, forklift=4, sanchez=2."
+    },
+    "0xB2A7B40FB307E3DD": {
+      "name": "_GET_VEHICLE_WHEELS_CAN_BREAK",
+      "namespace": "VEHICLE",
+      "how": "Game build 1.0.2.1 (2 story script calls): getter counterpart to SET_VEHICLE_WHEELS_CAN_BREAK (0xFD8A04887C6EC83B). Verified live in game across 3 round-trip cycles: after false -> false, after true -> true."
+    },
+    "0x64F3F1110638A77E": {
+      "name": "_RESET_ALL_VEHICLE_DIRT",
+      "namespace": "VEHICLE",
+      "how": "Game build 1.0.2.1 (2 story script calls): clears all dirt layers on the vehicle dirt component. Verified live in game across 3 cycles with SetVehicleDirtLevel/GetVehicleDirtLevel: dirty=1.000 -> after reset=0.000."
+    },
+    "0x6CAB093019D8AB2F": {
+      "name": "_GET_DRIVER_SEAT_INDEX",
+      "namespace": "VEHICLE",
+      "how": "Game build 1.0.2.1 (28 story script calls): returns the vehicle's driver seat index (byte +0x40 minus 1 on seat component). Verified live in game on forklift: returned -1."
+    },
+    "0x987CB4E695EEC1BF": {
+      "name": "_GET_VEHICLE_NAME_HASH",
+      "namespace": "VEHICLE",
+      "how": "Game build 1.0.2.1 (37 story script calls): returns the vehicle's localized display-name hash (or 0 for invalid handles). Verified live in game: invalid(0)=0x0, forklift=0x58E49664."
     }
   },
   "contributors": {

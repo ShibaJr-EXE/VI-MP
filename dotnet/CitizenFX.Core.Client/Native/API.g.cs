@@ -491,6 +491,7 @@ namespace CitizenFX.Core.Native
         public static int GetDoorFromEntity(int p0) => Get<int>("GetDoorFromEntity", p0);
         public static float GetDoorOpenRatio(InputArgument p0) => Get<float>("GetDoorOpenRatio", p0);
         public static int GetDriverOfVehicle(int p0) => Get<int>("GetDriverOfVehicle", p0);
+        public static int GetDriverSeatIndex(int p0) => Get<int>("GetDriverSeatIndex", p0);
         public static int GetEntitiesFromPropSet(int p0, int p1, InputArgument p2, bool p3, bool p4) => Get<int>("GetEntitiesFromPropSet", p0, p1, p2, p3, p4);
         public static int GetEntitiesInVolume(int p0, int p1, int p2) => Get<int>("GetEntitiesInVolume", p0, p1, p2);
         public static int GetEntitiesNearPoint(Vector3 p0, float p1, int p2, int p3) => Get<int>("GetEntitiesNearPoint", p0, p1, p2, p3);
@@ -845,6 +846,7 @@ namespace CitizenFX.Core.Native
         public static int GetVehicleMaxNumberOfPassengers(int p0) => Get<int>("GetVehicleMaxNumberOfPassengers", p0);
         public static int GetVehicleModelNumberOfSeats(InputArgument p0) => Get<int>("GetVehicleModelNumberOfSeats", p0);
         public static uint GetVehicleModelValue(int p0) => Get<uint>("GetVehicleModelValue", p0);
+        public static uint GetVehicleNameHash(int p0) => Get<uint>("GetVehicleNameHash", p0);
         public static bool GetVehicleNodeIsGpsAllowed(int p0) => Get<bool>("GetVehicleNodeIsGpsAllowed", p0);
         public static int GetVehicleNodeIsSwitchedOff(int p0) => Get<int>("GetVehicleNodeIsSwitchedOff", p0);
         public static void GetVehicleNodePosition(int p0, InputArgument p1) => Run("GetVehicleNodePosition", p0, p1);
@@ -863,6 +865,8 @@ namespace CitizenFX.Core.Native
         public static bool GetVehicleTyresCanBurst(int p0) => Get<bool>("GetVehicleTyresCanBurst", p0);
         public static int GetVehicleWaypointProgress(int p0) => Get<int>("GetVehicleWaypointProgress", p0);
         public static int GetVehicleWaypointTargetPoint(int p0) => Get<int>("GetVehicleWaypointTargetPoint", p0);
+        public static int GetVehicleWheelCount(int p0) => Get<int>("GetVehicleWheelCount", p0);
+        public static bool GetVehicleWheelsCanBreak(int p0) => Get<bool>("GetVehicleWheelsCanBreak", p0);
         public static void GetVolumeBounds(int p0, InputArgument p1, InputArgument p2) => Run("GetVolumeBounds", p0, p1, p2);
         public static Vector3 GetVolumeCoords(int p0) => Get<Vector3>("GetVolumeCoords", p0);
         public static int GetVolumeLockRequestStatus(int p0) => Get<int>("GetVolumeLockRequestStatus", p0);
@@ -2603,7 +2607,6 @@ namespace CitizenFX.Core.Native
         public static bool N_0x3fba615fa8bdd24a(int p0, InputArgument p1, int p2) => Get<bool>("N_0x3fba615fa8bdd24a", p0, p1, p2);
         public static bool N_0x3fc6097e26843d85(int p0, int p1, bool p2, bool p3) => Get<bool>("N_0x3fc6097e26843d85", p0, p1, p2, p3);
         public static float N_0x3fcaeff921dfb6a6(int p0) => Get<float>("N_0x3fcaeff921dfb6a6", p0);
-        public static int N_0x3ffeba819f9fd60a(int p0) => Get<int>("N_0x3ffeba819f9fd60a", p0);
         public static bool N_0x40077d8a2516d4dc() => Get<bool>("N_0x40077d8a2516d4dc");
         public static bool N_0x40221393c9671267() => Get<bool>("N_0x40221393c9671267");
         public static void N_0x4049f64bd9922282(int p0, int p1, float p2) => Run("N_0x4049f64bd9922282", p0, p1, p2);
@@ -3340,7 +3343,6 @@ namespace CitizenFX.Core.Native
         public static void N_0x6476c36ef626339c(int p0, int p1, bool p2, int p3) => Run("N_0x6476c36ef626339c", p0, p1, p2, p3);
         public static bool N_0x648ee3cb2a7716db(int p0, InputArgument p1) => Get<bool>("N_0x648ee3cb2a7716db", p0, p1);
         public static void N_0x6491aa8bd4a69db8(int p0, float p1, float p2, bool p3, int p4) => Run("N_0x6491aa8bd4a69db8", p0, p1, p2, p3, p4);
-        public static void N_0x64f3f1110638a77e(int p0) => Run("N_0x64f3f1110638a77e", p0);
         public static void N_0x6508903fcb3fee66(int p0, int p1) => Run("N_0x6508903fcb3fee66", p0, p1);
         public static bool N_0x65093f2d88251388(int p0) => Get<bool>("N_0x65093f2d88251388", p0);
         public static void N_0x652bc3636b839f7a(bool p0, int p1, int p2) => Run("N_0x652bc3636b839f7a", p0, p1, p2);
@@ -3485,7 +3487,6 @@ namespace CitizenFX.Core.Native
         public static bool N_0x6c86541175c8a400(int p0, int p1, InputArgument p2) => Get<bool>("N_0x6c86541175c8a400", p0, p1, p2);
         public static bool N_0x6c87037d8038a882(int p0, int p1) => Get<bool>("N_0x6c87037d8038a882", p0, p1);
         public static void N_0x6c9d7ed984c00d2e(int p0) => Run("N_0x6c9d7ed984c00d2e", p0);
-        public static int N_0x6cab093019d8ab2f(int p0) => Get<int>("N_0x6cab093019d8ab2f", p0);
         public static void N_0x6caf7c79b4758f44(int p0, bool p1) => Run("N_0x6caf7c79b4758f44", p0, p1);
         public static bool N_0x6cca5195c8f61fa8(InputArgument p0) => Get<bool>("N_0x6cca5195c8f61fa8", p0);
         public static uint N_0x6cd3654a4ea32d06(int p0) => Get<uint>("N_0x6cd3654a4ea32d06", p0);
@@ -4298,7 +4299,6 @@ namespace CitizenFX.Core.Native
         public static bool N_0x985f76baead4b959(int p0) => Get<bool>("N_0x985f76baead4b959", p0);
         public static void N_0x98681d8aad9781c2(int p0, int p1) => Run("N_0x98681d8aad9781c2", p0, p1);
         public static void N_0x9873bfaf9451f639(int p0, int p1, int p2) => Run("N_0x9873bfaf9451f639", p0, p1, p2);
-        public static uint N_0x987cb4e695eec1bf(int p0) => Get<uint>("N_0x987cb4e695eec1bf", p0);
         public static bool N_0x9887abbbba8f8913(int p0, InputArgument p1) => Get<bool>("N_0x9887abbbba8f8913", p0, p1);
         public static bool N_0x989c88f1b5dbe932(int p0, int p1, InputArgument p2, int p3) => Get<bool>("N_0x989c88f1b5dbe932", p0, p1, p2, p3);
         public static void N_0x98bd55fc51470162(int p0, InputArgument p1) => Run("N_0x98bd55fc51470162", p0, p1);
@@ -4760,7 +4760,6 @@ namespace CitizenFX.Core.Native
         public static void N_0xb2880cf59a968b44(InputArgument p0) => Run("N_0xb2880cf59a968b44", p0);
         public static void N_0xb296653cee857ce8(int p0, bool p1) => Run("N_0xb296653cee857ce8", p0, p1);
         public static void N_0xb29adb63b686df13(int p0, int p1, float p2) => Run("N_0xb29adb63b686df13", p0, p1, p2);
-        public static bool N_0xb2a7b40fb307e3dd(int p0) => Get<bool>("N_0xb2a7b40fb307e3dd", p0);
         public static void N_0xb2be85d00eceeab4(int p0, int p1) => Run("N_0xb2be85d00eceeab4", p0, p1);
         public static float N_0xb2cae6886ea68034(int p0) => Get<float>("N_0xb2cae6886ea68034", p0);
         public static int N_0xb2d3d1f420edae03(int p0) => Get<int>("N_0xb2d3d1f420edae03", p0);
@@ -6569,6 +6568,7 @@ namespace CitizenFX.Core.Native
         public static void ReserveAmbientPedsTotal(int p0) => Run("ReserveAmbientPedsTotal", p0);
         public static void ResetAiMeleeWeaponDamageModifier() => Run("ResetAiMeleeWeaponDamageModifier");
         public static void ResetAiWeaponDamageModifier(int p0) => Run("ResetAiWeaponDamageModifier", p0);
+        public static void ResetAllVehicleDirt(int p0) => Run("ResetAllVehicleDirt", p0);
         public static void ResetEntityAlpha(int p0) => Run("ResetEntityAlpha", p0);
         public static void ResetMinimapFow(InputArgument p0) => Run("ResetMinimapFow", p0);
         public static void ResetParticleFxOverride(int p0) => Run("ResetParticleFxOverride", p0);
