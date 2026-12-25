@@ -858,13 +858,11 @@ pub fn run(args: &[String]) -> Result<(), String> {
         .with_devtools(std::env::var_os("VIMP_NUI_DEVTOOLS").is_some())
         .with_url("http://nui.localhost/");
     // In-game mode: the window is off-screen, so Chromium must not count it as hidden (it would stop drawing and
-    // slow the pages' timers).
-    let browser_args = surface_mode.then(|| {
-        // For cli/tests/nui_media.rs and nui_dui.rs. WebView2 ignores WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS in an
-        // elevated process, which GitHub's runners are.
-        let fake = if args.iter().any(|a| a == "--fake-media") { " --use-fake-device-for-media-stream" } else { "" };
-        format!("{SURFACE_BROWSER_ARGS}{fake}")
-    });
+    // slow the pages' timers). Both modes disable AudioServiceSandbox so virtual audio devices/APOs (e.g. SteelSeries
+    // Sonar) do not fail with AUDIO_RENDERER_ERROR.
+    let fake = if args.iter().any(|a| a == "--fake-media") { " --use-fake-device-for-media-stream" } else { "" };
+    let base_args = if surface_mode { SURFACE_BROWSER_ARGS } else { WINDOW_BROWSER_ARGS };
+    let browser_args = Some(format!("{base_args}{fake}"));
     let builder = if let Some(args) = &browser_args {
         use wry::WebViewBuilderExtWindows;
         builder.with_additional_browser_args(args)
@@ -2839,9 +2837,14 @@ if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function
  .observe(document,{subtree:true,childList:true,attributes:true,attributeFilter:['style']});
 })();"#;
 
+/// Chromium's arguments in window mode (fallback). Keeps wry's defaults and disables `AudioServiceSandbox` so
+/// virtual audio devices/APOs do not fail with `AUDIO_RENDERER_ERROR`.
+const WINDOW_BROWSER_ARGS: &str = "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection,AudioServiceSandbox \
+     --autoplay-policy=no-user-gesture-required";
+
 /// Chromium's arguments in in-game mode. Giving any replaces wry's own, so these are wry's (`--disable-features=...`
 /// and `--autoplay-policy`, without which a page has no sound until the player clicks on one) and ours.
-const SURFACE_BROWSER_ARGS: &str = "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection,CalculateNativeWinOcclusion \
+const SURFACE_BROWSER_ARGS: &str = "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection,CalculateNativeWinOcclusion,AudioServiceSandbox \
      --autoplay-policy=no-user-gesture-required \
      --disable-backgrounding-occluded-windows --disable-renderer-backgrounding --disable-background-timer-throttling";
 
@@ -2852,10 +2855,12 @@ mod tests {
     #[test]
     fn in_game_pages_keep_what_wry_would_have_passed() {
         // wry 0.58 webview2/mod.rs: its defaults, which with_additional_browser_args replaces.
-        for arg in ["msWebOOUI", "msPdfOOUI", "msSmartScreenProtection", "--autoplay-policy=no-user-gesture-required"] {
-            assert!(SURFACE_BROWSER_ARGS.contains(arg), "{arg}");
+        for list in [SURFACE_BROWSER_ARGS, WINDOW_BROWSER_ARGS] {
+            for arg in ["msWebOOUI", "msPdfOOUI", "msSmartScreenProtection", "AudioServiceSandbox", "--autoplay-policy=no-user-gesture-required"] {
+                assert!(list.contains(arg), "{arg}");
+            }
+            assert_eq!(list.matches("--disable-features=").count(), 1, "Chromium reads only one");
         }
-        assert_eq!(SURFACE_BROWSER_ARGS.matches("--disable-features=").count(), 1, "Chromium reads only one");
     }
 
     #[test]
